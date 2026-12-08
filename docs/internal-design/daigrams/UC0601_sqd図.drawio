@@ -1,0 +1,458 @@
+<mxfile host="app.diagrams.net" agent="5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Safari/537.36">
+  <diagram id="2YBvvXClWsGukQMizWep" name="ページ-1">
+    <mxGraphModel dx="3297" dy="1672" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b81MZY22ego4DQTPdau3-31" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品一覧画面" vertex="1">
+          <mxGeometry height="70" width="90" x="120" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-32" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品詳細画面" vertex="1">
+          <mxGeometry height="70" width="90" x="240" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-33" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品編集画面" vertex="1">
+          <mxGeometry height="70" width="90" x="360" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-34" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;" value="GoodsUpdate&lt;br&gt;Servlet" vertex="1">
+          <mxGeometry height="85" width="80" x="490" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-35" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;" value="Goods&lt;div&gt;Validator&lt;/div&gt;" vertex="1">
+          <mxGeometry height="85" width="80" x="610" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-37" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;" value="Goods&lt;br&gt;DAO" vertex="1">
+          <mxGeometry height="80" width="80" x="730" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-38" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;" value="Goods" vertex="1">
+          <mxGeometry height="80" width="80" x="840" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-39" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="DB" vertex="1">
+          <mxGeometry height="80" width="60" x="970" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-40" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="170" y="1590" as="sourcePoint" />
+            <mxPoint x="170" y="107.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-41" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.26;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="290" y="1570" as="sourcePoint" />
+            <mxPoint x="290" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-42" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.38;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="410" y="1701.1594910552535" as="sourcePoint" />
+            <mxPoint x="410" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-43" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.502;exitY=1.001;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="530" y="1622.3188051970108" as="sourcePoint" />
+            <mxPoint x="530" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-44" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.62;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="650" y="1650" as="sourcePoint" />
+            <mxPoint x="650" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-45" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.733;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="770" y="1876.0870980525362" as="sourcePoint" />
+            <mxPoint x="770" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-46" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.852;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="1740" as="sourcePoint" />
+            <mxPoint x="880" y="105" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-47" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.965;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1000" y="2023.4782962522645" as="sourcePoint" />
+            <mxPoint x="1000" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-48" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="出品一覧画面を開く">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="50" y="170" as="sourcePoint" />
+            <mxPoint x="170" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-49" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="出品一覧取得要求">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="170" y="190" as="sourcePoint" />
+            <mxPoint x="530" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-51" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;fillColor=none;rotation=270;" value="" vertex="1">
+          <mxGeometry height="950" width="10" x="520" y="-340" as="geometry" />
+        </mxCell>
+        <UserObject label="出品一覧取得" treeRoot="1" id="b81MZY22ego4DQTPdau3-57">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;};" vertex="1">
+            <mxGeometry height="20" width="120" x="470" y="125" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="b81MZY22ego4DQTPdau3-59" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=14;" value="findByUseId()">
+          <mxGeometry relative="1" width="80" x="-0.5833" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="210" as="sourcePoint" />
+            <mxPoint x="770" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-60" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=14;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;出品一覧情報検索">
+          <mxGeometry relative="1" width="80" x="-0.5652" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="230" as="sourcePoint" />
+            <mxPoint x="1000" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-61" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;出品一覧&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.6522" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1000" y="270" as="sourcePoint" />
+            <mxPoint x="770" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-62" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;出品一覧&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.6667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="290" as="sourcePoint" />
+            <mxPoint x="530" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-63" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;出品一覧を返す&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.6667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="310" as="sourcePoint" />
+            <mxPoint x="170" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-64" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;出品一覧を表示&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.1667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="170" y="335" as="sourcePoint" />
+            <mxPoint x="50" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-66" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;fillColor=none;rotation=270;" value="" vertex="1">
+          <mxGeometry height="950" width="10" x="520" y="-99.99999999999989" as="geometry" />
+        </mxCell>
+        <UserObject label="商品詳細の表示" treeRoot="1" id="b81MZY22ego4DQTPdau3-67">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;};" vertex="1">
+            <mxGeometry height="20" width="120" x="470" y="365" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="b81MZY22ego4DQTPdau3-68" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="商品詳細画面を開く">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint x="50" y="420" as="sourcePoint" />
+            <mxPoint x="170" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-69" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="商品詳細取得要求">
+          <mxGeometry relative="1" width="80" x="-0.6667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="170" y="450" as="sourcePoint" />
+            <mxPoint x="530" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-70" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=14;" value="findByGoodsId()">
+          <mxGeometry relative="1" width="80" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="470" as="sourcePoint" />
+            <mxPoint x="770" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-71" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=14;" value="商品情報検索">
+          <mxGeometry relative="1" width="80" x="-0.5652" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="500" as="sourcePoint" />
+            <mxPoint x="1000" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-72" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;商品情報&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.6522" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1000" y="540" as="sourcePoint" />
+            <mxPoint x="770" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-73" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;商品情報&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.5833" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="770" y="570" as="sourcePoint" />
+            <mxPoint x="530" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-74" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;商品詳細を返す&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="600" as="sourcePoint" />
+            <mxPoint x="290" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-76" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;商品詳細を表示&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="290" y="620" as="sourcePoint" />
+            <mxPoint x="50" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-77" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;fillColor=none;rotation=270;" value="" vertex="1">
+          <mxGeometry height="950" width="10" x="520" y="180.0000000000001" as="geometry" />
+        </mxCell>
+        <UserObject label="編集画面の表示" treeRoot="1" id="b81MZY22ego4DQTPdau3-79">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;};" vertex="1">
+            <mxGeometry height="20" width="120" x="470" y="645" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="b81MZY22ego4DQTPdau3-80" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="編集ボタンを押す">
+          <mxGeometry relative="1" width="80" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="50" y="690" as="sourcePoint" />
+            <mxPoint x="290" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-81" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;編集画面表示要求&lt;/font&gt;">
+          <mxGeometry relative="1" width="80" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="290" y="720" as="sourcePoint" />
+            <mxPoint x="530" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-82" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;編集画面を表示&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.1667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="760" as="sourcePoint" />
+            <mxPoint x="410" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-83" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;編集画面を表示&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.6667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="790" as="sourcePoint" />
+            <mxPoint x="50" y="790" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-85" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;fillColor=none;rotation=270;" value="" vertex="1">
+          <mxGeometry height="950" width="10" x="520" y="360.0000000000001" as="geometry" />
+        </mxCell>
+        <UserObject label="出品情報の更新" treeRoot="1" id="b81MZY22ego4DQTPdau3-86">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;treeFolding=1;treeMoving=1;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;startArrow&quot;:&quot;none&quot;,&quot;endArrow&quot;:&quot;none&quot;};" vertex="1">
+            <mxGeometry height="20" width="120" x="470" y="825" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="b81MZY22ego4DQTPdau3-87" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新ボタンを押す">
+          <mxGeometry relative="1" width="80" x="-0.5833" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="50" y="870" as="sourcePoint" />
+            <mxPoint x="290" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-88" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新情報入力">
+          <mxGeometry relative="1" width="80" x="-0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="290" y="900" as="sourcePoint" />
+            <mxPoint x="410" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-89" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新内容を設定">
+          <mxGeometry relative="1" width="80" x="-0.7778" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="415" y="920" as="sourcePoint" />
+            <mxPoint x="775" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-90" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新内容判定">
+          <mxGeometry relative="1" width="80" x="-0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="950" as="sourcePoint" />
+            <mxPoint x="530" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-91" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font&gt;List&amp;lt;String&amp;gt;エラー一覧&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="530" y="990" as="sourcePoint" />
+            <mxPoint x="410" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-92" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="alt" vertex="1">
+          <mxGeometry height="580" width="1000" x="30" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-93" parent="1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="【必須項目が未入力の場合】" vertex="1">
+          <mxGeometry height="26" width="80" x="130" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-94" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;font&gt;必須項目エラー&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="1060" as="sourcePoint" />
+            <mxPoint x="290" y="1060" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-96" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="エラーダイアログ表示">
+          <mxGeometry relative="1" x="0.4969" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="230" y="1090" />
+            </Array>
+            <mxPoint x="290" y="1090" as="sourcePoint" />
+            <mxPoint x="49.5" y="1090" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-97" parent="1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="【入力内容に不備がある場合】" vertex="1">
+          <mxGeometry height="26" width="80" x="90" y="1117" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-98" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="入力内容エラー">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="1140" as="sourcePoint" />
+            <mxPoint x="290" y="1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-99" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="エラーダイアログ表示">
+          <mxGeometry relative="1" x="0.4969" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="170" y="1160" />
+            </Array>
+            <mxPoint x="290" y="1160" as="sourcePoint" />
+            <mxPoint x="50" y="1160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-100" parent="1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="【入力内容が正常な場合】" vertex="1">
+          <mxGeometry height="26" width="80" x="80" y="1170" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-101" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Update(goods,userId)">
+          <mxGeometry relative="1" width="80" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="1220" as="sourcePoint" />
+            <mxPoint x="650" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-111" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-92" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.167;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.163;entryDx=0;entryDy=0;entryPerimeter=0;" target="b81MZY22ego4DQTPdau3-92" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="1190" as="sourcePoint" />
+            <mxPoint x="290" y="1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-112" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.167;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.163;entryDx=0;entryDy=0;entryPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="30" y="1172" as="sourcePoint" />
+            <mxPoint x="1030" y="1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-113" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="商品情報更新">
+          <mxGeometry relative="1" width="80" x="-0.7714" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="650" y="1250" as="sourcePoint" />
+            <mxPoint x="1000" y="1250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-114" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新結果">
+          <mxGeometry relative="1" x="0.7688" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="996" y="1290" as="sourcePoint" />
+            <mxPoint x="650" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-116" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="boolean">
+          <mxGeometry relative="1" x="0.6667" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="650" y="1310" as="sourcePoint" />
+            <mxPoint x="410" y="1310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-117" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="alt" vertex="1">
+          <mxGeometry height="250" width="380" x="40" y="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-118" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新完了">
+          <mxGeometry relative="1" x="0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="1370" as="sourcePoint" />
+            <mxPoint x="290" y="1370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-119" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新完了画面を表示">
+          <mxGeometry relative="1" x="0.4969" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="229.99999999999977" y="1390" />
+            </Array>
+            <mxPoint x="290" y="1390" as="sourcePoint" />
+            <mxPoint x="49.5" y="1390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-120" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="更新失敗">
+          <mxGeometry relative="1" x="0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="410" y="1460" as="sourcePoint" />
+            <mxPoint x="290" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-121" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=10;" value="エラーメッセージを表示">
+          <mxGeometry relative="1" x="0.4969" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="170" y="1500" />
+            </Array>
+            <mxPoint x="290" y="1500" as="sourcePoint" />
+            <mxPoint x="50" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-122" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品一覧画面" vertex="1">
+          <mxGeometry height="70" width="90" x="120" y="1595" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-123" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品詳細画面" vertex="1">
+          <mxGeometry height="70" width="90" x="240" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-124" parent="1" style="shape=umlBoundary;whiteSpace=wrap;html=1;" value="出品編集画面" vertex="1">
+          <mxGeometry height="70" width="90" x="360" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-125" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;" value="GoodsUpdate&lt;br&gt;Servlet" vertex="1">
+          <mxGeometry height="85" width="80" x="490" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-126" parent="1" style="ellipse;shape=umlControl;whiteSpace=wrap;html=1;" value="Goods&lt;div&gt;Validator&lt;/div&gt;" vertex="1">
+          <mxGeometry height="85" width="80" x="610" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-127" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;" value="Goods&lt;br&gt;DAO" vertex="1">
+          <mxGeometry height="80" width="80" x="725" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-128" parent="1" style="ellipse;shape=umlEntity;whiteSpace=wrap;html=1;" value="Goods" vertex="1">
+          <mxGeometry height="80" width="80" x="840" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-129" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="DB" vertex="1">
+          <mxGeometry height="80" width="60" x="970" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-130" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="出品者" vertex="1">
+          <mxGeometry height="60" width="30" x="35" y="1590" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-131" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;labelPerimeter=1;" value="出品者" vertex="1">
+          <mxGeometry height="60" width="30" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-132" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="510" as="sourcePoint" />
+            <mxPoint x="190" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-133" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="510" as="sourcePoint" />
+            <mxPoint x="190" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b81MZY22ego4DQTPdau3-134" edge="1" parent="1" source="b81MZY22ego4DQTPdau3-130" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points" />
+            <mxPoint x="140" y="510" as="sourcePoint" />
+            <mxPoint x="50" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

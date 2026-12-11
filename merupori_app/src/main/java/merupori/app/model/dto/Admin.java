@@ -2,30 +2,29 @@ package merupori.app.model.dto;
 
 public class Admin {
 	
-	private String adminId;
-	private String adminName;
-	private String adminidPass;
+	private String adminid;
+	private String adminname;
+	private String adminpass;
 	
 	
-	public String getAdminId() {
-		return adminId;
+	public String getAdminid() {
+		return adminid;
 	}
-	public void setAdminId(String adminId) {
-		this.adminId = adminId;
+	public void setAdminid(String adminid) {
+		this.adminid = adminid;
 	}
-	public String getAdminName() {
-		return adminName;
+	public String getAdminname() {
+		return adminname;
 	}
-	public void setAdminName(String adminName) {
-		this.adminName = adminName;
+	public void setAdminname(String adminname) {
+		this.adminname = adminname;
 	}
-	public String getAdminidPass() {
-		return adminidPass;
+	public String getAdminpass() {
+		return adminpass;
 	}
-	public void setAdminidPass(String adminidPass) {
-		this.adminidPass = adminidPass;
+	public void setAdminpass(String adminpass) {
+		this.adminpass = adminpass;
 	}
-	
 	
 	
 }

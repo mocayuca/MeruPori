@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
-import merupori.app.model.dao.GoodsDAO;
+import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
 
 @WebServlet("/ProductRegisterServlet")
@@ -37,7 +37,7 @@ public class ProductRegisterServlet extends HttpServlet {
 
     // マスター情報をJSPに渡す
     private void setMasterList(
-            HttpServletRequest request, GoodsDAO dao)
+            HttpServletRequest request, SGoodsDAO dao)
             throws Exception {
 
         request.setAttribute(
@@ -65,7 +65,7 @@ public class ProductRegisterServlet extends HttpServlet {
         }
 
         try {
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             setMasterList(request, dao);
 
@@ -107,7 +107,7 @@ public class ProductRegisterServlet extends HttpServlet {
         try {
 
             // DAOを最初に宣言
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             // 入力チェック
             if (goodsname == null || goodsname.isBlank()

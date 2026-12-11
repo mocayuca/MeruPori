@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import merupori.app.model.dao.GoodsDAO;
+import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
 
 @WebServlet("/GoodsDeleterServlet")
@@ -38,7 +38,7 @@ public class GoodsDeleterServlet extends HttpServlet {
         }
 
         try {
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             Goods goods = dao.getGoodsById(goodsid);
 

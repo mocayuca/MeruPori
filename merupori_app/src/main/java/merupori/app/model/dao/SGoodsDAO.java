@@ -1,0 +1,247 @@
+
+package merupori.app.model.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import merupori.app.model.db.DbConnection;
+import merupori.app.model.dto.Goods;
+
+public class SGoodsDAO {
+
+    // 商品情報をGoodsに変換
+    private Goods mapGoods(ResultSet rs) throws SQLException {
+
+        Goods goods = new Goods();
+
+        goods.setGoodsid(rs.getString("goodsid"));
+        goods.setGoodsname(rs.getString("goodsname"));
+        goods.setPrice(rs.getInt("price"));
+
+        Timestamp timestamp = rs.getTimestamp("registerdate");
+
+        if (timestamp != null) {
+            goods.setRegisterdate(timestamp.toLocalDateTime());
+        }
+
+        goods.setMemo(rs.getString("memo"));
+        goods.setStatus(rs.getBoolean("status"));
+        goods.setCategoryid(rs.getString("categoryid"));
+        goods.setUserid(rs.getString("userid"));
+        goods.setConditionid(rs.getString("conditionid"));
+        goods.setDeriveryid(rs.getString("deriveryid"));
+
+        goods.setImageData(rs.getBytes("image_data"));
+        goods.setImageType(rs.getString("image_type"));
+
+        return goods;
+    }
+
+    // ① 商品登録
+    public boolean insertGoods(Goods goods) throws SQLException {
+
+        String sql =
+            "INSERT INTO goods "
+            + "(goodsname, price, registerdate, memo, status, "
+            + "categoryid, userid, conditionid, deriveryid, "
+            + "image_data, image_type) "
+            + "VALUES (?, ?, CURRENT_TIMESTAMP, ?, TRUE, ?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, goods.getGoodsname());
+            ps.setInt(2, goods.getPrice());
+            ps.setString(3, goods.getMemo());
+            ps.setString(4, goods.getCategoryid());
+            ps.setString(5, goods.getUserid());
+            ps.setString(6, goods.getConditionid());
+            ps.setString(7, goods.getDeriveryid());
+            ps.setBytes(8, goods.getImageData());
+            ps.setString(9, goods.getImageType());
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    // ② 商品一覧取得
+    public List<Goods> getGoodsList() throws SQLException {
+
+        List<Goods> list = new ArrayList<>();
+
+        String sql = "SELECT * FROM goods ORDER BY goodsid";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                list.add(mapGoods(rs));
+            }
+        }
+
+        return list;
+    }
+
+    // ③ 商品IDから取得
+    public Goods getGoodsById(String goodsid) throws SQLException {
+
+        String sql =
+            "SELECT * FROM goods WHERE goodsid = ?";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, goodsid);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+                    return mapGoods(rs);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // ④ 商品更新
+    // 新しい画像がない場合は既存画像を維持する
+    public boolean updateGoods(
+            String goodsid,
+            String userid,
+            String goodsname,
+            int price,
+            String memo,
+            String categoryid,
+            String conditionid,
+            String deriveryid,
+            byte[] imageData,
+            String imageType) throws SQLException {
+
+        String sql =
+            "UPDATE goods SET "
+            + "goodsname = ?, "
+            + "price = ?, "
+            + "memo = ?, "
+            + "categoryid = ?, "
+            + "conditionid = ?, "
+            + "deriveryid = ?, "
+            + "image_data = CASE WHEN ? IS NULL "
+            + "THEN image_data ELSE ? END, "
+            + "image_type = CASE WHEN ? IS NULL "
+            + "THEN image_type ELSE ? END "
+            + "WHERE goodsid = ? AND userid = ? AND status = TRUE";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, goodsname);
+            ps.setInt(2, price);
+            ps.setString(3, memo);
+            ps.setString(4, categoryid);
+            ps.setString(5, conditionid);
+            ps.setString(6, deriveryid);
+
+            ps.setBytes(7, imageData);
+            ps.setBytes(8, imageData);
+            ps.setString(9, imageType);
+            ps.setString(10, imageType);
+
+            ps.setString(11, goodsid);
+            ps.setString(12, userid);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    // ⑤ 商品削除
+    public boolean deleteGoods(
+            String goodsid,
+            String userid) throws SQLException {
+
+        String sql =
+            "DELETE FROM goods "
+            + "WHERE goodsid = ? "
+            + "AND userid = ? "
+            + "AND status = TRUE";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, goodsid);
+            ps.setString(2, userid);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    // マスターテーブル共通取得
+    private List<Map<String, String>> getMasterList(
+            String sql,
+            String idColumn,
+            String nameColumn) throws SQLException {
+
+        List<Map<String, String>> list = new ArrayList<>();
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Map<String, String> item = new LinkedHashMap<>();
+
+                item.put("id", rs.getString(idColumn));
+                item.put("name", rs.getString(nameColumn));
+
+                list.add(item);
+            }
+        }
+
+        return list;
+    }
+
+    // ⑥ カテゴリー一覧
+    public List<Map<String, String>> getCategoryList()
+            throws SQLException {
+
+        return getMasterList(
+            "SELECT categoryid, categoryname "
+            + "FROM category ORDER BY categoryid",
+            "categoryid",
+            "categoryname"
+        );
+    }
+
+    // ⑦ 商品状態一覧
+    public List<Map<String, String>> getConditionList()
+            throws SQLException {
+
+        return getMasterList(
+            "SELECT conditionid, conditionname "
+            + "FROM goods_condition ORDER BY conditionid",
+            "conditionid",
+            "conditionname"
+        );
+    }
+
+    // ⑧ 配達方法一覧
+    public List<Map<String, String>> getDeliveryList()
+            throws SQLException {
+
+        return getMasterList(
+            "SELECT deriveryid, deliveryname "
+            + "FROM delivery ORDER BY deriveryid",
+            "deriveryid",
+            "deliveryname"
+        );
+    }
+}

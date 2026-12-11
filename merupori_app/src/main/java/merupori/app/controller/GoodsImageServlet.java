@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import merupori.app.model.dao.GoodsDAO;
+import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
 
 @WebServlet("/GoodsImageServlet")
@@ -29,7 +29,7 @@ public class GoodsImageServlet extends HttpServlet {
         }
 
         try {
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             // 商品情報を取得
             Goods goods = dao.getGoodsById(goodsid);

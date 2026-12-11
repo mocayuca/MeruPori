@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
-import merupori.app.model.dao.GoodsDAO;
+import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
 
 @WebServlet("/GoodsUpdaterServlet")
@@ -38,7 +38,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
     // マスターリストを設定
     private void setMasterList(
             HttpServletRequest request,
-            GoodsDAO dao) throws Exception {
+            SGoodsDAO dao) throws Exception {
 
         request.setAttribute(
             "categoryList", dao.getCategoryList());
@@ -74,7 +74,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
         }
 
         try {
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             Goods goods = dao.getGoodsById(goodsid);
 
@@ -135,7 +135,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
         }
 
         try {
-            GoodsDAO dao = new GoodsDAO();
+            SGoodsDAO dao = new SGoodsDAO();
 
             Goods existing = dao.getGoodsById(goodsid);
 
@@ -243,7 +243,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
     private void forwardError(
             HttpServletRequest request,
             HttpServletResponse response,
-            GoodsDAO dao,
+            SGoodsDAO dao,
             Goods goods,
             String message)
             throws Exception {

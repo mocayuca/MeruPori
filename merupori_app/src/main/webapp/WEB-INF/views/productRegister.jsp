@@ -101,7 +101,7 @@ button {
     <input type="file"
            name="image"
            accept="image/jpeg,image/png,image/gif"
-           required>
+           >
 
     <!-- 商品名 -->
     <label>商品名</label>

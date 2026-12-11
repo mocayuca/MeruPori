@@ -155,47 +155,38 @@ public class ProductRegisterServlet extends HttpServlet {
                 return;
             }
 
-            // 商品画像取得
+         // 商品画像取得（任意）
             Part imagePart = request.getPart("image");
 
-            if (imagePart == null || imagePart.getSize() == 0) {
+            byte[] imageData = null;
+            String imageType = null;
 
-                request.setAttribute(
-                    "error", "商品画像を選択してください。");
+            // 画像が選択されている場合のみ処理
+            if (imagePart != null && imagePart.getSize() > 0) {
 
-                setMasterList(request, dao);
+                // 画像形式チェック
+                imageType = imagePart.getContentType();
 
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
+                if (!"image/jpeg".equals(imageType)
+                        && !"image/png".equals(imageType)
+                        && !"image/gif".equals(imageType)) {
 
-                return;
-            }
+                    request.setAttribute(
+                        "error", "画像形式が正しくありません。");
 
-            // 画像形式チェック
-            String imageType = imagePart.getContentType();
+                    setMasterList(request, dao);
 
-            if (!"image/jpeg".equals(imageType)
-                    && !"image/png".equals(imageType)
-                    && !"image/gif".equals(imageType)) {
+                    request.getRequestDispatcher(
+                        "/WEB-INF/views/productRegister.jsp"
+                    ).forward(request, response);
 
-                request.setAttribute(
-                    "error", "画像形式が正しくありません。");
+                    return;
+                }
 
-                setMasterList(request, dao);
-
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
-
-                return;
-            }
-
-            // 画像データ取得
-            byte[] imageData;
-
-            try (InputStream input = imagePart.getInputStream()) {
-                imageData = input.readAllBytes();
+                // 画像データ取得
+                try (InputStream input = imagePart.getInputStream()) {
+                    imageData = input.readAllBytes();
+                }
             }
 
             // Goodsオブジェクト作成

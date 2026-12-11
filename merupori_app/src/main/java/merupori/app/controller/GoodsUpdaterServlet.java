@@ -1,0 +1,260 @@
+
+package merupori.app.controller;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
+
+import merupori.app.model.dao.GoodsDAO;
+import merupori.app.model.dto.Goods;
+
+@WebServlet("/GoodsUpdaterServlet")
+@MultipartConfig(
+    maxFileSize = 5242880,
+    maxRequestSize = 6291456
+)
+public class GoodsUpdaterServlet extends HttpServlet {
+
+    private boolean validCategory(String id) {
+        return id != null && id.matches("C000[1-9]");
+    }
+
+    private boolean validCondition(String id) {
+        return id != null && id.matches("[1-4]");
+    }
+
+    private boolean validDelivery(String id) {
+        return "D0001".equals(id) || "D0002".equals(id);
+    }
+
+    // マスターリストを設定
+    private void setMasterList(
+            HttpServletRequest request,
+            GoodsDAO dao) throws Exception {
+
+        request.setAttribute(
+            "categoryList", dao.getCategoryList());
+
+        request.setAttribute(
+            "conditionList", dao.getConditionList());
+
+        request.setAttribute(
+            "deliveryList", dao.getDeliveryList());
+    }
+
+    // 編集画面表示
+    @Override
+    protected void doGet(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userid") == null) {
+            response.sendRedirect(
+                request.getContextPath() + "/LoginServlet");
+            return;
+        }
+
+        String userid = (String) session.getAttribute("userid");
+        String goodsid = request.getParameter("goodsid");
+
+        if (goodsid == null || !goodsid.matches("G\\d{4}")) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+
+        try {
+            GoodsDAO dao = new GoodsDAO();
+
+            Goods goods = dao.getGoodsById(goodsid);
+
+            if (goods == null || !userid.equals(goods.getUserid())) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return;
+            }
+
+            if (!goods.isStatus()) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+
+            request.setAttribute("goods", goods);
+
+            setMasterList(request, dao);
+
+            request.getRequestDispatcher(
+                "/WEB-INF/views/goodsUpdate.jsp"
+            ).forward(request, response);
+
+        } catch (Exception e) {
+            throw new ServletException(
+                "商品情報の取得に失敗しました。", e);
+        }
+    }
+
+    // 編集処理
+    @Override
+    protected void doPost(
+            HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.setCharacterEncoding("UTF-8");
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userid") == null) {
+            response.sendRedirect(
+                request.getContextPath() + "/LoginServlet");
+            return;
+        }
+
+        String userid = (String) session.getAttribute("userid");
+
+        String goodsid = request.getParameter("goodsid");
+        String goodsname = request.getParameter("goodsname");
+        String priceText = request.getParameter("price");
+        String memo = request.getParameter("memo");
+        String categoryid = request.getParameter("categoryid");
+        String conditionid = request.getParameter("conditionid");
+        String deriveryid = request.getParameter("deriveryid");
+
+        if (goodsid == null || !goodsid.matches("G\\d{4}")) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+
+        try {
+            GoodsDAO dao = new GoodsDAO();
+
+            Goods existing = dao.getGoodsById(goodsid);
+
+            if (existing == null || !userid.equals(existing.getUserid())) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return;
+            }
+
+            if (!existing.isStatus()) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+
+            // 入力チェック
+            if (goodsname == null || goodsname.isBlank()
+                    || goodsname.length() > 100
+                    || priceText == null || priceText.isBlank()
+                    || memo == null || memo.isBlank()
+                    || memo.length() > 1000
+                    || !validCategory(categoryid)
+                    || !validCondition(conditionid)
+                    || !validDelivery(deriveryid)) {
+
+                forwardError(
+                    request, response, dao, existing,
+                    "すべての項目を正しく入力してください。");
+                return;
+            }
+
+            int price;
+
+            try {
+                price = Integer.parseInt(priceText);
+
+                if (price <= 0) {
+                    throw new NumberFormatException();
+                }
+
+            } catch (NumberFormatException e) {
+
+                forwardError(
+                    request, response, dao, existing,
+                    "価格は1以上の整数で入力してください。");
+                return;
+            }
+
+            // 元の画像を取得
+            byte[] imageData = existing.getImageData();
+            String imageType = existing.getImageType();
+
+            Part imagePart = request.getPart("image");
+
+            // 新しい画像が選択された場合のみ変更
+            if (imagePart != null && imagePart.getSize() > 0) {
+
+                imageType = imagePart.getContentType();
+
+                if (!"image/jpeg".equals(imageType)
+                        && !"image/png".equals(imageType)
+                        && !"image/gif".equals(imageType)) {
+
+                    forwardError(
+                        request, response, dao, existing,
+                        "画像形式はJPEG、PNG、GIFのみ対応しています。");
+                    return;
+                }
+
+                try (InputStream input = imagePart.getInputStream()) {
+                    imageData = input.readAllBytes();
+                }
+            }
+
+            boolean result = dao.updateGoods(
+                goodsid,
+                userid,
+                goodsname,
+                price,
+                memo,
+                categoryid,
+                conditionid,
+                deriveryid,
+                imageData,
+                imageType
+            );
+
+            if (result) {
+
+                response.sendRedirect(
+                    request.getContextPath() + "/GoodsListServlet");
+
+            } else {
+
+                forwardError(
+                    request, response, dao, existing,
+                    "商品を更新できませんでした。");
+            }
+
+        } catch (Exception e) {
+            throw new ServletException(
+                "商品更新処理に失敗しました。", e);
+        }
+    }
+
+    // エラー時に編集画面へ戻す
+    private void forwardError(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            GoodsDAO dao,
+            Goods goods,
+            String message)
+            throws Exception {
+
+        request.setAttribute("error", message);
+        request.setAttribute("goods", goods);
+
+        setMasterList(request, dao);
+
+        request.getRequestDispatcher(
+            "/WEB-INF/views/goodsUpdate.jsp"
+        ).forward(request, response);
+    }
+}

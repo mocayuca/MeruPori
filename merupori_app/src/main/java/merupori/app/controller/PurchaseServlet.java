@@ -1,0 +1,105 @@
+package merupori.app.controller;
+
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
+import merupori.app.model.dao.PurchaseDao;
+import merupori.app.model.dto.Buy;
+
+/**
+ * Servlet implementation class PurchaseServlet
+ */
+@WebServlet("/PurchaseServlet")
+public class PurchaseServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+    private PurchaseDao purchaseDao = new PurchaseDao();
+
+	/**
+	 * 購入画面を表示する
+	 */
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String goodsid = request.getParameter("goodsid");
+		
+		request.setAttribute("goodsid", goodsid);
+		
+		request.getRequestDispatcher("/Purchase.jsp").forward(request, response);
+	}
+
+	/**
+	 * 購入処理
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
+		
+		// セッションを取得する
+		HttpSession session = request.getSession(false);
+		
+		if(session == null || session.getAttribute("userId") == null) {
+			response.sendRedirect(request.getContextPath() + "/index.jsp");
+			return;
+		}
+		
+		// ログインユーザーID
+		String userId = (String) session.getAttribute("userId");
+		
+		// フォームから入力内容を取得する
+		String goodsId = request.getParameter("goodsId");
+		String payName = request.getParameter("payName");
+		String deliveryName = request.getParameter("deliveryName");
+		
+		// 入力内容のチェック
+		// isBlank...空文字、半角・全角スペースのチェック
+		if (goodsId == null || goodsId.isBlank()
+				|| payName == null || payName.isBlank()
+				|| deliveryName == null || deliveryName.isBlank()) {
+			
+			request.setAttribute("errorMessage", "未選択の項目があります。項目を選択してください。");
+			
+			request.setAttribute("goodsId", goodsId);
+			request.setAttribute("payName", payName);
+			request.setAttribute("deliveryName", deliveryName);
+			
+			request.getRequestDispatcher("/purchase.jsp").forward(request, response);
+			
+			return;
+			
+		}
+		
+		// 購入情報を作成
+		Buy by = new Buy();
+		
+		// UUID.randomUUID()...IDの自動生成
+		by.setBuyId(UUID.randomUUID().toString());
+		by.setUserId(userId);
+		by.setGoodsId(goodsId);
+		by.setBuyDate(LocalDateTime.now());
+		
+		// Daoで購入情報を登録
+		boolean result = purchaseDao.insert(by);
+		
+		if(result) {
+			
+			request.setAttribute("message", "購入が完了しました。");
+			
+			request.getRequestDispatcher("/menu.jsp").forward(request, response);
+			
+		}else {
+			
+			request.setAttribute("errorMessage", "購入処理に失敗しました。もう一度お試しください。");
+			
+			request.setAttribute("goodsId", goodsId);
+			
+			request.getRequestDispatcher("/purchase.jsp").forward(request, response);
+		}
+	}
+
+}

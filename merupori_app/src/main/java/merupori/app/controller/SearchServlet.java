@@ -31,9 +31,12 @@ public class SearchServlet extends HttpServlet {
 		}catch (Exception e) {
 			throw new ServletException(e);
 
-			req.getRequestDispatcher("/goods-list.jsp").forward(req, resp);
+		}
+			req.getRequestDispatcher("/goodsList.jsp").forward(req, resp);
 		}
 
+		protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+			throws ServletException, IOException{
+			doGet(req, resp);
+		}
 	}
-
-}

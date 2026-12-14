@@ -16,6 +16,7 @@ import merupori.app.model.db.DbConnection;
 /**
  * 接続確認用
  */
+
 @WebServlet("/con_check")
 public class ConnectCheckServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;

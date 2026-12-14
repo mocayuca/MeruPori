@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public final class DbConnection {
-	//インスタンス生成させたくない場合に利用（例:Math)
+
 	private DbConnection() {
 		
 	}
@@ -22,7 +22,7 @@ public final class DbConnection {
 					+"MERUPORI_DB_PASSWORD を設定してください");
 		}
 		
-		//なぜかこれ書かないとJDBC読み込まない。
+
 		try {
 			Class.forName("org.postgresql.Driver");
 		}catch (ClassNotFoundException e) {

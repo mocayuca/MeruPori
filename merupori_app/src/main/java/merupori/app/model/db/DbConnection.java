@@ -10,16 +10,16 @@ public final class DbConnection {
 		
 	}
 	public static Connection open() throws SQLException{
-		String url = System.getenv("INVENTORY_DB_URL");
-		String user = System.getenv("INVENTORY_DB_USER");
-		String password = System.getenv("INVENTORY_DB_PASSWORD");
-		System.out.println(url + "\n" + user + "\n" + password);
+		String id = System.getenv("MERUPORI_DB_ID");
+		String name = System.getenv("MERUPORI_DB_NAME");
+		String password = System.getenv("MERUPORI_DB_PASSWORD");
+		System.out.println(id + "\n" + name + "\n" + password);
 		//必須ではない
-		if(url== null || url.isBlank()
-				|| user== null || user.isBlank()
+		if(id== null || id.isBlank()
+				|| name== null || name.isBlank()
 				|| password == null) {
-			throw new SQLException("INVENTORY_DB_URL/INVENTORY_DB_USER/"
-					+"INVENTORY_DB_PASSWORD を設定してください");
+			throw new SQLException("MERUPORI_DB_ID/MERUPORI_DB_NAME/"
+					+"MERUPORI_DB_PASSWORD を設定してください");
 		}
 		
 		//なぜかこれ書かないとJDBC読み込まない。
@@ -30,6 +30,6 @@ public final class DbConnection {
 					"PostgreSQL JDBC ドライバーが見つかりません",e);
 			
 		}
-		return DriverManager.getConnection(url,user,password);
+		return DriverManager.getConnection(id,name,password);
 		}
 	}

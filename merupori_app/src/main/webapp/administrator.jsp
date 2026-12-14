@@ -46,7 +46,7 @@
 			<td><%=goods.getPrice()%></td>
 			<td><%=goods.getRegisterdate()%></td>
 			<td><%=goods.getMemo()%></td>
-			<td><%=goods.getStatus()%></td>
+			<td><%=goods.isStatus()%></td>
 			<td><%=goods.getCategoryid()%></td>
 			<td><input type="checkbox" name="deleteUser"
 				value="<%=goods.getUserid()%>" class="row-checkbox"></td>

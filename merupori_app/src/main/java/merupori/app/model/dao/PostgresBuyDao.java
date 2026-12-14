@@ -3,11 +3,13 @@ package merupori.app.model.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import merupori.app.model.db.DbConnection;
 import merupori.app.model.dto.Buy;
 
 public class PostgresBuyDao {
@@ -15,12 +17,11 @@ public class PostgresBuyDao {
 	public List<Buy> findAll(String userId){
 		List<Buy> buyList = new ArrayList<>();
 		
-		Connection connection = getConnection();
-		
-		String sql = "SELECT buyId, userId, goodsId, buyDate FROM"
+		String sql = "SELECT buyId, userId, goodsId, buyDate FROM "
 				+ "Buy WHERE UserId = ? ORDER BY buyDate ASC";
 		
-		PreparedStatement statement = connection.prepareStatement(sql);
+		try(Connection connection = DbConnection.open();
+		PreparedStatement statement = connection.prepareStatement(sql)) {
 		
 		statement.setString(1, userId);
 		
@@ -35,8 +36,17 @@ public class PostgresBuyDao {
 				buy.setBuyDate(buyDate);
 				buyList.add(buy);
 			}
+		}	
+			} catch(SQLException e) {
+				e.printStackTrace();
 		}
+		
 		return buyList;
 	}
-
 }
+
+	
+		
+
+
+

@@ -7,12 +7,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+import merupori.app.model.db.DbConnection;
 import merupori.app.model.dto.Goods;
 
 public class GoodsDao {
 
 	public List<Goods> select(String goodsId) throws Exception{
-		Connection connection = getConnection();
+		Connection connection = DbConnection.open();
 		
 		String sql = "SELECT * FROM goods WHERE goodsName LIKE ? "
 				+ "AND categoryId = ? AND conditionId = ? AND price >= ? AND price <= ?";

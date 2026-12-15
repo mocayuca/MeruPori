@@ -3,7 +3,11 @@
 ## [Unreleased]
 
 ### Added
-- 各フォルダ作成
+
+## [v0.1.0] -2026-12-/14
+### Added
+- DB接続テスト
+- 各フォルダ作成（PostgreSQL,Eclopseの動的WEBプロジェクト）の構築
 - UCD(管理者)を追加
 - UCD(Buyer),イベントフロー(Buyer)を追加
 - CHANGELOGの追加

@@ -12,14 +12,14 @@ import merupori.app.model.dto.Goods;
 
 public class GoodsDao {
 
-	public List<Goods> selectByCategoryId(String categoryId) throws Exception{
+	public List<Goods> selectByCategoryId(int categoryid) throws Exception{
 		Connection connection = DbConnection.open();
 		
 		String sql = "SELECT * FROM goods WHERE category_id = ?";
 		
 		PreparedStatement statement = connection.prepareStatement(sql);
 		
-		statement.setString(1, categoryId);
+		statement.setInt(1, categoryid);
 		
 		ResultSet rs = statement.executeQuery();
 		
@@ -33,10 +33,10 @@ public class GoodsDao {
 			gs.setRegisterdate(ts != null ? ts.toLocalDateTime() : null);
 			gs.setMemo(rs.getString("memo"));
 			gs.setStatus(rs.getBoolean("status"));
-			gs.setCategoryid(rs.getString("categoryId"));
+			gs.setCategoryid(rs.getInt("categoryId"));
 			gs.setUserid(rs.getString("userId"));
 			gs.setConditionid(rs.getString("conditionId"));
-			gs.setDeriveryid(rs.getString("deriveryId"));
+			gs.setDeliveryid(rs.getString("deliveryId"));
 		
 			resultList.add(gs);
 		}

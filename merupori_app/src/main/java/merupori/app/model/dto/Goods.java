@@ -11,10 +11,10 @@ public class Goods {
     private LocalDateTime registerdate;
     private String memo;
     private boolean status;
-    private String categoryid;
+    private int categoryid;
     private String userid;
     private String conditionid;
-    private String deriveryid;
+    private String deliveryid;
     private byte[] imageData;
     private String imageType;
 
@@ -66,11 +66,11 @@ public class Goods {
         this.status = status;
     }
 
-    public String getCategoryid() {
+    public int getCategoryid() {
         return categoryid;
     }
 
-    public void setCategoryid(String categoryid) {
+    public void setCategoryid(int categoryid) {
         this.categoryid = categoryid;
     }
 
@@ -90,15 +90,16 @@ public class Goods {
         this.conditionid = conditionid;
     }
 
-    public String getDeriveryid() {
-        return deriveryid;
-    }
+ 
+    public String getDeliveryid() {
+		return deliveryid;
+	}
 
-    public void setDeriveryid(String deriveryid) {
-        this.deriveryid = deriveryid;
-    }
+	public void setDeliveryid(String deliveryid) {
+		this.deliveryid = deliveryid;
+	}
 
-    public byte[] getImageData() {
+	public byte[] getImageData() {
         return imageData;
     }
 

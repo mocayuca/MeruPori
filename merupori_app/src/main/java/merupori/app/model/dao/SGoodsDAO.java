@@ -33,10 +33,10 @@ public class SGoodsDAO {
 
         goods.setMemo(rs.getString("memo"));
         goods.setStatus(rs.getBoolean("status"));
-        goods.setCategoryid(rs.getString("category_id"));
+        goods.setCategoryid(rs.getInt("category_id"));
         goods.setUserid(rs.getString("user_id"));
         goods.setConditionid(rs.getString("condition_id"));
-        goods.setDeriveryid(rs.getString("derivery_id"));
+        goods.setDeliveryid(rs.getString("delivery_id"));
 
         goods.setImageData(rs.getBytes("image_data"));
         goods.setImageType(rs.getString("image_type"));
@@ -60,10 +60,10 @@ public class SGoodsDAO {
             ps.setString(1, goods.getGoodsname());
             ps.setInt(2, goods.getPrice());
             ps.setString(3, goods.getMemo());
-            ps.setString(4, goods.getCategoryid());
+            ps.setInt(4, goods.getCategoryid());
             ps.setString(5, goods.getUserid());
             ps.setString(6, goods.getConditionid());
-            ps.setString(7, goods.getDeriveryid());
+            ps.setString(7, goods.getDeliveryid());
             ps.setBytes(8, goods.getImageData());
             ps.setString(9, goods.getImageType());
 
@@ -121,8 +121,8 @@ public class SGoodsDAO {
             int price,
             String memo,
             String categoryid,
-            String conditionid,
-            String deriveryid,
+            int conditionid,
+            String deliveryid,
             byte[] imageData,
             String imageType) throws SQLException {
 
@@ -147,8 +147,8 @@ public class SGoodsDAO {
             ps.setInt(2, price);
             ps.setString(3, memo);
             ps.setString(4, categoryid);
-            ps.setString(5, conditionid);
-            ps.setString(6, deriveryid);
+            ps.setInt(5, conditionid);
+            ps.setString(6, deliveryid);
 
             ps.setBytes(7, imageData);
             ps.setBytes(8, imageData);
@@ -275,9 +275,9 @@ public class SGoodsDAO {
             throws SQLException {
 
         return getMasterList(
-            "SELECT derivery_id, deliveryname "
-            + "FROM delivery ORDER BY derivery_id",
-            "deriveryid",
+            "SELECT delivery_id, deliveryname "
+            + "FROM delivery ORDER BY delivery_id",
+            "deliveryid",
             "deliveryname"
         );
     }

@@ -199,7 +199,7 @@ public class ProductRegisterServlet extends HttpServlet {
             goods.setCategoryid(categoryid);
             goods.setUserid(userid);
             goods.setConditionid(conditionid);
-            goods.setDeriveryid(deriveryid);
+            goods.setDeliveryid(deriveryid);
             goods.setImageData(imageData);
             goods.setImageType(imageType);
 

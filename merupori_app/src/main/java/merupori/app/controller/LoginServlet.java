@@ -12,6 +12,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import merupori.app.model.dao.AdminDAO;
+import merupori.app.model.dao.UserDAO;
 import merupori.app.model.dto.Admin;
 import merupori.app.model.dto.User;
 
@@ -52,7 +54,7 @@ public class LoginServlet extends HttpServlet {
 
 		//Userのログイン機能
 		try {
-			try (UserDAO dao = new UserDAO()) {
+			UserDAO dao = new UserDAO() ;
 
 				List<User> userlist = (List<User>) dao.select(name);
 
@@ -76,11 +78,11 @@ public class LoginServlet extends HttpServlet {
 						return;
 					}
 				}
-			}
+			
 			//管理者のログイン機能
-			try (AdminDAO dao = new AdminDAO()) {
+			AdminDAO admindao = new AdminDAO();
 
-				List<Admin> adminlist = (List<Admin>) dao.select(name);
+				List<Admin> adminlist = (List<Admin>) admindao.select(name);
 
 				if (adminlist != null && !adminlist.isEmpty()) {
 
@@ -102,7 +104,7 @@ public class LoginServlet extends HttpServlet {
 						return;
 					}
 				}
-			}
+			
 			// どちらも一致しなかった場合
 			request.setAttribute("errorMsg", "名前またはパスワードが間違っています。");
 			request.getRequestDispatcher("index.jsp").forward(request, response);

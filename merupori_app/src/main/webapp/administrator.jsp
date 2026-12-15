@@ -29,7 +29,6 @@
 			<th>ユーザー削除</th>
 			<th>ユーザー</th>
 			<th>状態</th>
-			<th>配達</th>
 		</tr>
 		<%
 		List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
@@ -52,7 +51,6 @@
 				value="<%=goods.getUserid()%>" class="row-checkbox"></td>
 			<td><%=goods.getUserid()%></td>
 			<td><%=goods.getConditionid()%></td>
-			<td><%=goods.getDeriveryid()%></td>
 		</tr>
 		<%
 		}

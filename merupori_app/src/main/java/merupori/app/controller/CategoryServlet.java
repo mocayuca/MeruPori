@@ -9,6 +9,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import merupori.app.model.dao.CategoryDAO;
+import merupori.app.model.dto.Category;
+
 /**
  * Servlet implementation class CategoryServlet
  */
@@ -29,8 +32,8 @@ public class CategoryServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		try (CategoryDAO dao = new CategoryDAO()) {
-
+		try {
+			CategoryDAO dao = new CategoryDAO();
 			List<Category> resultList = dao.all();
 
 			request.setAttribute("list", resultList);

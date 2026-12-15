@@ -39,21 +39,21 @@ public class EditCategoryServlet extends HttpServlet {
 		//空欄のチェック
 		if (id == null || id.isEmpty() || name == null || name.isEmpty()) {
 			request.setAttribute("errorMsg", "空欄の項目があります。");
-			request.getRequestDispatcher("edit-category.jsp").forward(request, response);
+			request.getRequestDispatcher("CategoryServlet").forward(request, response);
 			return;
 		}
 
 
-		try (CategoryDAO dao = new CategoryDAO()) {
-
+		try  {
+			CategoryDAO dao = new CategoryDAO();
 			//IDか名前が重複しているかのチェック（修正前）
 			List<Category> list = (List<Category>) dao.all();
 
 			if (list != null) {
 				for (Category c : list) {
-					if (Objects.equals(u.getUserName(), name) || Objects.equals(u.getUserPass(), pass)) {
-						request.setAttribute("errorMsg", "IDまたは名前が既に使用されています。");
-						request.getRequestDispatcher("user-register.jsp").forward(request, response);
+					if (!Objects.equals(c.getCategoryId(), id) && Objects.equals(c.getCategoryName(), name)) {
+						request.setAttribute("errorMsg", "名前が重複しています。");
+						request.getRequestDispatcher("CategoryServlet").forward(request, response);
 						return;
 					}
 				}
@@ -61,8 +61,8 @@ public class EditCategoryServlet extends HttpServlet {
 
 			//編集実行
 			Category category = new Category();
-			Category.setCategoryId(request.getParameter("categoryid"));
-			Category.setCategoryName(request.getParameter("categoryname"));
+			category.setCategoryId(id);
+			category.setCategoryName(name);
 
 			dao.update(category);
 

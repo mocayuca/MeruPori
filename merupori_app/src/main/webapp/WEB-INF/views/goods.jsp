@@ -1,4 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+<%@ page import="java.util.List"%>
+<%@ page import="merupori.app.model.dto.Goods" %>
+<%@ page language="java"
+    contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -7,7 +10,12 @@
 <title>商品検索結果</title>
 </head>
 <body>
-<jsp:include page="menu.jsp" />
+<jsp:include page="/menu.jsp" />
+   <%
+        String categoryid = request.getParameter("categoryid");
+        List<Goods> list =
+            (List<Goods>) request.getAttribute("list");
+    %>
 <main>
 	<h1>商品検索結果</h1>
 	
@@ -32,17 +40,17 @@
 		</tr>
 		</table>
 		<tbody>
-			<% for (Goods goods : List) { %>
+			<% for (Goods goods : list) { %>
 		<tr>
-			<td><%= goods.getGoodsId() %></td>
-			<td><%= goods.getGoodsName() %></td>
+			<td><%= goods.getGoodsid() %></td>
+			<td><%= goods.getGoodsname() %></td>
 			<td><%= goods.getPrice() %></td>
-			<td><%= goods.getCategoryId() %></td>
-			<td><%= goods.getConditionId() %></td>
-			<td><%= goods.getDeliveryId() %></td>
+			<td><%= goods.getCategoryid() %></td>
+			<td><%= goods.getConditionid() %></td>
+			<td><%= goods.getDeliveryid() %></td>
 			<td><%= goods.isStatus() %></td>
-			<td><%= goods.getUserId() %></td>
-			<td><%= goods.getRegisterDate() %></td>
+			<td><%= goods.getUserid() %></td>
+			<td><%= goods.getRegisterdate() %></td>
 			<td><%= goods.getMemo() %></td>
 		</tr>
 		<% } %>

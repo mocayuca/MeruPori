@@ -23,11 +23,21 @@ public class SearchServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		String categoryIdStr = req.getParameter("categoryid");
+		
+		// 空欄チェック
+		if(categoryIdStr == null || categoryIdStr.trim().isEmpty()) {
+			req.setAttribute("errorMessage", "カテゴリーIDを入力してください");
+			req.getRequestDispatcher("/WEB-INF/views/goods.jsp").forward(req, resp);
+			return;
+		}
 		try {
+			int categoryid = Integer.parseInt(categoryIdStr.trim());
 			GoodsDao dao = new GoodsDao();
-			String categoryid = req.getParameter("categoryid");
 			List<Goods> resultList = dao.selectByCategoryId(categoryid);
 			req.setAttribute("list", resultList);
+		}catch (NumberFormatException e) {
+			req.setAttribute("errorMessage", "カテゴリーIDは数値で入力してください");
 		}catch (Exception e) {
 			throw new ServletException(e);
 

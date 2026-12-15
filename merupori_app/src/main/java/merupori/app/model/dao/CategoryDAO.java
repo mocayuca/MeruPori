@@ -42,7 +42,7 @@ public class CategoryDAO {
 				PreparedStatement statement = connection.prepareStatement(sql)) {
 
 			statement.setString(1, category.getCategoryName());
-			statement.setString(2, category.getCategoryId());
+			statement.setInt(2, Integer.parseInt(category.getCategoryId()));
 
 			statement.executeUpdate();
 			

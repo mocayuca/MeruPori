@@ -57,7 +57,7 @@
             </form>
 
             <p class="register-link">
-                <a href="${pageContext.request.contextPath}/testregister.jsp">
+                <a href="${pageContext.request.contextPath}/user-register.jsp">
                     新たな住人として登録する <span aria-hidden="true">›</span>
                 </a>
             </p>

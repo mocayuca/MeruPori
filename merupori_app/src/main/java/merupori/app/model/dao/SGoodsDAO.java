@@ -21,11 +21,11 @@ public class SGoodsDAO {
 
         Goods goods = new Goods();
 
-        goods.setGoodsid(rs.getString("goodsid"));
-        goods.setGoodsname(rs.getString("goodsname"));
+        goods.setGoodsid(rs.getString("goods_id"));
+        goods.setGoodsname(rs.getString("goods_name"));
         goods.setPrice(rs.getInt("price"));
 
-        Timestamp timestamp = rs.getTimestamp("registerdate");
+        Timestamp timestamp = rs.getTimestamp("register_date");
 
         if (timestamp != null) {
             goods.setRegisterdate(timestamp.toLocalDateTime());
@@ -33,10 +33,10 @@ public class SGoodsDAO {
 
         goods.setMemo(rs.getString("memo"));
         goods.setStatus(rs.getBoolean("status"));
-        goods.setCategoryid(rs.getString("categoryid"));
-        goods.setUserid(rs.getString("userid"));
-        goods.setConditionid(rs.getString("conditionid"));
-        goods.setDeriveryid(rs.getString("deriveryid"));
+        goods.setCategoryid(rs.getString("category_id"));
+        goods.setUserid(rs.getString("user_id"));
+        goods.setConditionid(rs.getString("condition_id"));
+        goods.setDeriveryid(rs.getString("derivery_id"));
 
         goods.setImageData(rs.getBytes("image_data"));
         goods.setImageType(rs.getString("image_type"));
@@ -49,8 +49,8 @@ public class SGoodsDAO {
 
         String sql =
             "INSERT INTO goods "
-            + "(goodsname, price, registerdate, memo, status, "
-            + "categoryid, userid, conditionid, deriveryid, "
+            + "(goods_name, price, register_date, memo, status, "
+            + "category_id, user_id, condition_id, derivery_id, "
             + "image_data, image_type) "
             + "VALUES (?, ?, CURRENT_TIMESTAMP, ?, TRUE, ?, ?, ?, ?, ?, ?)";
 
@@ -76,7 +76,7 @@ public class SGoodsDAO {
 
         List<Goods> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM goods ORDER BY goodsid";
+        String sql = "SELECT * FROM goods ORDER BY goods_id";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -183,7 +183,7 @@ public class SGoodsDAO {
         }
     }
     
- // ⑥ 商品全件一覧取得
+ // 〇商品全件一覧取得
     public List<Goods> goodsall() throws SQLException {
 
         List<Goods> list = new ArrayList<>();
@@ -202,7 +202,7 @@ public class SGoodsDAO {
         return list;
     }
     
-    //⑦管理者商品削除
+    //〇管理者商品削除
     public void deleteadmingoods(String[] deleteGoods) throws Exception {
 
 		String sql = "DELETE FROM Goods WHERE goods_id= ?";
@@ -251,10 +251,10 @@ public class SGoodsDAO {
             throws SQLException {
 
         return getMasterList(
-            "SELECT categoryid, categoryname "
-            + "FROM category ORDER BY categoryid",
-            "categoryid",
-            "categoryname"
+            "SELECT category_id, category_name "
+            + "FROM categories ORDER BY category_id",
+            "category_id",
+            "category_name"
         );
     }
 
@@ -263,10 +263,10 @@ public class SGoodsDAO {
             throws SQLException {
 
         return getMasterList(
-            "SELECT conditionid, conditionname "
-            + "FROM goods_condition ORDER BY conditionid",
-            "conditionid",
-            "conditionname"
+            "SELECT conditionid, condition_name "
+            + "FROM conditions ORDER BY condition_id",
+            "condition_id",
+            "condition_name"
         );
     }
 
@@ -275,8 +275,8 @@ public class SGoodsDAO {
             throws SQLException {
 
         return getMasterList(
-            "SELECT deriveryid, deliveryname "
-            + "FROM delivery ORDER BY deriveryid",
+            "SELECT derivery_id, deliveryname "
+            + "FROM delivery ORDER BY derivery_id",
             "deriveryid",
             "deliveryname"
         );

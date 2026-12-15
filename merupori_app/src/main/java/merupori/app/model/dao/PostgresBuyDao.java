@@ -17,8 +17,8 @@ public class PostgresBuyDao {
 	public List<Buy> findAll(String userId){
 		List<Buy> buyList = new ArrayList<>();
 		
-		String sql = "SELECT buyId, userId, goodsId, buyDate FROM "
-				+ "Buy WHERE UserId = ? ORDER BY buyDate ASC";
+		String sql = "SELECT buy_id, user_id, goods_id, category_id, buy_date FROM "
+				+ "buys WHERE user_id = ? ORDER BY buy_date ASC";
 		
 		try(Connection connection = DbConnection.open();
 		PreparedStatement statement = connection.prepareStatement(sql)) {

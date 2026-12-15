@@ -12,15 +12,14 @@ import merupori.app.model.dto.Goods;
 
 public class GoodsDao {
 
-	public List<Goods> select(String goodsId) throws Exception{
+	public List<Goods> selectByCategoryId(String categoryId) throws Exception{
 		Connection connection = DbConnection.open();
 		
-		String sql = "SELECT * FROM goods WHERE goodsName LIKE ? "
-				+ "AND categoryId = ? AND conditionId = ? AND price >= ? AND price <= ?";
+		String sql = "SELECT * FROM goods WHERE category_id = ?";
 		
 		PreparedStatement statement = connection.prepareStatement(sql);
 		
-		statement.setString(4, goodsId);
+		statement.setString(1, categoryId);
 		
 		ResultSet rs = statement.executeQuery();
 		

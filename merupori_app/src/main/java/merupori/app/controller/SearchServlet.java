@@ -25,14 +25,14 @@ public class SearchServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		try {
 			GoodsDao dao = new GoodsDao();
-			String goodsid = req.getParameter("goodsid");
-			List<Goods> resultList = dao.select(goodsid);
+			String categoryid = req.getParameter("categoryid");
+			List<Goods> resultList = dao.selectByCategoryId(categoryid);
 			req.setAttribute("list", resultList);
 		}catch (Exception e) {
 			throw new ServletException(e);
 
 		}
-			req.getRequestDispatcher("/goodsList.jsp").forward(req, resp);
+			req.getRequestDispatcher("/WEB-INF/views/goods.jsp").forward(req, resp);
 		}
 
 		protected void doPost(HttpServletRequest req, HttpServletResponse resp)

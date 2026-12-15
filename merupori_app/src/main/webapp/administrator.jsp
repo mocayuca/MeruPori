@@ -12,6 +12,8 @@
 </head>
 <body>
 
+<a href="CategoryServlet">カテゴリー編集はこちら</a><br>
+
 <form action="AdmindeleteServlet" method="post" onsubmit="return confirmDelete();">
 <button type="submit">削除</button>
 

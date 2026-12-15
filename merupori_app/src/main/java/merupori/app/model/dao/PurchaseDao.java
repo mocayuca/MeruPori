@@ -11,8 +11,8 @@ public class PurchaseDao {
 
 	public boolean insert(Buy buy) {
 		
-		String sql = "INSERT INTO buy"
-				+ "(buyId, userId, goodsId, buyDate)"
+		String sql = "INSERT INTO buys"
+				+ "(buy_id, user_id, goods_id, buy_date)"
 				+ "VALUES (?, ?, ?, ?)";
 		
         try (Connection con = DbConnection.open();

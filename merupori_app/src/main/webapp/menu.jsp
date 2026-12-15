@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<nav>
+	<a href="${pageContext.request.contextPath}/index.jsp">ログイン</a>
+	<a href="${pageContext.request.contextPath}/GoodsListServlet">出品一覧</a>
+	<a href="${pageContext.request.contextPath}/BuyServlet">購入履歴</a>
+	
+	<form action=${pageContext.request.contextPath}/SearchServlet" method="get">
+	<input
+		type="text"
+		name="categoryid"
+		placeholder="カテゴリーIDを入力"
+		value="${param.gategoryid != null ? param.categoryid : ''}"
+	>
+	<button type="submit">検索</button>
+</form>
+</nav>
+</body>
+</html>

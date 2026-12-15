@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import merupori.app.model.dao.UserDAO;
 import merupori.app.model.dto.User;
 
 /**
@@ -54,10 +55,12 @@ public class UserRegisterServlet extends HttpServlet {
 			return;
 		}
 
-		try (UserDAO dao = new UserDAO()) {
+		try  {
+			
+			UserDAO dao = new UserDAO();
 
 			//名前かパスワードが重複しているかのチェック
-			List<User> list = (List<User>) dao.findAll();
+			List<User> list =  dao.findall();
 
 			if (list != null) {
 				for (User u : list) {

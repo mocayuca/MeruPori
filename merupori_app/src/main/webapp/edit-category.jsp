@@ -21,7 +21,7 @@
 				category = category.get(i);
 		%>
 		<tr>
-			<td><%=category.getCategoryId()%></td>
+			<td><%=Category.getCategoryId()%></td>
 			<td><%=Category.getCategoryName()%></td>
 		</tr>
 		<%

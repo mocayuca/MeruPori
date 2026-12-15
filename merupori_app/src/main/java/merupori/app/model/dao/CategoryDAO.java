@@ -6,47 +6,49 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import merupori.app.model.db.DbConnection;
 import merupori.app.model.dto.Category;
 
 public class CategoryDAO {
 	//全件取得メソッド
-	public List<Category> all(String id) throws Exception{
-		
-		Connection connection = getConnection();
-		
-		String sql = "SELECT * FROM categwory = ?";
-		
-		PreparedStatement statement = connection.prepareStatement(sql);
-		
-		ResultSet rs = statement.executeQuery();
-		
-		List<Category> resultList = new ArrayList<>();
-		
-		while (rs.next()) {
-			Category category = new Category();
-			category.setCategoryId(rs.getString("categoryid"));
-			category.setCategoryName(rs.getString("categoryname"));
-			
-			resultList.add(category);
+	public List<Category> all() throws Exception {
+
+		try (Connection connection = DbConnection.open()) {
+
+			String sql = "SELECT * FROM categories";
+
+			PreparedStatement statement = connection.prepareStatement(sql);
+
+			ResultSet rs = statement.executeQuery();
+
+			List<Category> resultList = new ArrayList<>();
+
+			while (rs.next()) {
+				Category category = new Category();
+				category.setCategoryId(rs.getString("category_id"));
+				category.setCategoryName(rs.getString("category_name"));
+
+				resultList.add(category);
+			}
+			return resultList;
 		}
-		return resultList;
 	}
-	
-	//編集メソッド(修正前）
-	public void insert(Category caategory) throws Exception{
-		
-		Connection connection = getConnection();
-		
-		String sql = "UPDATE * FROM category";
-				
-		PreparedStatement statement = connection.prepareStatement(sql);
-		
-		statement.executeUpdate();
-		
-		connection.commit();
-		
-		
+
+	//編集メソッド
+	public void update(Category category) throws Exception {
+		String sql = "UPDATE categories SET category_name = ? WHERE category_id = ?";
+
+		try (Connection connection = DbConnection.open();
+				PreparedStatement statement = connection.prepareStatement(sql)) {
+
+			statement.setString(1, category.getCategoryName());
+			statement.setString(2, category.getCategoryId());
+
+			statement.executeUpdate();
+			
+		}
 	}
+
 	
 
 }

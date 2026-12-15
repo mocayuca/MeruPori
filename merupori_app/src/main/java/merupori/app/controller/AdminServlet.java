@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
 
 /**
@@ -31,10 +32,10 @@ public class AdminServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
-		try (GoodsDAO dao = new GoodsDAO()) {
-
+		try {
+			SGoodsDAO dao = new SGoodsDAO(); 
 			
-			List<Goods> resultList = dao.all();
+			List<Goods> resultList = dao.goodsall();
 
 			request.setAttribute("list", resultList);
 		} catch (Exception e) {

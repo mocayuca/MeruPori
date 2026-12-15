@@ -8,6 +8,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import merupori.app.model.dao.SGoodsDAO;
+import merupori.app.model.dao.UserDAO;
+
 /**
  * Servlet implementation class AdmindeleteServlet
  */
@@ -35,16 +38,17 @@ public class AdmindeleteServlet extends HttpServlet {
 		try {
 			//ユーザー削除（＋そのユーザーの全商品削除）
 			if (deleteUser != null && deleteUser.length > 0) {
-				try (UserDAO userDao = new UserDAO()) {
+				UserDAO userDao = new UserDAO();
 					userDao.deleteUser(deleteUser);
-				}
+				
 			}
 
 			//個別の商品削除
 			if (deleteGoods != null && deleteGoods.length > 0) {
-				try (GoodsDAO goodsDao = new GoodsDAO()) {
-					goodsDao.deleteGoods(deleteGoods);
-				}
+				
+					SGoodsDAO goodsDao = new SGoodsDAO();
+					goodsDao.deleteadmingoods(deleteGoods);
+				
 			}
 		} catch (Exception e) {
 			throw new ServletException(e);

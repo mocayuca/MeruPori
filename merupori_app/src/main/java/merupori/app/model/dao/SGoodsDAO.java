@@ -182,6 +182,43 @@ public class SGoodsDAO {
             return ps.executeUpdate() == 1;
         }
     }
+    
+ // ⑥ 商品全件一覧取得
+    public List<Goods> goodsall() throws SQLException {
+
+        List<Goods> list = new ArrayList<>();
+
+        String sql = "SELECT * FROM goods";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                list.add(mapGoods(rs));
+            }
+        }
+
+        return list;
+    }
+    
+    //⑦管理者商品削除
+    public void deleteadmingoods(String[] deleteGoods) throws Exception {
+
+		String sql = "DELETE FROM Goods WHERE goods_id= ?";
+
+		try (Connection connection = DbConnection.open();
+				PreparedStatement statement = connection.prepareStatement(sql)) {
+
+			for(String goodsId : deleteGoods) {
+			statement.setString(1,goodsId);
+
+			statement.executeUpdate();
+			}
+			
+		}
+
+	}
 
     // マスターテーブル共通取得
     private List<Map<String, String>> getMasterList(
@@ -244,4 +281,5 @@ public class SGoodsDAO {
             "deliveryname"
         );
     }
+    
 }

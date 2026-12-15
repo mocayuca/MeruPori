@@ -31,7 +31,7 @@ public class PurchaseServlet extends HttpServlet {
 		
 		request.setAttribute("goodsid", goodsid);
 		
-		request.getRequestDispatcher("/Purchase.jsp").forward(request, response);
+		request.getRequestDispatcher("/purchase.jsp").forward(request, response);
 	}
 
 	/**

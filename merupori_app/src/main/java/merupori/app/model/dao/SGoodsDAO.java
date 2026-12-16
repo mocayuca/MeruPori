@@ -47,7 +47,7 @@ public class SGoodsDAO {
         return goods;
     }
 
-    // ① 商品登録
+    // 〇 商品登録
     public boolean insertGoods(Goods goods) throws SQLException {
 
         String sql =
@@ -74,7 +74,7 @@ public class SGoodsDAO {
         }
     }
 
-    // ② 商品一覧取得
+    // 〇 商品一覧取得
     public List<Goods> getGoodsList() throws SQLException {
 
         List<Goods> list = new ArrayList<>();
@@ -94,7 +94,7 @@ public class SGoodsDAO {
         return list;
     }
 
-    // ③ 商品IDから取得
+    // 〇 商品IDから取得
     public Goods getGoodsById(String goodsid) throws SQLException {
 
         String sql =
@@ -116,7 +116,7 @@ public class SGoodsDAO {
         return null;
     }
 
-    // ④ 商品更新
+    // 〇 商品更新
     // 新しい画像がない場合は既存画像を維持する
     public boolean updateGoods(
             String goodsid,
@@ -169,7 +169,7 @@ public class SGoodsDAO {
         }
     }
 
-    // ⑤ 商品削除
+    // 〇 商品削除
     public boolean deleteGoods(
             String goodsid,
             String userid) throws SQLException {
@@ -190,7 +190,7 @@ public class SGoodsDAO {
         }
     }
 
-    // ⑥ 商品全件一覧取得
+    // 〇 商品全件一覧取得
     public List<Goods> goodsall() throws SQLException {
 
         List<Goods> list = new ArrayList<>();
@@ -210,7 +210,7 @@ public class SGoodsDAO {
         return list;
     }
 
-    // ⑦ 管理者商品削除
+    // 〇 管理者商品削除
     public void deleteadmingoods(String[] deleteGoods)
             throws SQLException {
 
@@ -262,7 +262,7 @@ public class SGoodsDAO {
         return list;
     }
 
-    // ⑧ カテゴリー一覧
+ // 〇 カテゴリー一覧
     public List<Map<String, String>> getCategoryList()
             throws SQLException {
 
@@ -274,7 +274,7 @@ public class SGoodsDAO {
         );
     }
 
-    // ⑨ 商品状態一覧
+    // 〇 商品状態一覧
     public List<Map<String, String>> getConditionList()
             throws SQLException {
 

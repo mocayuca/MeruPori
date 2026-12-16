@@ -46,9 +46,16 @@
 		</select>
 	</p>
 	
+	<p>
+		受取方法 :
+		<input type="text" name="pickup_point"
+		 value="<%= request.getAttribute("pickup_point") != null ? request.getAttribute("pickup_point") : "" %>"
+		 placeholder="例:路地裏、公園など">
+	</p>
+	
 	<input type="submit" value="決定">
 	
-	</from>
+	</form>
 			
 </body>
 </html>

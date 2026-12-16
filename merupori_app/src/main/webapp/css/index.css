@@ -662,3 +662,30 @@ html[data-theme="light"] .theme-toggle:hover {
         box-shadow 0.8s ease;
 }
 
+/* ========================================
+   登録完了画面：中央配置
+======================================== */
+
+.complete-layout {
+    position: relative;
+    left: auto;
+    transform: none;
+
+    margin: 0 auto;
+}
+
+/* 登録完了画面のメッセージを中央揃え */
+.complete-content {
+    text-align: center;
+}
+
+/* メッセージ内の各要素 */
+.complete-content h2,
+.complete-content p {
+    text-align: center;
+}
+
+/* 戻るリンクも中央に配置 */
+.complete-content .register-link {
+    text-align: center;
+}

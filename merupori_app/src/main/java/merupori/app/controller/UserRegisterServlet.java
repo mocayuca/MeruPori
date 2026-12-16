@@ -36,9 +36,9 @@ public class UserRegisterServlet extends HttpServlet {
 
 		request.setCharacterEncoding("UTF-8");
 
-		String name = request.getParameter("loginname");
+		String name = request.getParameter("userId");
 		String pass = request.getParameter("password");
-		String passConfirm = request.getParameter("passwordcheck");
+		String passConfirm = request.getParameter("passwordConfirm");
 
 		//空欄のチェック
 		if (name == null || name.isEmpty() || pass == null || pass.isEmpty() || passConfirm == null
@@ -47,7 +47,13 @@ public class UserRegisterServlet extends HttpServlet {
 			request.getRequestDispatcher("user-register.jsp").forward(request, response);
 			return;
 		}
-
+		
+		// パスワードの文字数チェック
+			if(pass.length() <8 || pass.length() > 50) {
+				request.setAttribute("errorMsg", "パスワードは8～50字で入力してください。");
+				request.getRequestDispatcher("user-register.jsp").forward(request, response);
+				return;
+			}
 		//パスワードが一致しているかのチェック
 		if (!pass.equals(passConfirm)) {
 			request.setAttribute("errorMsg", "パスワードが一致しません。");
@@ -73,8 +79,8 @@ public class UserRegisterServlet extends HttpServlet {
 			}
 
 			User user = new User();
-			user.setUserName(request.getParameter("loginname"));
-			user.setUserPass(request.getParameter("password"));
+			user.setUserName(name);
+			user.setUserPass(pass);
 
 			dao.insert(user);
 
@@ -82,7 +88,7 @@ public class UserRegisterServlet extends HttpServlet {
 			throw new ServletException(e);
 		}
 
-		response.sendRedirect("index.jsp");
+		response.sendRedirect("user-registercomp.jsp");
 
 	}
 

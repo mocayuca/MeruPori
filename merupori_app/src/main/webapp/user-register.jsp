@@ -10,7 +10,7 @@
 <title>Merpori｜新規登録</title>
 
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/css/style.css">
+	href="${pageContext.request.contextPath}/css/index.css">
 
 <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </head>
@@ -70,7 +70,8 @@
 					<div class="password-wrapper">
 
 						<input id="password" name="password" type="password"
-							placeholder="パスワードを入力" autocomplete="new-password" required>
+							placeholder="パスワードを入力" autocomplete="new-password"
+							maxlength="50" required>
 
 						<button type="button" class="password-toggle"
 							data-password-target="password" aria-label="パスワードを表示"
@@ -86,7 +87,8 @@
 					<div class="password-wrapper">
 
 						<input id="passwordConfirm" name="passwordConfirm" type="password"
-							placeholder="もう一度パスワードを入力" autocomplete="new-password" required>
+							placeholder="もう一度パスワードを入力" autocomplete="new-password"
+							 maxlength="50" required>
 
 						<button type="button" class="password-toggle"
 							data-password-target="passwordConfirm" aria-label="パスワードを表示"
@@ -177,7 +179,23 @@
 
 	    // 登録ボタンを押したとき
 	    form.addEventListener("submit", (event) => {
+				// 文字数チェック
+				if(password.value.length < 8 || password.value.length > 50){
+					event.preventDefault();
 
+					passwordError.textContent =
+						"※パスワードは8～50字で入力してください。";
+
+					passwordError.classList.add("show");
+
+			        password.focus();
+
+			        return;
+			    }
+
+
+		    
+				// 一致のチェック
 	        if (password.value !== passwordConfirm.value) {
 
 	            // フォーム送信を中止
@@ -191,13 +209,13 @@
 
 	            passwordConfirm.focus();
 
-	        } else {
+	            return;
+	        }
 
-	            // エラーを非表示
+	            // 問題なければエラーを非表示
 	            passwordError.textContent = "";
 	            passwordError.classList.remove("show");
 
-	        }
 
 	    });
 

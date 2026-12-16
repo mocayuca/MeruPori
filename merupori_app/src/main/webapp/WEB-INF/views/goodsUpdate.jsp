@@ -112,27 +112,37 @@ button {
 			<input type="text" name="goodsname" maxlength="100"
 				value="<%=goods.getGoodsname()%>" required> <label>商品価格（円）</label>
 			<input type="number" name="price" min="1" step="1"
-				value="<%=goods.getPrice()%>" required> <label>カテゴリー</label>
+				value="<%=goods.getPrice()%>" required> 
+				<!-- カテゴリー -->
+			<label>カテゴリー</label>
+
 			<select name="categoryid" required>
-				<option value="">選択してください</option>
+    		<option value="">選択してください</option>
 
-				<%
-				if (categoryList != null) {
-					for (Map<String, String> item : categoryList) {
-				%>
+    <%
+    if (categoryList != null) {
+        for (Map<String, String> item : categoryList) {
 
-				<option value="<%=item.get("id")%>"
-					<%=item.get("id").equals(goods.getCategoryid())
-		? "selected"
-		: ""%>>
-					<%=item.get("name")%>
-				</option>
+            String categoryId = item.get("id");
 
-				<%
-				}
-				}
-				%>
-			</select> <label>商品説明</label>
+            boolean selected =
+                categoryId != null
+                && categoryId.equals(
+                    String.valueOf(goods.getCategoryid())
+                );
+    %>
+
+    <option value="<%= categoryId %>"
+        <%= selected ? "selected" : "" %>>
+        <%= item.get("name") %>
+    </option>
+
+    <%
+        }
+    }
+    %>
+</select>
+		<label>商品説明</label>
 			<textarea name="memo" maxlength="1000" required><%=goods.getMemo() == null ? "" : goods.getMemo()%></textarea>
 
 			<label>商品状態</label> <select name="conditionid" required>

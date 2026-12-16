@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
@@ -22,13 +21,13 @@
             <a href="menu.jsp">メニュー</a>
             <a href="testadministrator.jsp">管理者画面</a>
         </nav>
-<button class="theme-toggle" id="themeToggle" type="button"
-                    aria-label="ライトモードとダークモードを切り替える"
-                    title="テーマ切り替え">
-                <span aria-hidden="true">☀</span>
-                <span class="toggle-divider" aria-hidden="true">|</span>
-                <span aria-hidden="true">☾</span>
-            </button>
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="ライトモードとダークモードを切り替える"
+                title="テーマ切り替え">
+            <span aria-hidden="true">☀</span>
+            <span class="toggle-divider" aria-hidden="true">|</span>
+            <span aria-hidden="true">☾</span>
+        </button>
     </div>
 </header>
 
@@ -52,9 +51,9 @@
             </span>
         </div>
 
-        <form action="<%= request.getContextPath() %>/EditCategoryServlet"
-              method="POST"
-              onsubmit="return confirmCategoryChange();">
+        <form id="categoryEditForm"
+              action="<%= request.getContextPath() %>/EditCategoryServlet"
+              method="POST">
 
             <%
                 List<Category> categoryList =
@@ -146,8 +145,89 @@
         );
     });
 
-    function confirmCategoryChange() {
-        return confirm("カテゴリーの変更を保存しますか？");
+    const MAX_CATEGORY_LENGTH = 50;
+    const categoryForm = document.getElementById("categoryEditForm");
+
+    function normalizeCategoryName(value) {
+        return value.trim().toLowerCase();
+    }
+
+    function validateSingleInput(input, allInputs) {
+        const rawValue = input.value;
+        const trimmedValue = rawValue.trim();
+
+        input.setCustomValidity("");
+
+        if (trimmedValue === "") {
+            input.setCustomValidity("カテゴリー名を入力してください（空欄・空白のみは不可）。");
+            return false;
+        }
+
+        if (trimmedValue.length > MAX_CATEGORY_LENGTH) {
+            input.setCustomValidity("カテゴリー名は" + MAX_CATEGORY_LENGTH + "文字以内で入力してください。");
+            return false;
+        }
+
+        const normalizedCurrent = normalizeCategoryName(trimmedValue);
+        for (const otherInput of allInputs) {
+            if (otherInput === input) continue;
+
+            const normalizedOther = normalizeCategoryName(otherInput.value);
+            if (normalizedOther !== "" && normalizedOther === normalizedCurrent) {
+                input.setCustomValidity("「" + trimmedValue + "」は他のカテゴリーと重複しています。別の名前を入力してください。");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    function validateAllInputs(showMessageForFirstInvalid) {
+        const inputs = Array.from(document.querySelectorAll(".category-name-input"));
+        let firstInvalidInput = null;
+
+        for (const input of inputs) {
+            const isValid = validateSingleInput(input, inputs);
+            if (!isValid && !firstInvalidInput) {
+                firstInvalidInput = input;
+            }
+        }
+
+        if (firstInvalidInput) {
+            if (showMessageForFirstInvalid) {
+                firstInvalidInput.reportValidity();
+                firstInvalidInput.focus();
+            }
+            return false;
+        }
+
+        return true;
+    }
+
+    document.querySelectorAll(".category-name-input").forEach(function(input) {
+        input.addEventListener("input", function() {
+            validateAllInputs(false);
+        });
+
+        input.addEventListener("invalid", function() {
+            if (input.validity.valueMissing) {
+                input.setCustomValidity("カテゴリー名を入力してください（空欄・空白のみは不可）。");
+            }
+        });
+    });
+
+    if (categoryForm) {
+        categoryForm.addEventListener("submit", function(event) {
+            const isAllValid = validateAllInputs(true);
+            if (!isAllValid) {
+                event.preventDefault();
+                return;
+            }
+
+            if (!confirm("カテゴリーの変更を保存しますか？")) {
+                event.preventDefault();
+            }
+        });
     }
 </script>
 

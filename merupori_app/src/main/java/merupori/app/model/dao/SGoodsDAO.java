@@ -33,7 +33,10 @@ public class SGoodsDAO {
 
         goods.setMemo(rs.getString("memo"));
         goods.setStatus(rs.getBoolean("status"));
+
+        // category_idはINTEGER
         goods.setCategoryid(rs.getInt("category_id"));
+
         goods.setUserid(rs.getString("user_id"));
         goods.setConditionid(rs.getString("condition_id"));
         goods.setDeliveryid(rs.getString("delivery_id"));
@@ -50,7 +53,7 @@ public class SGoodsDAO {
         String sql =
             "INSERT INTO goods "
             + "(goods_name, price, register_date, memo, status, "
-            + "category_id, user_id, condition_id, derivery_id, "
+            + "category_id, user_id, condition_id, delivery_id, "
             + "image_data, image_type) "
             + "VALUES (?, ?, CURRENT_TIMESTAMP, ?, TRUE, ?, ?, ?, ?, ?, ?)";
 
@@ -76,7 +79,8 @@ public class SGoodsDAO {
 
         List<Goods> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM goods ORDER BY goods_id";
+        String sql =
+            "SELECT * FROM goods ORDER BY goods_id";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -94,7 +98,7 @@ public class SGoodsDAO {
     public Goods getGoodsById(String goodsid) throws SQLException {
 
         String sql =
-            "SELECT * FROM goods WHERE goodsid = ?";
+            "SELECT * FROM goods WHERE goods_id = ?";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -120,25 +124,27 @@ public class SGoodsDAO {
             String goodsname,
             int price,
             String memo,
-            String categoryid,
-            int conditionid,
+            int categoryid,
+            String conditionid,
             String deliveryid,
             byte[] imageData,
             String imageType) throws SQLException {
 
         String sql =
             "UPDATE goods SET "
-            + "goodsname = ?, "
+            + "goods_name = ?, "
             + "price = ?, "
             + "memo = ?, "
-            + "categoryid = ?, "
-            + "conditionid = ?, "
-            + "deriveryid = ?, "
+            + "category_id = ?, "
+            + "condition_id = ?, "
+            + "delivery_id = ?, "
             + "image_data = CASE WHEN ? IS NULL "
             + "THEN image_data ELSE ? END, "
             + "image_type = CASE WHEN ? IS NULL "
             + "THEN image_type ELSE ? END "
-            + "WHERE goodsid = ? AND userid = ? AND status = TRUE";
+            + "WHERE goods_id = ? "
+            + "AND user_id = ? "
+            + "AND status = TRUE";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -146,12 +152,13 @@ public class SGoodsDAO {
             ps.setString(1, goodsname);
             ps.setInt(2, price);
             ps.setString(3, memo);
-            ps.setString(4, categoryid);
-            ps.setInt(5, conditionid);
+            ps.setInt(4, categoryid);
+            ps.setString(5, conditionid);
             ps.setString(6, deliveryid);
 
             ps.setBytes(7, imageData);
             ps.setBytes(8, imageData);
+
             ps.setString(9, imageType);
             ps.setString(10, imageType);
 
@@ -169,8 +176,8 @@ public class SGoodsDAO {
 
         String sql =
             "DELETE FROM goods "
-            + "WHERE goodsid = ? "
-            + "AND userid = ? "
+            + "WHERE goods_id = ? "
+            + "AND user_id = ? "
             + "AND status = TRUE";
 
         try (Connection con = DbConnection.open();
@@ -182,13 +189,14 @@ public class SGoodsDAO {
             return ps.executeUpdate() == 1;
         }
     }
-    
- // 〇商品全件一覧取得
+
+    // ⑥ 商品全件一覧取得
     public List<Goods> goodsall() throws SQLException {
 
         List<Goods> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM goods";
+        String sql =
+            "SELECT * FROM goods ORDER BY goods_id";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -201,24 +209,32 @@ public class SGoodsDAO {
 
         return list;
     }
-    
-    //〇管理者商品削除
-    public void deleteadmingoods(String[] deleteGoods) throws Exception {
 
-		String sql = "DELETE FROM Goods WHERE goods_id= ?";
+    // ⑦ 管理者商品削除
+    public void deleteadmingoods(String[] deleteGoods)
+            throws SQLException {
 
-		try (Connection connection = DbConnection.open();
-				PreparedStatement statement = connection.prepareStatement(sql)) {
+        if (deleteGoods == null || deleteGoods.length == 0) {
+            return;
+        }
 
-			for(String goodsId : deleteGoods) {
-			statement.setString(1,goodsId);
+        String sql =
+            "DELETE FROM goods WHERE goods_id = ?";
 
-			statement.executeUpdate();
-			}
-			
-		}
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-	}
+            for (String goodsId : deleteGoods) {
+
+                if (goodsId != null && !goodsId.isBlank()) {
+                    ps.setString(1, goodsId);
+                    ps.addBatch();
+                }
+            }
+
+            ps.executeBatch();
+        }
+    }
 
     // マスターテーブル共通取得
     private List<Map<String, String>> getMasterList(
@@ -246,7 +262,7 @@ public class SGoodsDAO {
         return list;
     }
 
-    // ⑥ カテゴリー一覧
+    // ⑧ カテゴリー一覧
     public List<Map<String, String>> getCategoryList()
             throws SQLException {
 
@@ -258,28 +274,28 @@ public class SGoodsDAO {
         );
     }
 
-    // ⑦ 商品状態一覧
+    // ⑨ 商品状態一覧
     public List<Map<String, String>> getConditionList()
             throws SQLException {
 
         return getMasterList(
-            "SELECT conditionid, condition_name "
+            "SELECT condition_id, condition_name "
             + "FROM conditions ORDER BY condition_id",
             "condition_id",
             "condition_name"
         );
     }
 
-    // ⑧ 配達方法一覧
+ // 配送方法一覧
     public List<Map<String, String>> getDeliveryList()
             throws SQLException {
 
         return getMasterList(
             "SELECT delivery_id, deliveryname "
             + "FROM delivery ORDER BY delivery_id",
-            "deliveryid",
+            "delivery_id",
             "deliveryname"
         );
-    }
     
+    }
 }

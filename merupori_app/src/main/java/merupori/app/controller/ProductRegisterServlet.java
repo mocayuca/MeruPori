@@ -23,22 +23,36 @@ import merupori.app.model.dto.Goods;
 )
 public class ProductRegisterServlet extends HttpServlet {
 
+    // カテゴリーIDチェック
     private boolean validCategory(String id) {
-        return id != null && id.matches("C000[1-9]");
+
+        if (id == null) {
+            return false;
+        }
+
+        try {
+            int categoryid = Integer.parseInt(id);
+            return categoryid >= 1 && categoryid <= 6;
+
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
+    // 商品状態チェック
     private boolean validCondition(String id) {
         return id != null && id.matches("[1-4]");
     }
 
+    // 配達方法チェック
     private boolean validDelivery(String id) {
         return "D0001".equals(id) || "D0002".equals(id);
     }
 
     // マスター情報をJSPに渡す
     private void setMasterList(
-            HttpServletRequest request, SGoodsDAO dao)
-            throws Exception {
+            HttpServletRequest request,
+            SGoodsDAO dao) throws Exception {
 
         request.setAttribute(
             "categoryList", dao.getCategoryList());
@@ -52,19 +66,23 @@ public class ProductRegisterServlet extends HttpServlet {
 
     // 商品登録画面表示
     @Override
-    protected void doGet(HttpServletRequest request,
+    protected void doGet(
+            HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
 
         HttpSession session = request.getSession(false);
 
-        if (session == null || session.getAttribute("userid") == null) {
+        if (session == null
+                || session.getAttribute("userid") == null) {
+
             response.sendRedirect(
                 request.getContextPath() + "/LoginServlet");
             return;
         }
 
         try {
+
             SGoodsDAO dao = new SGoodsDAO();
 
             setMasterList(request, dao);
@@ -74,6 +92,7 @@ public class ProductRegisterServlet extends HttpServlet {
             ).forward(request, response);
 
         } catch (Exception e) {
+
             throw new ServletException(
                 "商品登録画面の表示に失敗しました。", e);
         }
@@ -81,7 +100,8 @@ public class ProductRegisterServlet extends HttpServlet {
 
     // 商品登録処理
     @Override
-    protected void doPost(HttpServletRequest request,
+    protected void doPost(
+            HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -89,38 +109,55 @@ public class ProductRegisterServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
 
-        if (session == null || session.getAttribute("userid") == null) {
+        if (session == null
+                || session.getAttribute("userid") == null) {
+
             response.sendRedirect(
                 request.getContextPath() + "/LoginServlet");
             return;
         }
 
-        String userid = (String) session.getAttribute("userid");
+        String userid =
+            (String) session.getAttribute("userid");
 
-        String goodsname = request.getParameter("goodsname");
-        String priceText = request.getParameter("price");
-        String memo = request.getParameter("memo");
-        String categoryid = request.getParameter("categoryid");
-        String conditionid = request.getParameter("conditionid");
-        String deriveryid = request.getParameter("deriveryid");
+        String goodsname =
+            request.getParameter("goodsname");
+
+        String priceText =
+            request.getParameter("price");
+
+        String memo =
+            request.getParameter("memo");
+
+        String categoryidText =
+            request.getParameter("categoryid");
+
+        String conditionid =
+            request.getParameter("conditionid");
+
+        String deriveryid =
+            request.getParameter("deriveryid");
 
         try {
 
-            // DAOを最初に宣言
             SGoodsDAO dao = new SGoodsDAO();
 
             // 入力チェック
-            if (goodsname == null || goodsname.isBlank()
+            if (goodsname == null
+                    || goodsname.isBlank()
                     || goodsname.length() > 100
-                    || priceText == null || priceText.isBlank()
-                    || memo == null || memo.isBlank()
+                    || priceText == null
+                    || priceText.isBlank()
+                    || memo == null
+                    || memo.isBlank()
                     || memo.length() > 1000
-                    || !validCategory(categoryid)
+                    || !validCategory(categoryidText)
                     || !validCondition(conditionid)
                     || !validDelivery(deriveryid)) {
 
                 request.setAttribute(
-                    "error", "すべての項目を正しく入力してください。");
+                    "error",
+                    "すべての項目を正しく入力してください。");
 
                 setMasterList(request, dao);
 
@@ -135,6 +172,7 @@ public class ProductRegisterServlet extends HttpServlet {
             int price;
 
             try {
+
                 price = Integer.parseInt(priceText);
 
                 if (price <= 0) {
@@ -144,18 +182,41 @@ public class ProductRegisterServlet extends HttpServlet {
             } catch (NumberFormatException e) {
 
                 request.setAttribute(
-                    "error", "価格は1以上の整数で入力してください。");
+                    "error",
+                    "価格は1以上の整数で入力してください。");
 
                 setMasterList(request, dao);
 
                 request.getRequestDispatcher(
-                	    "/WEB-INF/views/productRegister.jsp"
-                	).forward(request, response);
+                    "/WEB-INF/views/productRegister.jsp"
+                ).forward(request, response);
 
                 return;
             }
 
-         // 商品画像取得（任意）
+            // カテゴリーIDをINTEGERに変換
+            int categoryid;
+
+            try {
+
+                categoryid = Integer.parseInt(categoryidText);
+
+            } catch (NumberFormatException e) {
+
+                request.setAttribute(
+                    "error",
+                    "カテゴリーを正しく選択してください。");
+
+                setMasterList(request, dao);
+
+                request.getRequestDispatcher(
+                    "/WEB-INF/views/productRegister.jsp"
+                ).forward(request, response);
+
+                return;
+            }
+
+            // 商品画像取得（任意）
             Part imagePart = request.getPart("image");
 
             byte[] imageData = null;
@@ -164,15 +225,16 @@ public class ProductRegisterServlet extends HttpServlet {
             // 画像が選択されている場合のみ処理
             if (imagePart != null && imagePart.getSize() > 0) {
 
-                // 画像形式チェック
                 imageType = imagePart.getContentType();
 
+                // 画像形式チェック
                 if (!"image/jpeg".equals(imageType)
                         && !"image/png".equals(imageType)
                         && !"image/gif".equals(imageType)) {
 
                     request.setAttribute(
-                        "error", "画像形式が正しくありません。");
+                        "error",
+                        "画像形式はJPEG、PNG、GIFのみ対応しています。");
 
                     setMasterList(request, dao);
 
@@ -184,7 +246,9 @@ public class ProductRegisterServlet extends HttpServlet {
                 }
 
                 // 画像データ取得
-                try (InputStream input = imagePart.getInputStream()) {
+                try (InputStream input =
+                        imagePart.getInputStream()) {
+
                     imageData = input.readAllBytes();
                 }
             }
@@ -196,10 +260,14 @@ public class ProductRegisterServlet extends HttpServlet {
             goods.setPrice(price);
             goods.setMemo(memo);
             goods.setStatus(true);
+
+            // INTEGER型のカテゴリーID
             goods.setCategoryid(categoryid);
+
             goods.setUserid(userid);
             goods.setConditionid(conditionid);
             goods.setDeliveryid(deriveryid);
+
             goods.setImageData(imageData);
             goods.setImageType(imageType);
 
@@ -209,12 +277,14 @@ public class ProductRegisterServlet extends HttpServlet {
             if (result) {
 
                 response.sendRedirect(
-                    request.getContextPath() + "/GoodsListServlet");
+                    request.getContextPath()
+                    + "/GoodsListServlet");
 
             } else {
 
                 request.setAttribute(
-                    "error", "商品登録に失敗しました。");
+                    "error",
+                    "商品登録に失敗しました。");
 
                 setMasterList(request, dao);
 
@@ -224,6 +294,7 @@ public class ProductRegisterServlet extends HttpServlet {
             }
 
         } catch (Exception e) {
+
             throw new ServletException(
                 "商品登録処理中にエラーが発生しました。", e);
         }

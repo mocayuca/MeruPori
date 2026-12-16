@@ -63,6 +63,8 @@
                 if (categoryList != null && !categoryList.isEmpty()) {
             %>
 
+            <div id="validationMessage" role="alert" aria-live="polite" style="display:none; color:#ff6b6b; margin-bottom:12px;"></div>
+
             <div class="category-table-wrapper">
                 <table class="category-table">
                     <thead>
@@ -146,7 +148,60 @@
         );
     });
 
+    function showValidationMessage(message) {
+        const msgEl = document.getElementById("validationMessage");
+        if (!msgEl) {
+            alert(message);
+            return;
+        }
+        msgEl.textContent = message;
+        msgEl.style.display = "block";
+    }
+
+    function clearValidationMessage() {
+        const msgEl = document.getElementById("validationMessage");
+        if (!msgEl) return;
+        msgEl.textContent = "";
+        msgEl.style.display = "none";
+    }
+
+    function validateCategoryInputs() {
+        clearValidationMessage();
+        const inputs = Array.from(document.querySelectorAll(".category-name-input"));
+        const seen = new Set();
+
+        for (let i = 0; i < inputs.length; i++) {
+            const rawValue = inputs[i].value;
+            const trimmedValue = rawValue.trim();
+
+            if (trimmedValue.length === 0) {
+                showValidationMessage("カテゴリー名を入力してください（空欄は不可です）。");
+                inputs[i].focus();
+                return false;
+            }
+
+            if (rawValue.length > 50 || trimmedValue.length > 50) {
+                showValidationMessage("カテゴリー名は50文字以下で入力してください。");
+                inputs[i].focus();
+                return false;
+            }
+
+            const normalized = trimmedValue.toLowerCase();
+            if (seen.has(normalized)) {
+                showValidationMessage("カテゴリー名が重複しています（「" + trimmedValue + "」）。");
+                inputs[i].focus();
+                return false;
+            }
+            seen.add(normalized);
+        }
+
+        return true;
+    }
+
     function confirmCategoryChange() {
+        if (!validateCategoryInputs()) {
+            return false;
+        }
         return confirm("カテゴリーの変更を保存しますか？");
     }
 </script>

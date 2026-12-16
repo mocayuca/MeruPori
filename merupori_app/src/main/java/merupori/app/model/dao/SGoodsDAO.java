@@ -291,10 +291,10 @@ public class SGoodsDAO {
             throws SQLException {
 
         return getMasterList(
-            "SELECT delivery_id, deliveryname "
-            + "FROM delivery ORDER BY delivery_id",
+            "SELECT delivery_id, delivery_name "
+            + "FROM deliveries ORDER BY delivery_id",
             "delivery_id",
-            "deliveryname"
+            "delivery_name"
         );
     
     }

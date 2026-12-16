@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
@@ -16,11 +15,11 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="menu.jsp" class="site-logo">Merpori</a>
+        <a href="<%= request.getContextPath() %>/menu.jsp" class="site-logo">Merpori</a>
 
         <nav class="header-nav">
-            <a href="menu.jsp">メニュー</a>
-            <a href="testadministrator.jsp">管理者画面</a>
+            <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+            <a href="<%= request.getContextPath() %>/AdminServlet">管理者画面</a>
         </nav>
 <button class="theme-toggle" id="themeToggle" type="button"
                     aria-label="ライトモードとダークモードを切り替える"

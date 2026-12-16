@@ -43,6 +43,10 @@ public class SGoodsDAO {
 
         goods.setImageData(rs.getBytes("image_data"));
         goods.setImageType(rs.getString("image_type"));
+        
+        goods.setCategoryName(rs.getString("category_name"));
+        goods.setConditionName(rs.getString("condition_name"));
+        goods.setDeliveryName(rs.getString("delivery_name"));
 
         return goods;
     }
@@ -74,13 +78,24 @@ public class SGoodsDAO {
         }
     }
 
-    // 〇 商品一覧取得
+ // 商品一覧取得
     public List<Goods> getGoodsList() throws SQLException {
 
         List<Goods> list = new ArrayList<>();
 
         String sql =
-            "SELECT * FROM goods ORDER BY goods_id";
+            "SELECT g.*, "
+            + "c.category_name, "
+            + "co.condition_name, "
+            + "d.delivery_name "
+            + "FROM goods g "
+            + "LEFT JOIN categories c "
+            + "ON g.category_id = c.category_id "
+            + "LEFT JOIN conditions co "
+            + "ON g.condition_id = co.condition_id "
+            + "LEFT JOIN deliveries d "
+            + "ON g.delivery_id = d.delivery_id "
+            + "ORDER BY g.goods_id";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -93,12 +108,23 @@ public class SGoodsDAO {
 
         return list;
     }
-
     // 〇 商品IDから取得
+ // 商品IDから取得
     public Goods getGoodsById(String goodsid) throws SQLException {
 
         String sql =
-            "SELECT * FROM goods WHERE goods_id = ?";
+            "SELECT g.*, "
+            + "c.category_name, "
+            + "co.condition_name, "
+            + "d.delivery_name "
+            + "FROM goods g "
+            + "LEFT JOIN categories c "
+            + "ON g.category_id = c.category_id "
+            + "LEFT JOIN conditions co "
+            + "ON g.condition_id = co.condition_id "
+            + "LEFT JOIN deliveries d "
+            + "ON g.delivery_id = d.delivery_id "
+            + "WHERE g.goods_id = ?";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql)) {

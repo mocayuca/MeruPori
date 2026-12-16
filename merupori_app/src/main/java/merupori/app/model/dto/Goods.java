@@ -17,8 +17,36 @@ public class Goods {
     private String deliveryid;
     private byte[] imageData;
     private String imageType;
+    private String pickupPoint;
+    private String categoryName;
+    private String conditionName;
+    private String deliveryName;
 
-    public String getGoodsid() {
+    public String getCategoryName() {
+		return categoryName;
+	}
+
+	public void setCategoryName(String categoryName) {
+		this.categoryName = categoryName;
+	}
+
+	public String getConditionName() {
+		return conditionName;
+	}
+
+	public void setConditionName(String conditionName) {
+		this.conditionName = conditionName;
+	}
+
+	public String getDeliveryName() {
+		return deliveryName;
+	}
+
+	public void setDeliveryName(String deliveryName) {
+		this.deliveryName = deliveryName;
+	}
+
+	public String getGoodsid() {
         return goodsid;
     }
 
@@ -113,5 +141,13 @@ public class Goods {
 
     public void setImageType(String imageType) {
         this.imageType = imageType;
+    }
+    
+    public String getPickupPoint() {
+        return pickupPoint;
+    }
+
+    public void setPickupPoint(String pickupPoint) {
+        this.pickupPoint = pickupPoint;
     }
 }

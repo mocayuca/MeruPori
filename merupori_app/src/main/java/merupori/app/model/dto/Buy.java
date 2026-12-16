@@ -8,8 +8,15 @@ public class Buy {
 	private String userId;
 	private String goodsId;
 	private LocalDateTime buyDate;
+	private String pickup_point;
 	
 	
+	public String getPickup_point() {
+		return pickup_point;
+	}
+	public void setPickup_point(String pickup_point) {
+		this.pickup_point = pickup_point;
+	}
 	public String getBuyId() {
 		return buyId;
 	}

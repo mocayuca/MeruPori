@@ -46,7 +46,7 @@
 		</select>
 	</p>
 	
-	<input type="submit" value="購入する">
+	<input type="submit" value="決定">
 	
 	</from>
 			

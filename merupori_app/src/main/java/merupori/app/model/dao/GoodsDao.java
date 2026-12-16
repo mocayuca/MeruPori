@@ -26,17 +26,17 @@ public class GoodsDao {
 		List<Goods> resultList = new ArrayList<>();
 		while (rs.next()) {
 			Goods gs = new Goods();
-			gs.setGoodsid(rs.getString("goodsId"));
-			gs.setGoodsname(rs.getString("goodsName"));
+			gs.setGoodsid(rs.getString("goods_id"));
+			gs.setGoodsname(rs.getString("goods_name"));
 			gs.setPrice(rs.getInt("price"));
-			Timestamp ts = rs.getTimestamp("registerDate");
+			Timestamp ts = rs.getTimestamp("register_date");
 			gs.setRegisterdate(ts != null ? ts.toLocalDateTime() : null);
 			gs.setMemo(rs.getString("memo"));
 			gs.setStatus(rs.getBoolean("status"));
-			gs.setCategoryid(rs.getInt("categoryId"));
-			gs.setUserid(rs.getString("userId"));
-			gs.setConditionid(rs.getString("conditionId"));
-			gs.setDeliveryid(rs.getString("deliveryId"));
+			gs.setCategoryid(rs.getInt("category_id"));
+			gs.setUserid(rs.getString("user_id"));
+			gs.setConditionid(rs.getString("condition_id"));
+			gs.setDeliveryid(rs.getString("delivery_id"));
 		
 			resultList.add(gs);
 		}

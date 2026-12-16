@@ -24,6 +24,7 @@
 						<th>購入ID</th>
 						<th>商品ID</th>
 						<th>購入日</th>
+						<th>受取場所<th>
 					</tr>
 				</thead>
 				<tbody>
@@ -34,6 +35,7 @@
 						<td><c:out value="${buy.buyId}" /></td>
 						<td><c:out value="${buy.goodsId}" /></td>
 						<td><c:out value="${buy.buyDate}" /></td>
+						<td><c:out value="${buy.pickup_point}" /></td>
 					</tr>
 				</c:forEach>
 			</tbody>

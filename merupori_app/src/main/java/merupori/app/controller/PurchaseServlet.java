@@ -27,15 +27,19 @@ public class PurchaseServlet extends HttpServlet {
 	 * 購入画面を表示する
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String goodsid = request.getParameter("goodsid");
+		String goodsId = request.getParameter("goodsId");
+		if (goodsId == null || goodsId.isBlank()) {
+			goodsId = request.getParameter("goodsid");
+		}
 		
-		request.setAttribute("goodsid", goodsid);
+		request.setAttribute("goodsId", goodsId);
+		request.setAttribute("goodsId", goodsId);
 		
 		request.getRequestDispatcher("/purchase.jsp").forward(request, response);
 	}
 
 	/**
-	 * 購入処理
+	 * 購入確認画面への遷移
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		request.setCharacterEncoding("UTF-8");
@@ -43,15 +47,16 @@ public class PurchaseServlet extends HttpServlet {
 		// セッションを取得する
 		HttpSession session = request.getSession(false);
 		
-		if(session == null || session.getAttribute("userId") == null) {
-			response.sendRedirect(request.getContextPath() + "/index.jsp");
-			return;
-		}
+		//if(session == null || session.getAttribute("userId") == null) {
+			//response.sendRedirect(request.getContextPath() + "/index.jsp");
+			//return;
+		//}
 		
 		// ログインユーザーID
 		String userId = (String) session.getAttribute("userId");
 		
 		// フォームから入力内容を取得する
+		String action = request.getParameter("action");
 		String goodsId = request.getParameter("goodsId");
 		String payName = request.getParameter("payName");
 		String deliveryName = request.getParameter("deliveryName");
@@ -75,6 +80,7 @@ public class PurchaseServlet extends HttpServlet {
 		}
 		
 		// 購入情報を作成
+		if ("complete".equals(action)) {
 		Buy by = new Buy();
 		
 		// UUID.randomUUID()...IDの自動生成
@@ -97,9 +103,18 @@ public class PurchaseServlet extends HttpServlet {
 			request.setAttribute("errorMessage", "購入処理に失敗しました。もう一度お試しください。");
 			
 			request.setAttribute("goodsId", goodsId);
+			request.setAttribute("payName", payName);
+			request.setAttribute("deliveryName", deliveryName);
 			
-			request.getRequestDispatcher("/purchase.jsp").forward(request, response);
+			request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
 		}
+		return;
 	}
-
+	// 通常送信
+		request.setAttribute("goodsId", goodsId);
+		request.setAttribute("payName", payName);
+		request.setAttribute("deliveryName", deliveryName);
+		
+		request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);	
+	}
 }

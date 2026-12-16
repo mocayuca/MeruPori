@@ -52,6 +52,11 @@
 			<td><%= goods.getUserid() %></td>
 			<td><%= goods.getRegisterdate() %></td>
 			<td><%= goods.getMemo() %></td>
+			<td>
+				<a href="<%= request.getContextPath() %>/PurchaseServlet?goodsid=<%= goods.getGoodsid() %>">
+				購入する
+				</a>
+			</td>
 		</tr>
 		<% } %>
 		</tbody>

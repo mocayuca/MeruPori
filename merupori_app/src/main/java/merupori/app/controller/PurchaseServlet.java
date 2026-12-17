@@ -107,7 +107,7 @@ public class PurchaseServlet extends HttpServlet {
 			
 			if(!stockUpdated) {
 				request.setAttribute("errorMessage","在庫の更新に失敗しました。");
-				request.getRequestDispatcher("/WEB=INF/views/parchaseCheck.jsp").forward(request, response);
+				request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
 				return;
 			}
 			

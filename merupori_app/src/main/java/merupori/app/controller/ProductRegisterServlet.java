@@ -39,9 +39,9 @@ public class ProductRegisterServlet extends HttpServlet {
         }
     }
 
-    // 商品状態チェック
+ // 商品状態チェック
     private boolean validCondition(String id) {
-        return id != null && id.matches("[1-4]");
+        return id != null && id.matches("C000[0-6]");
     }
 
     // 配達方法チェック

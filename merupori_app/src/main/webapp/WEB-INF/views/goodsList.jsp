@@ -175,7 +175,19 @@ button {
 				配送方法：
 				<%=goods.getDeliveryName()%>
 			</p>
+			<p>
+    		<span class="label">購入日時：</span>
+   			<%=goods.getBuyDate() != null
+      		  ? goods.getBuyDate()
+       		 : "未購入"%>
+			</p>
 
+<p>
+    <span class="label">受取場所：</span>
+    <%=goods.getPickup_point() != null
+        ? goods.getPickup_point()
+        : "未設定"%>
+</p>
 		
 
 		</div>

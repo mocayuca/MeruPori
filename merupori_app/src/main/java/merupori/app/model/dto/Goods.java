@@ -17,11 +17,12 @@ public class Goods {
     private String deliveryid;
     private byte[] imageData;
     private String imageType;
-    private String pickupPoint;
+    private String pickup_point;
     private String categoryName;
     private String conditionName;
     private String deliveryName;
     private String userName;
+    private LocalDateTime buyDate;
 
     public String getUserName() {
 		return userName;
@@ -152,11 +153,18 @@ public class Goods {
         this.imageType = imageType;
     }
     
-    public String getPickupPoint() {
-        return pickupPoint;
+    public String getPickup_Point() {
+        return pickup_point;
     }
 
-    public void setPickupPoint(String pickupPoint) {
-        this.pickupPoint = pickupPoint;
+    public void setPickup_Point(String pickup_point) {
+        this.pickup_point = pickup_point;
+    }
+    public LocalDateTime getBuyDate() {
+        return buyDate;
+    }
+
+    public void setBuyDate(LocalDateTime buyDate) {
+        this.buyDate = buyDate;
     }
 }

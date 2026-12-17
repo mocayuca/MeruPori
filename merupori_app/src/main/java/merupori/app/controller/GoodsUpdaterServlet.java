@@ -23,20 +23,20 @@ import merupori.app.model.dto.Goods;
 )
 public class GoodsUpdaterServlet extends HttpServlet {
 
-    // カテゴリーIDチェック（1～6）
-    private boolean validCategory(String id) {
-        return id != null && id.matches("[1-6]");
-    }
+	// カテゴリーIDチェック（0～9）
+	private boolean validCategory(String id) {
+	    return id != null && id.matches("[0-9]");
+	}
 
-    // 商品状態チェック
-    private boolean validCondition(String id) {
-        return id != null && id.matches("[1-4]");
-    }
+	// 商品状態チェック（C0000～C0004）
+	private boolean validCondition(String id) {
+	    return id != null && id.matches("C000[0-4]");
+	}
 
-    // 配送方法チェック
-    private boolean validDelivery(String id) {
-        return "D0001".equals(id) || "D0002".equals(id);
-    }
+	// 配送方法チェック
+	private boolean validDelivery(String id) {
+	    return "D0001".equals(id) || "D0002".equals(id);
+	    }
 
     // マスターリストを設定
     private void setMasterList(

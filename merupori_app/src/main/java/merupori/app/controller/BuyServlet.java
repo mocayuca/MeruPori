@@ -13,7 +13,6 @@ import jakarta.servlet.http.HttpSession;
 
 import merupori.app.model.dao.PostgresBuyDao;
 import merupori.app.model.dto.Buy;
-import merupori.app.model.dto.User;
 
 /**
  * Servlet implementation class BuyServlet
@@ -34,15 +33,22 @@ public class BuyServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		System.out.println("BuyServlet doGet called");
 		HttpSession session = request.getSession(false);
+		System.out.println("BuyServlet session = " + session);
+		System.out.println("BuyServlet userid = " + (session != null ? session.getAttribute("userid") : null));
+		
+	    String uesrId = (session != null) ? (String) session.getAttribute("userid") : null;
 	    
-	    User user = (session != null) ? (User) session.getAttribute("user") : null;
-
-	    String userId = user.getUserId();
+	    if (uesrId == null || uesrId.isBlank()) {
+	    	response.sendRedirect(request.getContextPath() + "/index.jsp");
+	    	return;
+	    }
 		
 		// DAOを使って購入履歴をUserごとに取得
 		PostgresBuyDao dao = new PostgresBuyDao();
-		List<Buy> buyList = dao.findAll(userId);
+		List<Buy> buyList = dao.findAll(uesrId);
+		System.out.println("BuyServlet buyList size = " + (buyList != null ? buyList.size() : -1));
 		
 		// 取得したリストをリクエストスコープに保存
 		request.setAttribute("buyList", buyList);

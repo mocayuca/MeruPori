@@ -61,6 +61,13 @@ public class PurchaseServlet extends HttpServlet {
 		String deliveryName = request.getParameter("deliveryName");
 		String pickup_point = request.getParameter("pickup_point");
 		
+		// 商品詳細画面に戻る
+		if ("toGoods".equals(action)) {
+			request.setAttribute("goodsId", goodsId);
+			request.getRequestDispatcher("/WEB-INF/views/goods.jsp").forward(request, response);
+			return;
+		}
+		
 		// 入力内容のチェック
 		// isBlank...空文字、半角・全角スペースのチェック
 		if (goodsId == null || goodsId.isBlank()
@@ -120,4 +127,6 @@ public class PurchaseServlet extends HttpServlet {
 		
 		request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);	
 	}
+
+		
 }

@@ -21,8 +21,17 @@ public class Goods {
     private String categoryName;
     private String conditionName;
     private String deliveryName;
+    private String userName;
 
-    public String getCategoryName() {
+    public String getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	public String getCategoryName() {
 		return categoryName;
 	}
 

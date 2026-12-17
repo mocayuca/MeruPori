@@ -91,14 +91,20 @@ public class UserDAO {
 			return;
 		}
 
+		String buyssql = "DELETE FROM buys WHERE user_id = ?";
 		String goodssql = "DELETE FROM goods WHERE user_id = ?";
 		String usersql = "DELETE FROM users WHERE user_id = ?";
 
 		try (Connection connection = DbConnection.open();
+				PreparedStatement buysstatement = connection.prepareStatement(buyssql);
 				PreparedStatement goodsstatement = connection.prepareStatement(goodssql);
 				PreparedStatement userstatement = connection.prepareStatement(usersql)) {
 
 			for (String userid : deleteUserid) {
+				
+				buysstatement.setString(1, userid);
+				buysstatement.addBatch();
+				
 				goodsstatement.setString(1, userid);
 				goodsstatement.addBatch();
 
@@ -106,6 +112,8 @@ public class UserDAO {
 				userstatement.addBatch();
 			}
 
+			
+			buysstatement.executeBatch();
 			goodsstatement.executeBatch();
 			userstatement.executeBatch();
 			

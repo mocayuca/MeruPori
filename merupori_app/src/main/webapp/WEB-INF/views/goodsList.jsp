@@ -73,6 +73,9 @@ button {
 		<a href="<%=request.getContextPath()%>/ProductRegisterServlet">
 			<button type="button">商品を出品する</button>
 		</a>
+		<a href="<%=request.getContextPath()%>/SearchServlet">
+			<button type="button">メニューに戻る</button>
+		</a>
 	</div>
 
 	<%

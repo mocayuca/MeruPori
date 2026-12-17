@@ -247,13 +247,13 @@ public class GoodsUpdaterServlet extends HttpServlet {
                 return;
             }
 
-            // 価格をint型に変換
+         // 価格チェック（1～2,147,483,647）
             int price;
 
             try {
                 price = Integer.parseInt(priceText);
 
-                if (price <= 0) {
+                if (price < 1 || price > Integer.MAX_VALUE) {
                     throw new NumberFormatException();
                 }
 
@@ -261,7 +261,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
 
                 forwardError(
                     request, response, dao, existing,
-                    "価格は1以上の整数で入力してください。");
+                    "価格は1～2,147,483,647の整数で入力してください。");
                 return;
             }
 

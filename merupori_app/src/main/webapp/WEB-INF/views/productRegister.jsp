@@ -126,6 +126,7 @@ button {
     <input type="number"
            name="price"
            min="1"
+           max="2147483647"
            step="1"
            required>
 

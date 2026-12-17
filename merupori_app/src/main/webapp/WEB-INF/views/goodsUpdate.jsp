@@ -108,10 +108,12 @@ button {
 			%>
 
 			<input type="file" name="image"
-				accept="image/jpeg,image/png,image/gif"> <label>商品名</label>
+				accept="image/jpeg,image/png,image/gif"> 
+			<label>商品名</label>
 			<input type="text" name="goodsname" maxlength="100"
-				value="<%=goods.getGoodsname()%>" required> <label>商品価格（円）</label>
-			<input type="number" name="price" min="1" step="1"
+				value="<%=goods.getGoodsname()%>" required>
+			<label>商品価格（円）</label>
+			<input type="number" name="price" min="1"max="2147483647" step="1"
 				value="<%=goods.getPrice()%>" required> 
 				<!-- カテゴリー -->
 			<label>カテゴリー</label>

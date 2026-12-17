@@ -153,11 +153,11 @@ public class Goods {
         this.imageType = imageType;
     }
     
-    public String getPickup_Point() {
+    public String getPickupPoint() {
         return pickup_point;
     }
 
-    public void setPickup_Point(String pickup_point) {
+    public void setPickupPoint(String pickup_point) {
         this.pickup_point = pickup_point;
     }
     public LocalDateTime getBuyDate() {

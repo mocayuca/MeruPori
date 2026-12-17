@@ -184,8 +184,8 @@ button {
 
 <p>
     <span class="label">受取場所：</span>
-    <%=goods.getPickup_point() != null
-        ? goods.getPickup_point()
+    <%=goods.getPickupPoint() != null
+        ? goods.getPickupPoint()
         : "未設定"%>
 </p>
 		

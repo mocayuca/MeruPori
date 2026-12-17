@@ -122,9 +122,9 @@ public class SGoodsDAO {
                     );
                 }
 
-                goods.setPickup_Point(
-                    rs.getString("pickup_point")
-                );
+                goods.setPickupPoint(
+                	    rs.getString("pickup_point")
+                	);
 
                 list.add(goods);
             }

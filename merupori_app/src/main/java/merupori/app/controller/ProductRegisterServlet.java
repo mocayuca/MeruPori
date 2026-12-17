@@ -168,14 +168,14 @@ public class ProductRegisterServlet extends HttpServlet {
                 return;
             }
 
-            // 価格チェック
+         // 価格チェック（1～2,147,483,647）
             int price;
 
             try {
 
                 price = Integer.parseInt(priceText);
 
-                if (price <= 0) {
+                if (price < 1 || price > Integer.MAX_VALUE) {
                     throw new NumberFormatException();
                 }
 
@@ -183,7 +183,7 @@ public class ProductRegisterServlet extends HttpServlet {
 
                 request.setAttribute(
                     "error",
-                    "価格は1以上の整数で入力してください。");
+                    "価格は1～2,147,483,647の整数で入力してください。");
 
                 setMasterList(request, dao);
 

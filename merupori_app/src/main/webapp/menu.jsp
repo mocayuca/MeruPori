@@ -34,12 +34,10 @@
 		<!-- ヘッダー -->
 		<header class="site-header">
 
-			<a href="<%=request.getContextPath()%>/MenuServlet"
-				class="site-logo"> <span class="logo-mark">✧</span> <span
-				class="logo-text"> <strong>Merpori</strong> <small>SECRET
-						MARKET</small>
-			</span>
-			</a>
+			<a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a> 
 
 			<nav class="header-nav">
 				<a href="#">♡ お気に入り</a> <a href="#">♧ 買い物かご</a> <a href="#">♙

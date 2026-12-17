@@ -55,7 +55,7 @@ html[data-theme="light"] body {
     background-position: center;
     background-attachment: fixed;
 
-    transition: opacity 1.2s ease-in-out;
+    transition: opacity 1.0s ease-in-out;
 }
 
 /* ダークモードの背景 */
@@ -129,17 +129,22 @@ body::after {
 ======================================== */
 
 
+
+
+    /* 以下の背景・枠線などは今のまま */
+
+
 .auth-layout {
 	position: relative;
 	z-index: 1;
 
-	width: min(480px, 100%);
+	width: min(440px, 100%);
 	min-height: 600px;
 
 	display: flex;
 	flex-direction: column;
 
-	transform: translateX(350px);
+	transform: translateX(490px);
 
 	/* ダークモードのすりガラス */
 	background: rgba(20, 30, 25, 0.45);
@@ -238,13 +243,14 @@ body::after {
 }
 
 
+
 /* ========================================
    ロゴ・タイトル
 ======================================== */
 
 .brand-mark {
 	margin-bottom: 12px;
-
+	margin-top: 10px;
 	color: #e7c98f;
 	font-size: 35px;
 	text-align: center;
@@ -267,7 +273,24 @@ body::after {
 	text-align: center;
 }
 
+/* ========================================
+   ロゴ
+======================================== */
+/* ロゴ */
+.form-content .logo {
+    width: 100%;
+    margin: 15px 0;
+    padding: 0;
+    text-align: center;
+}
 
+.form-content .logo img {
+    width: 125%;
+    max-width: none;
+    height: auto;
+    display: block;
+    margin-left: -12.5%;
+}
 /* ========================================
    飾り線
 ======================================== */

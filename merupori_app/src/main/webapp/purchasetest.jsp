@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>商品購入 | 森のひそかなマーケット</title>
+    <title>Merpori | 商品購入画面</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -19,13 +19,14 @@
 <!-- 共通ヘッダー -->
 <header class="site-header">
     <div class="header-inner">
-        <a href="<%= request.getContextPath() %>/menu.jsp" class="site-logo">
-            森のひそかなマーケット
-        </a>
+       <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
 
         <nav class="header-nav">
             <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
-            <a href="<%= request.getContextPath() %>/goodsList.jsp">マイページ</a>
+           
         </nav>
 <button class="theme-toggle" id="themeToggle" type="button"
                     aria-label="ライトモードとダークモードを切り替える"
@@ -116,7 +117,7 @@
 </main>
 
 <footer class="site-footer">
-    <p>© 森のひそかなマーケット</p>
+    <p>© M E R P O R I</p>
 </footer>
 
 <script>

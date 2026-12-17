@@ -10,37 +10,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merpori | 森のひそかなマーケット</title>
 
-    <link rel="stylesheet" href="css/goodslist.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
 </head>
 
 <body>
+ <!-- 背景 -->
+    <div class="background-layer bg-dark"></div>
+    <div class="background-layer bg-light"></div>
 
-<div class="background-layer bg-dark"></div>
-<div class="background-layer bg-light"></div>
+    <!-- 共通ヘッダー -->
+    <header class="site-header">
 
-<!-- 共通ヘッダー -->
-<header class="site-header">
-    <a href="menu.jsp" class="site-logo">
-        <span class="logo-mark">✧</span>
-        <span>Merpori</span>
-    </a>
+        <div class="header-inner">
+        <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
+			<nav class="header-nav">
+			<a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+				 
+			</nav>
 
-    <nav class="header-nav">
-        <a href="menu.jsp">市場へ戻る</a>
-        <a href="#">お気に入り</a>
-        <a href="#">買い物かご</a>
-        <a href="#">マイページ</a>
-    </nav>
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="ライトモードとダークモードを切り替える"
+                title="テーマ切り替え">
 
-     <button class="theme-toggle" id="themeToggle" type="button"
-                    aria-label="ライトモードとダークモードを切り替える"
-                    title="テーマ切り替え">
                 <span aria-hidden="true">☀</span>
+
                 <span class="toggle-divider" aria-hidden="true">|</span>
+
                 <span aria-hidden="true">☾</span>
+
             </button>
 </header>
 
@@ -56,7 +62,7 @@
         <div class="ornament">✧</div>
     </section>
 
-    <!-- 出品ボタン -->
+  
     <div class="list-toolbar">
         <p class="toolbar-message">
             あなたの露店に並ぶ商品をご紹介します。
@@ -176,8 +182,8 @@
 </main>
 
 <footer class="site-footer">
-    <p>✧ 森のひそかなマーケット ✧</p>
-    <small>あなたの小さな露店へ、ようこそ。</small>
+    <p>© M E R P O R I</p>
+   
 </footer>
 
 <script>

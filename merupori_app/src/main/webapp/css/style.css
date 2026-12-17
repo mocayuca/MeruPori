@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap");
 
 /* ========================================
-
    基本設定
 ======================================== */
 
@@ -11,24 +10,14 @@
 	--card-color: rgba(35, 50, 39, 0.72);
 	--card-hover: rgba(55, 70, 53, 0.88);
 
-
-
 	--text-color: #f5efe3;
 	--text-muted: #c4bba9;
-
-
-
 	--gold: #e7c98f;
 	--border-color: rgba(218, 185, 119, 0.35);
-
-
 
 	--shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
 
 }
-
-
-
 html[data-theme="light"] {
 
 	--bg-color: #eee9dc;
@@ -36,12 +25,8 @@ html[data-theme="light"] {
 	--card-color: rgba(255, 252, 243, 0.85);
 	--card-hover: rgba(255, 255, 255, 0.96);
 
-
-
 	--text-color: #493c29;
 	--text-muted: #786b55;
-
-
 
 	--gold: #a17b3e;
 	--border-color: rgba(160, 125, 75, 0.4);
@@ -59,18 +44,14 @@ html[data-theme="light"] {
 
 }
 
-
-
 body {
 
 	min-height: 100vh;
 	position: relative;
 	isolation: isolate;
 
-
 	color: var(--text-color);
 	background: var(--bg-color);
-
 
 	transition: background 0.8s, color 0.8s;
 
@@ -87,8 +68,6 @@ a {
    背景テクスチャ
 ======================================== */
 
-
-
 .background-layer {
 
 	position: fixed;
@@ -99,13 +78,9 @@ a {
 
 }
 
-
-
 .bg-dark {
 
 	opacity: 1;
-
-
 
 	background:
 		radial-gradient(ellipse at 50% 0%,
@@ -128,13 +103,9 @@ a {
 
 }
 
-
-
 .bg-light {
 
 	opacity: 0;
-
-
 
 	background:
 
@@ -175,16 +146,9 @@ html[data-theme="light"] .bg-light {
 }
 
 
-
-
-
 /* ========================================
-
    霧の演出
-
 ======================================== */
-
-
 
 body::after {
 
@@ -197,8 +161,6 @@ body::after {
 	z-index: 0;
 
 	pointer-events: none;
-
-
 
 	background:
 
@@ -215,20 +177,15 @@ body::after {
 			transparent 40%);
 
 
-
 	animation: fogMove 18s ease-in-out infinite alternate;
 
 }
-
-
 
 html[data-theme="light"] body::after {
 
 	opacity: 0.3;
 
 }
-
-
 
 @keyframes fogMove {
 
@@ -239,7 +196,6 @@ html[data-theme="light"] body::after {
 	}
 
 
-
 	to {
 
 		transform: translateX(2%) translateY(-1%);
@@ -248,25 +204,15 @@ html[data-theme="light"] body::after {
 
 }
 
-
-
-
-
 /* ========================================
-
    全体レイアウト
-
 ======================================== */
-
-
 
 .site-wrapper {
 
 	position: relative;
 
 	z-index: 1;
-
-
 
 	width: min(1200px, 100%);
 
@@ -276,23 +222,13 @@ html[data-theme="light"] body::after {
 
 }
 
-
-
-
-
 /* ========================================
-
    ヘッダー
-
 ======================================== */
-
-
 
 .site-header {
 
 	min-height: 90px;
-
-
 
 	display: flex;
 
@@ -302,12 +238,21 @@ html[data-theme="light"] body::after {
 
 	gap: 25px;
 
-
-
 	border-bottom: 1px solid var(--border-color);
 
 }
+.site-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
 
+.site-logo img {
+    width: 160px;
+    height: 80%;
+    object-fit: contain;
+    display: block;
+}
 
 
 .site-logo {
@@ -322,8 +267,6 @@ html[data-theme="light"] body::after {
 
 }
 
-
-
 .logo-mark {
 
 	color: var(--gold);
@@ -331,8 +274,6 @@ html[data-theme="light"] body::after {
 	font-size: 34px;
 
 }
-
-
 
 .logo-text {
 
@@ -3009,10 +2950,13 @@ html[data-theme="light"] .form-section textarea {
 	========================================= */
 
 	.category-edit-container {
+	    width: 100%;
 	    max-width: 1000px;
-	    margin: 0 auto;
+	    margin-left: auto;
+	    margin-right: auto;
 	    padding-top: 55px;
 	    padding-bottom: 80px;
+	    box-sizing: border-box;
 	}
 
 	.category-edit-panel {
@@ -3026,10 +2970,12 @@ html[data-theme="light"] .form-section textarea {
 
 	.category-edit-panel .panel-heading {
 	    display: flex;
+	    flex-direction: column;
 	    align-items: center;
-	    justify-content: space-between;
-	    gap: 20px;
+	    justify-content: center;
+	    gap: 8px;
 	    margin-bottom: 25px;
+	    text-align: center;
 	}
 
 	.category-edit-panel .panel-heading h2 {
@@ -3440,4 +3386,393 @@ html[data-theme="light"] .form-section textarea {
 	    }
 	}
 
+	/* ========================================
+	   商品編集画面
+	======================================== */
 
+	/* 現在の商品画像 */
+	.edit-product-image {
+	    display: block;
+	    width: 100%;
+	    max-width: 300px;
+	    max-height: 250px;
+	    object-fit: contain;
+	    margin: 15px 0;
+	    border-radius: 12px;
+	    border: 1px solid var(--border-color);
+	}
+
+	/* 画像についての説明 */
+	.image-description {
+	    color: var(--text-muted);
+	    font-size: 0.9rem;
+	    margin: 15px 0;
+	}
+
+	/* 商品情報が取得できない場合 */
+	.edit-message {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: center;
+	    justify-content: center;
+	    gap: 20px;
+	    text-align: center;
+	    padding: 45px 20px;
+	}
+
+	.edit-message p {
+	    margin: 0;
+	    line-height: 1.8;
+	}
+
+	/* 商品一覧に戻るボタン */
+	.edit-message .back-button {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    min-height: 44px;
+	    padding: 12px 24px;
+	    margin: 0;
+	}
+
+	/* スマートフォン対応 */
+	@media screen and (max-width: 600px) {
+
+	    .edit-product-image {
+	        max-width: 100%;
+	    }
+
+	    .edit-message {
+	        padding: 30px 15px;
+	    }
+
+	}
+
+	/* ========================================
+	   購入内容確認画面
+	======================================== */
+
+	/* 確認画面の内容 */
+	.confirmation-content {
+	    width: 100%;
+	    margin: 25px 0;
+	}
+
+	/* 購入内容テーブル */
+	.confirmation-table {
+	    width: 100%;
+	    border-collapse: collapse;
+	    table-layout: fixed;
+	}
+
+	/* テーブルのセル */
+	.confirmation-table th,
+	.confirmation-table td {
+	    padding: 18px 16px;
+	    border-bottom: 1px solid var(--border-color);
+	    text-align: left;
+	    overflow-wrap: anywhere;
+	}
+
+	/* 項目名 */
+	.confirmation-table th {
+	    width: 35%;
+	    color: var(--gold);
+	    font-weight: 600;
+	}
+
+	/* 内容 */
+	.confirmation-table td {
+	    color: var(--text-color);
+	}
+
+	/* エラーメッセージ */
+	.confirmation-error {
+	    padding: 14px 18px;
+	    margin: 20px 0;
+	    border: 1px solid #b85c5c;
+	    border-radius: 8px;
+	    color: #e58b8b;
+	    background: rgba(184, 92, 92, 0.1);
+	    line-height: 1.7;
+	}
+
+	/* ボタンフォーム */
+	.confirmation-back-form,
+	.confirmation-submit-form {
+	    margin: 0;
+	    display: flex;
+	    flex: 1;
+	}
+
+	/* ボタンの幅 */
+	.confirmation-back-form .back-button,
+	.confirmation-submit-form .purchase-button {
+	    width: 100%;
+	    min-height: 48px;
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	}
+
+	/* スマートフォン対応 */
+	@media screen and (max-width: 600px) {
+
+	    .confirmation-table th,
+	    .confirmation-table td {
+	        padding: 14px 10px;
+	        font-size: 0.9rem;
+	    }
+
+	    .confirmation-table th {
+	        width: 38%;
+	    }
+
+	    .form-actions {
+	        flex-direction: column-reverse;
+	        gap: 12px;
+	    }
+
+	    .confirmation-back-form,
+	    .confirmation-submit-form {
+	        width: 100%;
+	    }
+
+	}
+	/* ========================================
+	   商品一覧画面
+	======================================== */
+
+	/* 表示切り替え */
+	.display-switch {
+	    display: flex;
+	    flex-wrap: wrap;
+	    gap: 10px;
+	}
+
+	.display-switch a {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    padding: 10px 18px;
+
+	    color: #d4cbb9;
+	    font-size: 12px;
+	    text-decoration: none;
+
+	    background: rgba(20, 35, 26, 0.65);
+	    border: 1px solid rgba(218, 185, 119, 0.35);
+	    border-radius: 5px;
+
+	    transition: 0.3s;
+	}
+
+	.display-switch a:hover,
+	.display-switch a.active {
+	    color: #1b211b;
+	    background: linear-gradient(135deg, #e7d09d, #c5a56c);
+	    border-color: #c5a56c;
+	}
+
+	/* ツールバー操作ボタン */
+	.toolbar-actions {
+	    display: flex;
+	    align-items: center;
+	    flex-wrap: wrap;
+	    gap: 12px;
+	}
+
+	/* 商品詳細 */
+	.product-meta {
+	    margin-top: 12px;
+	    padding-top: 12px;
+	    border-top: 1px solid rgba(218, 185, 119, 0.2);
+	}
+
+	.product-meta p {
+	    margin: 7px 0;
+	    color: #d4cbb9;
+	    font-size: 11px;
+	    line-height: 1.7;
+	    overflow-wrap: anywhere;
+	}
+
+	.product-meta .label {
+	    color: #bca77f;
+	}
+
+	/* 商品カードのボタン */
+	.product-actions form {
+	    margin: 0;
+	}
+
+	.product-actions button {
+	    font-family: inherit;
+	}
+
+	/* ライトモード */
+	html[data-theme="light"] .display-switch a {
+	    color: #625640;
+	    background: rgba(255, 248, 231, 0.7);
+	    border-color: rgba(130, 105, 65, 0.3);
+	}
+
+	html[data-theme="light"] .display-switch a:hover,
+	html[data-theme="light"] .display-switch a.active {
+	    color: #fff;
+	    background: #84652e;
+	}
+
+	html[data-theme="light"] .product-meta p {
+	    color: #625640;
+	}
+
+	html[data-theme="light"] .product-meta .label {
+	    color: #84652e;
+	}
+
+	/* スマートフォン対応 */
+	@media screen and (max-width: 650px) {
+
+	    .toolbar-actions {
+	        width: 100%;
+	        flex-direction: column;
+	        align-items: stretch;
+	    }
+
+	    .toolbar-actions a {
+	        width: 100%;
+	        box-sizing: border-box;
+	    }
+
+	    .display-switch {
+	        width: 100%;
+	    }
+
+	    .display-switch a {
+	        flex: 1;
+	    }
+
+	}
+	
+	/* ========================================
+		   商品登録画面
+	======================================== */
+	
+	
+	/* 商品登録フォームの項目間隔 */
+	.purchase-panel .form-section {
+	    margin-bottom: 28px;
+	}
+
+	/* 最後の項目だけ余白を調整 */
+	.purchase-panel .form-section:last-of-type {
+	    margin-bottom: 0;
+	}
+
+	/* 番号と項目名 */
+	.section-number {
+	    display: inline-block;
+	    margin-right: 8px;
+	    line-height: 1.5;
+	}
+	
+	
+	/* ========================================
+			 商品詳細画面
+	======================================== */
+	
+
+	.detail-container {
+	    max-width: 1100px;
+	    margin: 40px auto;
+	    padding: 20px;
+	}
+
+	.back-link {
+	    display: inline-block;
+	    margin-bottom: 20px;
+	    color: var(--gold);
+	    text-decoration: none;
+	}
+
+	.detail-card {
+	    display: grid;
+	    grid-template-columns: 1fr 1fr;
+	    gap: 40px;
+	    padding: 30px;
+	    background: var(--card-color);
+	    border: 1px solid var(--border-color);
+	    border-radius: 12px;
+	}
+
+	.detail-image {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    min-height: 350px;
+	    background: rgba(0, 0, 0, 0.15);
+	    border-radius: 10px;
+	    overflow: hidden;
+	}
+
+	.detail-image img {
+	    width: 100%;
+	    height: 350px;
+	    object-fit: contain;
+	}
+
+	.no-image {
+	    color: var(--text-muted);
+	}
+
+	.detail-info h2 {
+	    margin-top: 0;
+	    color: var(--text-color);
+	}
+
+	.price {
+	    font-size: 28px;
+	    font-weight: bold;
+	    color: var(--gold);
+	}
+
+	.memo {
+	    line-height: 1.8;
+	    white-space: pre-wrap;
+	}
+
+	.detail-info dl {
+	    display: grid;
+	    grid-template-columns: 120px 1fr;
+	    gap: 15px;
+	}
+
+	.detail-info dt {
+	    color: var(--text-muted);
+	}
+
+	.detail-info dd {
+	    margin: 0;
+	    color: var(--text-color);
+	}
+
+	.purchase-button {
+	    width: 100%;
+	    margin-top: 25px;
+	    padding: 15px;
+	    border: none;
+	    border-radius: 8px;
+	    background: var(--gold);
+	    color: #222;
+	    font-size: 16px;
+	    cursor: pointer;
+	}
+
+	@media (max-width: 700px) {
+	    .detail-card {
+	        grid-template-columns: 1fr;
+	    }
+	}
+
+	

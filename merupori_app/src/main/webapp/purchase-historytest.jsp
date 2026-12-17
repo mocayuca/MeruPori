@@ -24,13 +24,14 @@
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="<%= request.getContextPath() %>/menu.jsp" class="site-logo">
-            Merupori
-        </a>
+<a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
 
         <nav class="header-nav">
             <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
-            <a href="<%= request.getContextPath() %>/goodsList.jsp">マイページ</a>
+            
         </nav>
 
        <button class="theme-toggle" id="themeToggle" type="button"
@@ -107,7 +108,7 @@
 </main>
 
 <footer class="site-footer">
-    <p>© 森のひそかなマーケット</p>
+    <p>© M E R P O R I</p>
 </footer>
 
 <script>

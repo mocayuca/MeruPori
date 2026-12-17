@@ -10,6 +10,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import merupori.app.model.dao.SGoodsDAO;
 import merupori.app.model.dto.Goods;
@@ -22,45 +23,43 @@ public class GoodsListServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-
-        System.out.println(
-            "goodsList.jsp = "
-            + getServletContext().getResource(
-                "/WEB-INF/views/goodsList.jsp"
-            )
-        );
-
-        System.out.println(
-            "productRegister.jsp = "
-            + getServletContext().getResource(
-                "/WEB-INF/views/productRegister.jsp"
-            )
-        );
-
-        System.out.println(
-            "goodsUpdate.jsp = "
-            + getServletContext().getResource(
-                "/WEB-INF/views/goodsUpdate.jsp"
-            )
-        );
-
-        System.out.println("=======================");
-
         try {
+            HttpSession session = request.getSession(false);
+
+            if (session == null || session.getAttribute("userid") == null) {
+                response.sendRedirect(
+                    request.getContextPath() + "/LoginServlet");
+                return;
+            }
+
+            // ログイン中のユーザーID
+            String userid = (String) session.getAttribute("userid");
+
+            // 表示モード取得（初期値はすべての商品）
+            String mode = request.getParameter("mode");
+
+            if (!"mine".equals(mode)) {
+                mode = "all";
+            }
+
             SGoodsDAO dao = new SGoodsDAO();
 
-            // 商品一覧を取得
-            List<Goods> goodsList = dao.getGoodsList();
+            List<Goods> goodsList;
 
-            // カテゴリー一覧を取得
+            // 表示切り替え
+            if ("mine".equals(mode)) {
+                goodsList = dao.getGoodsListByUserId(userid);
+            } else {
+                goodsList = dao.getGoodsList();
+            }
+
+            // マスター情報取得
             List<Map<String, String>> categoryList =
                 dao.getCategoryList();
 
-            // 商品状態一覧を取得
             List<Map<String, String>> conditionList =
                 dao.getConditionList();
 
-            // 配達方法一覧を取得
             List<Map<String, String>> deliveryList =
                 dao.getDeliveryList();
 
@@ -69,14 +68,16 @@ public class GoodsListServlet extends HttpServlet {
             request.setAttribute("conditionList", conditionList);
             request.setAttribute("deliveryList", deliveryList);
 
+            // JSPに表示モードを渡す
+            request.setAttribute("mode", mode);
+
             request.getRequestDispatcher(
                 "/WEB-INF/views/goodsList.jsp"
             ).forward(request, response);
 
         } catch (Exception e) {
             throw new ServletException(
-                "商品一覧の取得に失敗しました。", e
-            );
+                "商品一覧の取得に失敗しました。", e);
         }
     }
 }

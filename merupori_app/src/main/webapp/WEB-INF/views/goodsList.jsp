@@ -68,6 +68,18 @@ button {
 <body>
 
 	<h1>商品一覧</h1>
+	
+	<div class="display-switch">
+
+    <a href="${pageContext.request.contextPath}/GoodsListServlet?mode=all">
+        すべての商品
+    </a>
+
+    <a href="${pageContext.request.contextPath}/GoodsListServlet?mode=mine">
+        自分の商品
+    </a>
+
+</div>
 
 	<div class="top">
 		<a href="<%=request.getContextPath()%>/ProductRegisterServlet">

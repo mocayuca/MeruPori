@@ -2,7 +2,6 @@ package merupori.app.controller;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -47,31 +46,34 @@ public class PurchaseServlet extends HttpServlet {
 		// セッションを取得する
 		HttpSession session = request.getSession(false);
 		
-		//if(session == null || session.getAttribute("userId") == null) {
-			//response.sendRedirect(request.getContextPath() + "/index.jsp");
-			//return;
-		//}
+		if(session == null || session.getAttribute("userid") == null) {
+			response.sendRedirect(request.getContextPath() + "/index.jsp");
+			return;
+		}
 		
 		// ログインユーザーID
-		String userId = (String) session.getAttribute("userId");
+		String userId = (String) session.getAttribute("userid");
 		
 		// フォームから入力内容を取得する
 		String action = request.getParameter("action");
 		String goodsId = request.getParameter("goodsId");
 		String payName = request.getParameter("payName");
 		String deliveryName = request.getParameter("deliveryName");
+		String pickup_point = request.getParameter("pickup_point");
 		
 		// 入力内容のチェック
 		// isBlank...空文字、半角・全角スペースのチェック
 		if (goodsId == null || goodsId.isBlank()
 				|| payName == null || payName.isBlank()
-				|| deliveryName == null || deliveryName.isBlank()) {
+				|| deliveryName == null || deliveryName.isBlank()
+				|| pickup_point == null || pickup_point.isBlank()) {
 			
 			request.setAttribute("errorMessage", "未選択の項目があります。項目を選択してください。");
 			
 			request.setAttribute("goodsId", goodsId);
 			request.setAttribute("payName", payName);
 			request.setAttribute("deliveryName", deliveryName);
+			request.setAttribute("pickup_point", pickup_point);
 			
 			request.getRequestDispatcher("/purchase.jsp").forward(request, response);
 			
@@ -83,11 +85,10 @@ public class PurchaseServlet extends HttpServlet {
 		if ("complete".equals(action)) {
 		Buy by = new Buy();
 		
-		// UUID.randomUUID()...IDの自動生成
-		by.setBuyId(UUID.randomUUID().toString());
 		by.setUserId(userId);
 		by.setGoodsId(goodsId);
 		by.setBuyDate(LocalDateTime.now());
+		by.setPickup_point(pickup_point);
 		
 		// Daoで購入情報を登録
 		boolean result = purchaseDao.insert(by);
@@ -105,6 +106,7 @@ public class PurchaseServlet extends HttpServlet {
 			request.setAttribute("goodsId", goodsId);
 			request.setAttribute("payName", payName);
 			request.setAttribute("deliveryName", deliveryName);
+			request.setAttribute("pickup_point", pickup_point);
 			
 			request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
 		}
@@ -114,6 +116,7 @@ public class PurchaseServlet extends HttpServlet {
 		request.setAttribute("goodsId", goodsId);
 		request.setAttribute("payName", payName);
 		request.setAttribute("deliveryName", deliveryName);
+		request.setAttribute("pickup_point", pickup_point);
 		
 		request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);	
 	}

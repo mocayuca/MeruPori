@@ -21,6 +21,7 @@
 		String goodsId = (String) request.getAttribute("goodsId");
 		String deliveryName = (String) request.getAttribute("deliveryName");
 		String payName = (String) request.getAttribute("payName");
+		String pickup_point = (String) request.getAttribute("pickup_point");
 	%>
 	
 	<table border="1" cellpadding="6" cellspacing="0">
@@ -36,6 +37,10 @@
 			<th>支払方法</th>
 			<td><%= payName != null ? payName : "" %></td>
 		</tr>
+		<tr>
+   			<th>受取方法</th>
+    		<td><%= pickup_point != null ? pickup_point : "" %></td>
+		</tr>
 	</table>
 	
 	<br>
@@ -46,6 +51,7 @@
 		<input type="hidden" name="goodsId" value="<%= goodsId != null ? goodsId : "" %>">
 		<input type="hidden" name="deliveryName" value="<%= deliveryName != null ? deliveryName : "" %>">
 		<input type="hidden" name="payName" value="<%= payName != null ? payName : "" %>">
+		<input type="hidden" name="pickup_point" value="<%= pickup_point != null ? pickup_point : "" %>">
 		<input type="submit" value="購入を確定する">
 		</form>
 		

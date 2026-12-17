@@ -12,16 +12,16 @@ public class PurchaseDao {
 	public boolean insert(Buy buy) {
 		
 		String sql = "INSERT INTO buys"
-				+ "(buy_id, user_id, goods_id, buy_date)"
+				+ "(user_id, goods_id, buy_date, pickup_point)"
 				+ "VALUES (?, ?, ?, ?)";
 		
         try (Connection con = DbConnection.open();
                 PreparedStatement ps = con.prepareStatement(sql)) {
 
-               ps.setString(1, buy.getBuyId());
-               ps.setString(2, buy.getUserId());
-               ps.setString(3, buy.getGoodsId());
-               ps.setObject(4, buy.getBuyDate());
+               ps.setString(1, buy.getUserId());
+               ps.setString(2, buy.getGoodsId());
+               ps.setObject(3, buy.getBuyDate());
+               ps.setString(4, buy.getPickup_point());
 
                int result = ps.executeUpdate();
 

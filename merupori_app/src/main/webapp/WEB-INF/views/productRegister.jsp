@@ -69,6 +69,11 @@ button {
     border-radius: 5px;
 }
 
+.top {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
 .back {
     display: block;
     text-align: center;
@@ -85,6 +90,12 @@ button {
 <body>
 
 <h1>商品登録</h1>
+
+<div class="top">
+    <a href="<%=request.getContextPath()%>/SearchServlet">
+        <button type="button">メニューに戻る</button>
+    </a>
+</div>
 
 <div class="form-area">
 

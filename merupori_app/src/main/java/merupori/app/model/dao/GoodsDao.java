@@ -12,6 +12,20 @@ import merupori.app.model.dto.Goods;
 
 public class GoodsDao {
 
+	public boolean markAsSoldOut(String goodsId) {
+		String sql = "UPDATE goods SET status = false WHERE goods_id = ? AND status = true";
+		
+		try (Connection connection = DbConnection.open();
+				java.sql.PreparedStatement statement = connection.prepareStatement(sql)) {
+			
+			statement.setString(1, goodsId);
+			int updatedRows = statement.executeUpdate();
+			return updatedRows == 1;
+		}catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
 	public List<Goods> selectByCategoryId(int categoryid) throws Exception{
 		Connection connection = DbConnection.open();
 		

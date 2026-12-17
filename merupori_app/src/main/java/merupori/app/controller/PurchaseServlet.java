@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+import merupori.app.model.dao.GoodsDao;
 import merupori.app.model.dao.PurchaseDao;
 import merupori.app.model.dto.Buy;
 
@@ -21,6 +22,7 @@ public class PurchaseServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
     private PurchaseDao purchaseDao = new PurchaseDao();
+    private GoodsDao goodsDao = new GoodsDao();
 
 	/**
 	 * 購入画面を表示する
@@ -101,6 +103,13 @@ public class PurchaseServlet extends HttpServlet {
 		boolean result = purchaseDao.insert(by);
 		
 		if(result) {
+			boolean stockUpdated = goodsDao.markAsSoldOut(goodsId);
+			
+			if(!stockUpdated) {
+				request.setAttribute("errorMessage","在庫の更新に失敗しました。");
+				request.getRequestDispatcher("/WEB=INF/views/parchaseCheck.jsp").forward(request, response);
+				return;
+			}
 			
 			request.setAttribute("message", "購入が完了しました。");
 			
@@ -108,7 +117,7 @@ public class PurchaseServlet extends HttpServlet {
 			
 		}else {
 			
-			request.setAttribute("errorMessage", "購入処理に失敗しました。もう一度お試しください。");
+			request.setAttribute("errorMessage", "購入処理に失敗しました。または、商品が売約済みでした。");
 			
 			request.setAttribute("goodsId", goodsId);
 			request.setAttribute("payName", payName);

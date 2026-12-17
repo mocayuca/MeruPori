@@ -3373,4 +3373,71 @@ html[data-theme="light"] .form-section textarea {
 	        flex-wrap: wrap;
 	    }
 	}
+	
+
+	/* ========================================
+	   トップページ カテゴリ検索
+	======================================== */
+
+	.search-form select {
+	    flex: 1;
+	    min-width: 0;
+	    height: 45px;
+	    padding: 0 42px 0 20px;
+
+	    font-family: inherit;
+	    font-size: 13px;
+	    letter-spacing: 0.05em;
+
+	    color: var(--text-color);
+	    background-color: transparent;
+
+	    border: none;
+	    border-radius: 0;
+	    outline: none;
+
+	    appearance: none;
+	    -webkit-appearance: none;
+
+	    /* ゴールドの矢印 */
+	    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e7c98f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	    background-repeat: no-repeat;
+	    background-position: right 15px center;
+
+	    cursor: pointer;
+	    transition: 0.3s;
+	}
+
+	/* フォーカス時 */
+	.search-form select:focus {
+	    background-color: rgba(218, 185, 119, 0.06);
+	}
+
+	/* 選択肢 */
+	.search-form select option {
+	    color: #f5efe3;
+	    background-color: #19271e;
+	}
+
+	/* ライトモード */
+	html[data-theme="light"] .search-form select option {
+	    color: #493c29;
+	    background-color: #fffaf0;
+	}
+
+	/* ライトモードの矢印 */
+	html[data-theme="light"] .search-form select {
+	    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a17b3e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	}
+
+	/* スマートフォン */
+	@media screen and (max-width: 550px) {
+	    .search-form select {
+	        font-size: 11px;
+	        padding-left: 14px;
+	        padding-right: 32px;
+	        background-position: right 10px center;
+	    }
+	}
+
 

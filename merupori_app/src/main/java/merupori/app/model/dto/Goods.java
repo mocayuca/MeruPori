@@ -13,7 +13,8 @@ public class Goods {
     private boolean status;
     private int categoryid;
     private String userid;
-    private String conditionid;
+    private String userName;
+ 	private String conditionid;
     private String deliveryid;
     private byte[] imageData;
     private String imageType;
@@ -167,4 +168,13 @@ public class Goods {
     public void setBuyDate(LocalDateTime buyDate) {
         this.buyDate = buyDate;
     }
+
+	public String getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+ 
 }

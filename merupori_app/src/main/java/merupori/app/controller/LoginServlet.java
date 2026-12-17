@@ -73,7 +73,7 @@ public class LoginServlet extends HttpServlet {
 
 						session.setAttribute("userid", loginUser.getUserId());
 
-						RequestDispatcher rd = request.getRequestDispatcher("menu.jsp");
+						RequestDispatcher rd = request.getRequestDispatcher("/MenuServlet");
 						rd.forward(request, response);
 						return;
 					}

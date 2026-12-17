@@ -10,7 +10,6 @@
 <title>商品検索結果</title>
 </head>
 <body>
-<jsp:include page="/menu.jsp" />
    <%
         String categoryid = request.getParameter("categoryid");
         List<Goods> list =

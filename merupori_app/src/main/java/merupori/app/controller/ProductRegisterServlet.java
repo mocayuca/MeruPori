@@ -32,7 +32,7 @@ public class ProductRegisterServlet extends HttpServlet {
 
         try {
             int categoryid = Integer.parseInt(id);
-            return categoryid >= 1 && categoryid <= 6;
+            return categoryid >= 0 && categoryid <= 9;
 
         } catch (NumberFormatException e) {
             return false;

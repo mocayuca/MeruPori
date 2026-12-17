@@ -216,25 +216,38 @@ public class SGoodsDAO {
         }
     }
 
-    // 〇 商品全件一覧取得
-    public List<Goods> goodsall() throws SQLException {
 
-        List<Goods> list = new ArrayList<>();
+ // 〇 商品全件一覧取得（管理者用）
+ public List<Goods> goodsall() throws SQLException {
 
-        String sql =
-            "SELECT * FROM goods ORDER BY goods_id";
+     List<Goods> list = new ArrayList<>();
 
-        try (Connection con = DbConnection.open();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+     String sql =
+         "SELECT g.*, "
+         + "c.category_name, "
+         + "co.condition_name, "
+         + "d.delivery_name "
+         + "FROM goods g "
+         + "LEFT JOIN categories c "
+         + "ON g.category_id = c.category_id "
+         + "LEFT JOIN conditions co "
+         + "ON g.condition_id = co.condition_id "
+         + "LEFT JOIN deliveries d "
+         + "ON g.delivery_id = d.delivery_id "
+         + "ORDER BY g.goods_id";
 
-            while (rs.next()) {
-                list.add(mapGoods(rs));
-            }
-        }
+     try (Connection con = DbConnection.open();
+          PreparedStatement ps = con.prepareStatement(sql);
+          ResultSet rs = ps.executeQuery()) {
 
-        return list;
-    }
+         while (rs.next()) {
+             list.add(mapGoods(rs));
+         }
+     }
+
+     return list;
+ }
+
 
     // 〇 管理者商品削除
     public void deleteadmingoods(String[] deleteGoods)

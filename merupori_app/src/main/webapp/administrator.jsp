@@ -13,7 +13,7 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>管理者画面 | 森のひそかなマーケット</title>
+<title>Merpori | 管理者画面</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -23,13 +23,13 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 	<header class="site-header">
 		<div class="header-inner">
 
-			<a href="<%=request.getContextPath()%>/menu.jsp" class="site-logo">
-				Merpori </a>
-
+			 <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
 			<nav class="header-nav">
-				<a href="<%=request.getContextPath()%>/menu.jsp">メニュー</a> <a
-					href="<%=request.getContextPath()%>/CategoryServlet"> カテゴリー編集
-				</a>
+			<a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+				 <a	href="<%=request.getContextPath()%>/CategoryServlet"> カテゴリー編集 </a>
 			</nav>
 			<button class="theme-toggle" id="themeToggle" type="button"
 				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
@@ -130,7 +130,7 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 								<td><%=goods.getPrice()%>円</td>
 								<td><%=goods.getRegisterdate()%></td>
 								<td class="admin-goods-memo"><%=goods.getMemo()%></td>
-								<td><%= goods.isStatus() ? "在庫有り" : "完売" %></td>
+								<td><%=goods.isStatus() ? "在庫有り" : "完売"%></td>
 								<td><%=goods.getCategoryName()%></td>
 								<td><input type="checkbox" name="deleteUser"
 									value="<%=goods.getUserid()%>" class="row-checkbox"
@@ -158,7 +158,7 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 	</main>
 
 	<footer class="site-footer">
-		<p>© 森のひそかなマーケット</p>
+		<p>© M E R P O R I</p>
 	</footer>
 
 	<script>

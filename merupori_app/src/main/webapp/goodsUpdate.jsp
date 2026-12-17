@@ -20,62 +20,7 @@ List<Map<String, String>> deliveryList = (List<Map<String, String>>) request.get
 <meta charset="UTF-8">
 <title>商品編集</title>
 
-<style>
-body {
-	font-family: sans-serif;
-	max-width: 650px;
-	margin: 40px auto;
-	padding: 20px;
-	background: #f5f5f5;
-}
 
-h1 {
-	text-align: center;
-}
-
-.form-area {
-	background: white;
-	padding: 25px;
-	border-radius: 10px;
-}
-
-label {
-	display: block;
-	margin-top: 18px;
-	font-weight: bold;
-}
-
-input, textarea, select {
-	width: 100%;
-	padding: 10px;
-	margin-top: 6px;
-	box-sizing: border-box;
-}
-
-textarea {
-	height: 120px;
-}
-
-button {
-	width: 100%;
-	margin-top: 25px;
-	padding: 12px;
-	background: #4caf50;
-	color: white;
-	border: none;
-	cursor: pointer;
-}
-
-.error {
-	color: red;
-}
-
-.product-image {
-	max-width: 250px;
-	display: block;
-	margin-top: 10px;
-}
-</style>
 </head>
 
 <body>

@@ -8,14 +8,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>カテゴリー編集 | 森のひそかなマーケット</title>
+    <title>Merpori | カテゴリ編集画面</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-header">
     <div class="header-inner">
-        <a href="<%= request.getContextPath() %>/menu.jsp" class="site-logo">Merpori</a>
+         <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
 
         <nav class="header-nav">
             <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
@@ -46,9 +49,7 @@
                 <h2>カテゴリー一覧</h2>
                 <p>カテゴリー名を変更して更新できます。</p>
             </div>
-            <span class="category-count">
-                CATEGORY
-            </span>
+            
         </div>
 
         <form action="<%= request.getContextPath() %>/EditCategoryServlet"
@@ -133,7 +134,7 @@
 </main>
 
 <footer class="site-footer">
-    <p>© 森のひそかなマーケット</p>
+    <p>© M E R P O R I</p>
 </footer>
 
 <script>

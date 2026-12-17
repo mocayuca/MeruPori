@@ -179,6 +179,66 @@ public class GoodsDao {
     }
 
 
+    // 商品IDから商品詳細を1件取得
+    public Goods findById(String goodsid) throws Exception {
+
+        String sql =
+            "SELECT g.*, " +
+            "c.category_name, " +
+            "co.condition_name, " +
+            "d.delivery_name, " +
+            "u.user_name " +
+            "FROM goods g " +
+            "LEFT JOIN categories c ON g.category_id = c.category_id " +
+            "LEFT JOIN conditions co ON g.condition_id = co.condition_id " +
+            "LEFT JOIN deliveries d ON g.delivery_id = d.delivery_id " +
+            "LEFT JOIN users u ON g.user_id = u.user_id " +
+            "WHERE g.goods_id = ?";
+
+        try (Connection connection = DbConnection.open();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, goodsid);
+
+            try (ResultSet rs = statement.executeQuery()) {
+
+                if (rs.next()) {
+
+                    Goods gs = new Goods();
+
+                    // 商品情報
+                    gs.setGoodsid(rs.getString("goods_id"));
+                    gs.setGoodsname(rs.getString("goods_name"));
+                    gs.setPrice(rs.getInt("price"));
+
+                    Timestamp ts = rs.getTimestamp("register_date");
+                    gs.setRegisterdate(
+                        ts != null ? ts.toLocalDateTime() : null
+                    );
+
+                    gs.setMemo(rs.getString("memo"));
+                    gs.setStatus(rs.getBoolean("status"));
+
+                    // ID情報
+                    gs.setCategoryid(rs.getInt("category_id"));
+                    gs.setUserid(rs.getString("user_id"));
+                    gs.setConditionid(rs.getString("condition_id"));
+                    gs.setDeliveryid(rs.getString("delivery_id"));
+
+                    // 名前情報
+                    gs.setCategoryName(rs.getString("category_name"));
+                    gs.setConditionName(rs.getString("condition_name"));
+                    gs.setDeliveryName(rs.getString("delivery_name"));
+                    gs.setUserName(rs.getString("user_name"));
+
+                    return gs;
+                }
+            }
+        }
+
+        return null;
+    }
+
 	
 }
 

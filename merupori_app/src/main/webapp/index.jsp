@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Merpori｜ログイン</title>
+ 
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/index.css">
     <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </head>
@@ -28,7 +29,10 @@
 
         <div class="form-content">
             <div class="brand-mark" aria-hidden="true"><span id = "themeIcon">☾</span> ✧</div>
-            <h1>Merupori</h1>
+            <h1 class="logo">
+    <img src="<%= request.getContextPath() %>/images/logo2.png"
+         alt="Merpori">
+</h1>
             <p class="english-title">森の密かなマーケット</p>
 
             <div class="ornament" aria-hidden="true"><span>✧</span></div>

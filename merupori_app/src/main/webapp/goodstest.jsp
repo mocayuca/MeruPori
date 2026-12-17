@@ -12,24 +12,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merpori | 商品検索結果</title>
 <link rel="stylesheet" href="css/style.css">
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </head>
 <body>
- <div class="background-layer bg-dark"></div>
-<div class="background-layer bg-light"></div>
-<main class="auth-layout">
-   
-    <!-- ログインフォーム -->
-    <section class="form-panel">
-        <div class="panel-top">
-            <span class="eyebrow">SECRET MARKET IN THE WOODS</span>
-            <button class="theme-toggle" id="themeToggle" type="button"
-                    aria-label="ライトモードとダークモードを切り替える"
-                    title="テーマ切り替え">
+
+ <!-- 背景 -->
+    <div class="background-layer bg-dark"></div>
+    <div class="background-layer bg-light"></div>
+
+   <!-- 共通ヘッダー -->
+    <header class="site-header">
+
+        <div class="header-inner">
+        <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
+			<nav class="header-nav">
+			<a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+				 
+			</nav>
+			  <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="ライトモードとダークモードを切り替える"
+                title="テーマ切り替え">
+
                 <span aria-hidden="true">☀</span>
+
                 <span class="toggle-divider" aria-hidden="true">|</span>
+
                 <span aria-hidden="true">☾</span>
+
             </button>
+            
+            </header>
+
         </div>
+        
 	<%
 	String categoryid = request.getParameter("categoryid");
 	List<Goods> list = (List<Goods>) request.getAttribute("list");

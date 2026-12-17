@@ -50,5 +50,8 @@
 	<%
 		}
 	%>
+	<form action="<%= request.getContextPath() %>/menu.jsp" method="get">
+		<button type="submit">メニューに戻る</button>
+	</form>
 </body>
 </html>

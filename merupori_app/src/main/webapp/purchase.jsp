@@ -56,6 +56,19 @@
 	<input type="submit" value="決定">
 	
 	</form>
+	
+	<br>
+	
+		<%-- 検索結果画面へ戻るフォーム --%>
+	<form action="<%= request.getContextPath() %>/PurchaseServlet" method="post">
+		<%
+		Object goodsIdObj = request.getAttribute("goodsId");
+		String goodsIdStr = (goodsIdObj != null) ? goodsIdObj.toString() : "";
+		%>
+		<input type="hidden" name="action" value="toGoods">
+		<input type="hidden" name="goodsId" value="<%= goodsIdStr %>">
+		<input type="submit" value="戻る">
+	</form>
 			
 </body>
 </html>

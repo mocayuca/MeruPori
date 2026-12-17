@@ -20,7 +20,7 @@
 <nav>
 	<a href="${pageContext.request.contextPath}/index.jsp">ログイン</a>
 	<a href="${pageContext.request.contextPath}/GoodsListServlet">出品一覧</a>
-	<a href="${pageContext.request.contextPath}/purchase-history.jsp">購入履歴</a>
+	<a href="${pageContext.request.contextPath}/BuyServlet">購入履歴</a>
 	
 	<form action="${pageContext.request.contextPath}/SearchServlet" method="get">
 	<input

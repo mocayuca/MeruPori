@@ -41,7 +41,7 @@ public class CategoryServlet extends HttpServlet {
 			throw new ServletException(e);
 		}
 
-		request.getRequestDispatcher("edit-category.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/edit-category.jsp").forward(request, response);
 	}
 
 	/**

@@ -34,7 +34,7 @@ if (goods == null) {
     <header class="site-header">
 
         <div class="header-inner">
-        <a href="<%=request.getContextPath()%>/menu.jsp"
+        <a href="<%=request.getContextPath()%>/MenuServlet"
 				class="site-logo"> <img
 				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
 			</a>
@@ -67,20 +67,17 @@ if (goods == null) {
 		<div class="detail-card">
 
 			<div class="detail-image">
-				<%
-				if (goods.getImageData() != null) {
-				%>
-				<img
-					src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
-					alt="商品画像">
-				<%
-				} else {
-				%>
-				<div class="no-image">NO IMAGE</div>
-				<%
-				}
-				%>
-			</div>
+
+    <img
+        src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
+        alt="<%=goods.getGoodsname()%>"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+    <div class="no-image" style="display: none;">
+        NO IMAGE
+    </div>
+
+</div>
 
 			<div class="detail-info">
 
@@ -118,9 +115,21 @@ if (goods == null) {
 
 					<dt>出品日時</dt>
 					<dd><%=goods.getRegisterdate()%></dd>
+					
 				</dl>
 
-				<button type="button" class="purchase-button">購入する</button>
+				<form action="<%=request.getContextPath()%>/PurchaseServlet"
+      method="get">
+
+    <input type="hidden"
+           name="goodsId"
+           value="<%=goods.getGoodsid()%>">
+
+    <button type="submit" class="purchase-button">
+        購入する
+    </button>
+
+</form>
 
 			</div>
 

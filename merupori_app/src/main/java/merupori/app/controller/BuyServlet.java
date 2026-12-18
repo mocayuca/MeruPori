@@ -53,7 +53,7 @@ public class BuyServlet extends HttpServlet {
 		// 取得したリストをリクエストスコープに保存
 		request.setAttribute("buyList", buyList);
 		
-		RequestDispatcher dispatcher = request.getRequestDispatcher("/purchase-history.jsp");
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/purchase-history.jsp");
 		dispatcher.forward(request, response);
 	}
 

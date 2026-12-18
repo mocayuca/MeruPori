@@ -6,6 +6,10 @@
 <%@ page import="merupori.app.model.dto.Category" %>
 <%@ page import="merupori.app.model.dto.Goods" %>
 
+<%
+    List<Category> categories =
+        (List<Category>) request.getAttribute("categories");
+%>
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark">
 
@@ -21,6 +25,7 @@
 	rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -34,7 +39,7 @@
 		<!-- ヘッダー -->
 		<header class="site-header">
 
-			<a href="<%=request.getContextPath()%>/menu.jsp"
+			<a href="<%=request.getContextPath()%>/MenuServlet"
 				class="site-logo"> <img
 				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
 			</a> 
@@ -57,43 +62,50 @@
 
 		<main>
 
-			<!-- 検索エリア -->
+			
+<!-- 検索エリア -->
+<section class="search-section">
+    <form action="<%= request.getContextPath() %>/SearchServlet"
+          class="search-form" method="get">
 
-			<%@ page import="java.util.List"%>
-			<%@ page import="merupori.app.model.dto.Category"%>
-			<section class="search-section">
+        <!-- カテゴリ選択 -->
+        <div class="search-item">
+            <label for="categoryId">カテゴリ</label>
 
-				<form action="<%=request.getContextPath()%>/SearchServlet"
-					class="search-form" method="get">
+            <select name="categoryid" id="categoryId">
+                <option value="">すべてのカテゴリ</option>
 
-					<select name="categoryid" required>
+                <% if (categories != null) {
+                    for (Category category : categories) { %>
+                        <option value="<%= category.getCategoryId() %>">
+                            <%= category.getCategoryName() %>
+                        </option>
+                <%  }
+                   } %>
+            </select>
+        </div>
 
-						<option value="">カテゴリを選択     </option>
+        <!-- キーワード入力 -->
+        <div class="search-item">
+            <label for="keyword">キーワード</label>
 
-						<%
-						List<Category> categories = 
-						(List<Category>) request.getAttribute("categories");
+            <input type="text"
+                   name="keyword"
+                   id="keyword"
+                   placeholder="商品名・キーワードで検索">
+        </div>
 
-						if (categories != null) {
-							for (Category category : categories) {
-						%>
+        <!-- 検索ボタン -->
+        <button type="submit" class="search-button"
+                aria-label="検索">
+            <span aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+        </button>
 
-						<option value="<%= category.getCategoryId() %>">
-							<%= category.getCategoryName()%>
-						</option>
+    </form>
+</section>
 
-						<%
-						}
-						}
-						%>
+</section>
 
-					</select>
-
-					<button type="submit">⌕</button>
-
-				</form>
-
-			</section>
 
 
 
@@ -122,24 +134,65 @@
 				</div>
 
 
-				<div class="menu-grid">
-					<a href="<%=request.getContextPath()%>/SearchServlet"
-						class="menu-card"> <span class="card-icon">⌕</span>
+				
+<div class="menu-grid">
 
-						<h3>商品を探す</h3>
+    <!-- 商品を登録する -->
+   <a href="<%=request.getContextPath()%>/ProductRegisterServlet"
+   class="menu-card">
 
-						<p>森に集まった品物を探してみましょう。</p> <span class="card-arrow">→</span>
+        <span class="card-icon">⌕</span>
+        <h3>商品を登録する</h3>
+        <p>森に集まった品物を探してみましょう。</p>
+        <span class="card-arrow">→</span>
 
-					</a> <a href="<%=request.getContextPath()%>/ProductRegisterServlet"
-						class="menu-card"> <span class="card-icon">⚘</span>
-						<h3>あなたの露店</h3>
-						<p>自分の商品を出品・管理しましょう。</p> <span class="card-arrow">→</span>
-					</a> <a href="testpurchase-history.jsp" class="menu-card"> <span
-						class="card-icon">◇</span>
-						<h3>購入履歴</h3>
-						<p>これまでのお買い物を確認できます。</p> <span class="card-arrow">→</span>
-					</a>
-				</div>
+    </a>
+
+    <!-- 森の案内人 -->
+    
+<!-- 森の案内人 -->
+<div class="mascot-card">
+
+    <!-- キャラクター -->
+    <div class="mascot-container">
+
+        <img
+            src="<%=request.getContextPath()%>/images/マスコット02.png"
+            alt="MeruPoriの森の案内人"
+            class="mascot-image">
+
+        <!-- 吹き出し -->
+        <div class="mascot-bubble">
+            <span class="bubble-decoration">✧</span>
+            <p>
+                やあ！旅人さん！
+                <br>
+                森の市場へようこそ。
+                <br>
+                素敵な宝物を探してみてね！
+            </p>
+        </div>
+
+    </div>
+
+    <p class="mascot-name">森の案内人✧めるにゃ</p>
+
+</div>
+
+
+    <!-- 購入履歴 -->
+   <a href="<%=request.getContextPath()%>/BuyServlet"
+   class="menu-card">
+
+        <span class="card-icon">◇</span>
+        <h3>購入履歴</h3>
+        <p>これまでのお買い物を確認できます。</p>
+        <span class="card-arrow">→</span>
+
+    </a>
+
+</div>
+
 
 			</section>
 
@@ -164,10 +217,20 @@
             for (Goods goods : recommendList) {
         %>
 
-        <a href="#" class="product-card">
+        <a href="<%= request.getContextPath() %>/GoodsDetailServlet?goodsid=<%= goods.getGoodsid() %>"
+           class="product-card">
 
             <div class="product-visual">
-                <span>✧</span>
+
+                <img
+                    src="<%= request.getContextPath() %>/GoodsImageServlet?goodsid=<%= goods.getGoodsid() %>"
+                    alt="<%= goods.getGoodsname() %>"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                <div class="no-image" style="display:none;">
+                    🌲
+                </div>
+
             </div>
 
             <div class="product-info">
@@ -193,15 +256,15 @@
         } else {
         %>
 
-        <p>現在、おすすめできる商品はありません。</p>
+            <p>現在、おすすめできる商品はありません。</p>
 
         <%
         }
         %>
 
     </div>
-</section>
 
+</section>
 
 		<!--  		<div class="more-link">
 					<a href="#">もっと商品を見る →</a>

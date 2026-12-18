@@ -72,7 +72,7 @@ public class GoodsListServlet extends HttpServlet {
             request.setAttribute("mode", mode);
 
             request.getRequestDispatcher(
-                "/WEB-INF/views/goodsList.jsp"
+                "goodsList.jsp"
             ).forward(request, response);
 
         } catch (Exception e) {

@@ -27,14 +27,43 @@
 
     <link rel="stylesheet"
         href="${pageContext.request.contextPath}/css/style.css">
+        <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </head>
 
 <body>
 
-    <!-- 背景 -->
+   <!-- 背景 -->
     <div class="background-layer bg-dark"></div>
     <div class="background-layer bg-light"></div>
 
+    <!-- 共通ヘッダー -->
+    <header class="site-header">
+
+        <div class="header-inner">
+        <a href="<%=request.getContextPath()%>/menu.jsp"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
+			<nav class="header-nav">
+			<a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+				 
+			</nav>
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="ライトモードとダークモードを切り替える"
+                title="テーマ切り替え">
+
+                <span aria-hidden="true">☀</span>
+
+                <span class="toggle-divider" aria-hidden="true">|</span>
+
+                <span aria-hidden="true">☾</span>
+
+            </button>
+</header>
     <main class="page-container">
 
         <!-- ページタイトル -->
@@ -250,9 +279,9 @@
                 <div class="form-actions">
 
                     <a
-                        href="<%= request.getContextPath() %>/SearchServlet"
+                        href="<%= request.getContextPath() %>/GoodsListServlet"
                         class="back-button">
-                        メニューに戻る
+                        出品一覧に戻る
                     </a>
 
                     <button
@@ -267,11 +296,11 @@
 
         </div>
 
-        <!-- 商品一覧へ戻る -->
+        <!-- メニューページへ戻る -->
         <div class="back-link">
 
-            <a href="${pageContext.request.contextPath}/GoodsListServlet">
-                ← 商品一覧へ戻る
+            <a href="${pageContext.request.contextPath}/MenuServlet">
+                ← メニューへ戻る
             </a>
 
         </div>

@@ -161,10 +161,99 @@
                     for (Goods goods : goodsList) {
             %>
 
-                <!-- 商品カード -->
-                <article class="product-card">
-                <a href="<%= request.getContextPath() %>/GoodsDetailServlet?goodsid=<%= goods.getGoodsid() %>"
-   class="product-card">
+              <!-- 商品カード -->
+<article class="product-card">
+
+    <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
+       class="product-card-link">
+
+        <!-- 商品画像 -->
+        <div class="product-image">
+            <% if (goods.getImageData() != null) { %>
+                <img
+                    src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
+                    alt="<%=goods.getGoodsname()%>">
+            <% } else { %>
+                <div class="no-image">
+                    <span>🌲</span>
+                    <small>NO IMAGE</small>
+                </div>
+            <% } %>
+
+            <% if (goods.isStatus()) { %>
+                <span class="status-badge available">販売中</span>
+            <% } else { %>
+                <span class="status-badge sold">完売</span>
+            <% } %>
+        </div>
+
+        <!-- 商品情報 -->
+        <div class="product-info">
+
+            <p class="product-id">
+                No. <%=goods.getGoodsid()%>
+            </p>
+
+            <h2 class="product-name">
+                <%=goods.getGoodsname()%>
+            </h2>
+
+            <p class="product-price">
+                <%=goods.getPrice()%><span>円</span>
+            </p>
+
+            <div class="product-description">
+                <p>
+                    <%=goods.getMemo() != null
+                        ? goods.getMemo()
+                        : "商品説明はありません。"%>
+                </p>
+            </div>
+
+            <div class="product-meta">
+                <p><span class="label">カテゴリー：</span><%=goods.getCategoryName()%></p>
+                <p><span class="label">ユーザーID：</span><%=goods.getUserid()%></p>
+                <p><span class="label">商品状態：</span><%=goods.getConditionName()%></p>
+                <p><span class="label">配送方法：</span><%=goods.getDeliveryName()%></p>
+                <p><span class="label">登録日時：</span><%=goods.getRegisterdate() != null ? goods.getRegisterdate() : ""%></p>
+                <p><span class="label">購入日時：</span><%=goods.getBuyDate() != null ? goods.getBuyDate() : "未購入"%></p>
+                <p><span class="label">受取場所：</span><%=goods.getPickupPoint() != null ? goods.getPickupPoint() : "未設定"%></p>
+            </div>
+
+        </div>
+    </a>
+
+    <!-- 編集・削除ボタン -->
+    <% if (userid != null
+            && userid.equals(goods.getUserid())
+            && goods.isStatus()) { %>
+
+        <div class="product-actions">
+
+            <a
+                href="<%=request.getContextPath()%>/GoodsUpdaterServlet?goodsid=<%=java.net.URLEncoder.encode(goods.getGoodsid(), "UTF-8")%>"
+                class="edit-button">
+                編集
+            </a>
+
+            <form
+                action="<%=request.getContextPath()%>/GoodsDeleterServlet"
+                method="post"
+                onsubmit="return confirm('この商品を削除しますか？');">
+
+                <input type="hidden" name="goodsid"
+                       value="<%=goods.getGoodsid()%>">
+
+                <button type="submit" class="delete-button">
+                    削除
+                </button>
+            </form>
+
+        </div>
+
+    <% } %>
+
+</article>
 
                     <!-- 商品画像 -->
                     <div class="product-image">

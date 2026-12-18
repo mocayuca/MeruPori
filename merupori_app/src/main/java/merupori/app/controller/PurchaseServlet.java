@@ -34,9 +34,9 @@ public class PurchaseServlet extends HttpServlet {
 		}
 		
 		request.setAttribute("goodsId", goodsId);
-		request.setAttribute("goodsId", goodsId);
+	
 		
-		request.getRequestDispatcher("/purchase.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/purchase.jsp").forward(request, response);
 	}
 
 	/**
@@ -63,6 +63,10 @@ public class PurchaseServlet extends HttpServlet {
 		String deliveryName = request.getParameter("deliveryName");
 		String pickup_point = request.getParameter("pickup_point");
 		
+		// pickup_pointがnullの場合は空文字にする
+		if (pickup_point == null) {
+		    pickup_point = "";
+		}
 		// 商品詳細画面に戻る
 		if ("toGoods".equals(action)) {
 			request.setAttribute("goodsId", goodsId);
@@ -71,25 +75,22 @@ public class PurchaseServlet extends HttpServlet {
 		}
 		
 		// 入力内容のチェック
-		// isBlank...空文字、半角・全角スペースのチェック
 		if (goodsId == null || goodsId.isBlank()
-				|| payName == null || payName.isBlank()
-				|| deliveryName == null || deliveryName.isBlank()
-				|| pickup_point == null || pickup_point.isBlank()) {
-			
-			request.setAttribute("errorMessage", "未選択の項目があります。項目を選択してください。");
-			
-			request.setAttribute("goodsId", goodsId);
-			request.setAttribute("payName", payName);
-			request.setAttribute("deliveryName", deliveryName);
-			request.setAttribute("pickup_point", pickup_point);
-			
-			request.getRequestDispatcher("/purchase.jsp").forward(request, response);
-			
-			return;
-			
+		        || payName == null || payName.isBlank()
+		        || deliveryName == null || deliveryName.isBlank()
+		        || ("コンビニ".equals(deliveryName)
+		            && (pickup_point == null || pickup_point.isBlank()))) {
+
+		    request.setAttribute("errorMessage", "未選択の項目があります。項目を選択してください。");
+
+		    request.setAttribute("goodsId", goodsId);
+		    request.setAttribute("payName", payName);
+		    request.setAttribute("deliveryName", deliveryName);
+		    request.setAttribute("pickup_point", pickup_point);
+
+		    request.getRequestDispatcher("/WEB-INF/views/purchase.jsp").forward(request, response);
+		    return;
 		}
-		
 		// 購入情報を作成
 		if ("complete".equals(action)) {
 		Buy by = new Buy();
@@ -102,32 +103,33 @@ public class PurchaseServlet extends HttpServlet {
 		// Daoで購入情報を登録
 		boolean result = purchaseDao.insert(by);
 		
-		if(result) {
-			boolean stockUpdated = goodsDao.markAsSoldOut(goodsId);
-			
-			if(!stockUpdated) {
-				request.setAttribute("errorMessage","在庫の更新に失敗しました。");
-				request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
-				return;
-			}
-			
-			request.setAttribute("message", "購入が完了しました。");
-			
-			request.getRequestDispatcher("/menu.jsp").forward(request, response);
-			
-		}else {
-			
-			request.setAttribute("errorMessage", "購入処理に失敗しました。または、商品が売約済みでした。");
-			
-			request.setAttribute("goodsId", goodsId);
-			request.setAttribute("payName", payName);
-			request.setAttribute("deliveryName", deliveryName);
-			request.setAttribute("pickup_point", pickup_point);
-			
-			request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
+		if (result) {
+
+		    boolean stockUpdated = goodsDao.markAsSoldOut(goodsId);
+
+		    if (!stockUpdated) {
+		        request.setAttribute("errorMessage", "在庫の更新に失敗しました。");
+		        request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
+		        return;
+		    }
+
+		    // 購入成功後、メニューページへ戻る
+		    response.sendRedirect(request.getContextPath() + "/MenuServlet");
+		    return;
+
+		} else {
+
+		    request.setAttribute("errorMessage", "購入処理に失敗しました。または、商品が売約済みでした。");
+
+		    request.setAttribute("goodsId", goodsId);
+		    request.setAttribute("payName", payName);
+		    request.setAttribute("deliveryName", deliveryName);
+		    request.setAttribute("pickup_point", pickup_point);
+
+		    request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
 		}
 		return;
-	}
+		}
 	// 通常送信
 		request.setAttribute("goodsId", goodsId);
 		request.setAttribute("payName", payName);
@@ -138,4 +140,5 @@ public class PurchaseServlet extends HttpServlet {
 	}
 
 		
-}
+	}
+	

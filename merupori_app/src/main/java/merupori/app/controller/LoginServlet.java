@@ -1,3 +1,4 @@
+
 package merupori.app.controller;
 
 import java.io.IOException;
@@ -17,110 +18,102 @@ import merupori.app.model.dao.UserDAO;
 import merupori.app.model.dto.Admin;
 import merupori.app.model.dto.User;
 
-/**
- * Servlet implementation class LoginServlet
- */
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#HttpServlet()
-	 */
-	public LoginServlet() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
+    @Override
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		
-		request.setCharacterEncoding("UTF-8");
-		
-		HttpSession session = request.getSession();
+        request.setCharacterEncoding("UTF-8");
 
-		String name = request.getParameter("loginname");
-		String pass = request.getParameter("password");
+        HttpSession session = request.getSession();
 
-		//空欄のチェック
-		if (name == null || name.isEmpty() || pass == null || pass.isEmpty()) {
-			request.setAttribute("errorMsg", "名前またはパスワードを入力してください。");
-			request.getRequestDispatcher("index.jsp").forward(request, response);
-			return;
-		}
+        String name = request.getParameter("loginname");
+        String pass = request.getParameter("password");
 
-		//Userのログイン機能
-		try {
-			UserDAO dao = new UserDAO() ;
+        // 空欄チェック
+        if (name == null || name.trim().isEmpty()
+                || pass == null || pass.isEmpty()) {
 
-				List<User> userlist = (List<User>) dao.select(name);
+            request.setAttribute("errorMsg",
+                    "名前またはパスワードを入力してください。");
 
-				if (userlist != null && !userlist.isEmpty()) {
+            request.getRequestDispatcher("/index.jsp")
+                    .forward(request, response);
+            return;
+        }
 
-					User loginUser = null;
-					for (User u : userlist) {
-						if (Objects.equals(u.getUserName(), name) && Objects.equals(u.getUserPass(), pass)) {
-							loginUser = u;
-							break;
-						}
-					}
-					if (loginUser != null) {
+        try {
+            // ユーザーのログイン
+            UserDAO dao = new UserDAO();
+            List<User> userlist = dao.select(name);
 
-						request.setAttribute("user", loginUser);
+            if (userlist != null) {
+                for (User u : userlist) {
 
-						session.setAttribute("userid", loginUser.getUserId());
+                    if (Objects.equals(u.getUserName(), name)
+                            && Objects.equals(u.getUserPass(), pass)) {
 
-						RequestDispatcher rd = request.getRequestDispatcher("/MenuServlet");
-						rd.forward(request, response);
-						return;
-					}
-				}
-			
-			//管理者のログイン機能
-			AdminDAO admindao = new AdminDAO();
+                        session.setAttribute("userid", u.getUserId());
 
-				List<Admin> adminlist = (List<Admin>) admindao.select(name);
+                        request.setAttribute("user", u);
 
-				if (adminlist != null && !adminlist.isEmpty()) {
+                        RequestDispatcher rd =
+                                request.getRequestDispatcher("/MenuServlet");
 
-					Admin loginAdmin = null;
-					for (Admin ad : adminlist) {
-						if (Objects.equals(ad.getAdminname(), name) && Objects.equals(ad.getAdminpass(), pass)) {
-							loginAdmin = ad;
-							break;
-						}
-					}
-					if (loginAdmin != null) {
+                        rd.forward(request, response);
+                        return;
+                    }
+                }
+            }
 
-						request.setAttribute("admin", loginAdmin);
+            // 管理者のログイン
+            AdminDAO admindao = new AdminDAO();
+            List<Admin> adminlist = admindao.select(name);
 
-						session.setAttribute("adminid", loginAdmin.getAdminid());
+            if (adminlist != null) {
+                for (Admin ad : adminlist) {
 
-						RequestDispatcher rd = request.getRequestDispatcher("AdminServlet");
-						rd.forward(request, response);
-						return;
-					}
-				}
-			
-			// どちらも一致しなかった場合
-			request.setAttribute("errorMsg", "名前またはパスワードが間違っています。");
-			request.getRequestDispatcher("index.jsp").forward(request, response);
+                    if (Objects.equals(ad.getAdminname(), name)
+                            && Objects.equals(ad.getAdminpass(), pass)) {
 
-		} catch (Exception e) {
-			throw new ServletException(e);
-		}
-	}
+                        session.setAttribute("adminid", ad.getAdminid());
 
-	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		doGet(request, response);
-	}
+                        request.setAttribute("admin", ad);
 
+                        RequestDispatcher rd =
+                                request.getRequestDispatcher("/AdminServlet");
+
+                        rd.forward(request, response);
+                        return;
+                    }
+                }
+            }
+
+            // ログイン失敗
+            request.setAttribute("errorMsg",
+                    "名前またはパスワードが間違っています。");
+
+            RequestDispatcher rd =
+                    request.getRequestDispatcher("/index.jsp");
+
+            rd.forward(request, response);
+            return;
+
+        } catch (Exception e) {
+            throw new ServletException("ログイン処理中にエラーが発生しました。", e);
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.sendRedirect(
+                request.getContextPath() + "/index.jsp");
+    }
 }

@@ -264,12 +264,14 @@
                                     : "未購入"%>
                             </p>
 
+                            <% if (showMine) { %>
                             <p>
                                 <span class="label">受取場所：</span>
                                 <%=goods.getPickupPoint() != null
                                     ? goods.getPickupPoint()
                                     : "未設定"%>
                             </p>
+                            <% } %>
 
                         </div>
 

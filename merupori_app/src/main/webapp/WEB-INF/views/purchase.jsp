@@ -90,7 +90,7 @@
 
                 <select id="payName" name="payName" required>
                     <option value="">選択してください</option>
-                    <option value="現金">現金</option>
+                    <option value="代引き">代引き</option>
                     <option value="クレジットカード">クレジットカード</option>
                     <option value="コンビニ払い">コンビニ払い</option>
                 </select>

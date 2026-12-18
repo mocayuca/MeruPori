@@ -1,3 +1,5 @@
+
+
 /* ========================================
    基本設定
 ======================================== */
@@ -19,7 +21,6 @@ body {
     place-items: center;
     padding: 32px;
 
-   
     color: #f5efe3;
 
     position: relative;
@@ -123,16 +124,9 @@ body::after {
 	}
 }
 
-
 /* ========================================
    メインレイアウト
 ======================================== */
-
-
-
-
-    /* 以下の背景・枠線などは今のまま */
-
 
 .auth-layout {
 	position: relative;
@@ -159,7 +153,6 @@ body::after {
 	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
 }
 
-
 /* ========================================
    すりガラスパネル
 ======================================== */
@@ -182,7 +175,6 @@ body::after {
 	border: none;
 }
 
-
 /* ========================================
    パネル上部
 ======================================== */
@@ -199,7 +191,6 @@ body::after {
 	font-size: 10px;
 	letter-spacing: 0.16em;
 }
-
 
 /* ========================================
    テーマ切り替えボタン
@@ -231,7 +222,6 @@ body::after {
 	color: rgba(255, 255, 255, 0.35);
 }
 
-
 /* ========================================
    フォーム内容
 ======================================== */
@@ -241,8 +231,6 @@ body::after {
 	max-width: 390px;
 	margin: auto;
 }
-
-
 
 /* ========================================
    ロゴ・タイトル
@@ -276,7 +264,7 @@ body::after {
 /* ========================================
    ロゴ
 ======================================== */
-/* ロゴ */
+
 .form-content .logo {
     width: 100%;
     margin: 15px 0;
@@ -285,12 +273,20 @@ body::after {
 }
 
 .form-content .logo img {
-    width: 125%;
-    max-width: none;
-    height: auto;
-    display: block;
-    margin-left: -12.5%;
-}
+      display: block;
+
+	  /* 画面幅と高さに応じて自動調整 */
+	      width: clamp(180px, 22vw, 300px);
+
+	      max-width: 100%;
+	      max-height: 22vh;
+
+	      height: auto;
+	      object-fit: contain;
+
+	      margin: 0 auto;
+	  }
+
 /* ========================================
    飾り線
 ======================================== */
@@ -315,7 +311,6 @@ body::after {
 	background: rgba(218, 185, 119, 0.4);
 }
 
-
 /* ========================================
    説明文
 ======================================== */
@@ -328,7 +323,6 @@ body::after {
 	line-height: 2;
 	text-align: center;
 }
-
 
 /* ========================================
    ログインフォーム
@@ -377,7 +371,6 @@ body::after {
 	box-shadow: 0 0 0 3px rgba(217, 185, 120, 0.12);
 }
 
-
 /* ========================================
    ログインボタン
 ======================================== */
@@ -418,7 +411,6 @@ body::after {
 
 	box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 }
-
 
 /* ========================================
    新規登録リンク
@@ -509,6 +501,7 @@ html[data-theme="light"] .password-toggle {
 html[data-theme="light"] .password-error {
     color: #c0392b;
 }
+
 /* ========================================
    フッター
 ======================================== */
@@ -523,8 +516,6 @@ html[data-theme="light"] .password-error {
 	letter-spacing: 0.12em;
 }
 
-
-
 /* ========================================
    ライトモード：背景・ボックス
 ======================================== */
@@ -535,7 +526,6 @@ html[data-theme="light"] body {
 			rgba(255, 248, 225, 0.45)),
 		url("../images/ライトモード02.png");
 }
-
 
 html[data-theme="light"] .auth-layout {
 	/* ライトモードのすりガラス */
@@ -548,7 +538,6 @@ html[data-theme="light"] .auth-layout {
 	border-color: rgba(160, 125, 75, 0.45);
 	color: #302b20;
 }
-
 
 html[data-theme="light"] .form-panel {
 	background: transparent;
@@ -658,7 +647,7 @@ html[data-theme="light"] .theme-toggle:hover {
 	.auth-layout {
 		transform: none;
 	}
-		
+
 }
 
 /* ========================================
@@ -711,4 +700,207 @@ html[data-theme="light"] .theme-toggle:hover {
 /* 戻るリンクも中央に配置 */
 .complete-content .register-link {
     text-align: center;
+}
+
+/* ========================================
+   レスポンシブ対応・レイアウト調整
+======================================== */
+
+/* 全体の配置 */
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 30px clamp(24px, 8vw, 140px);
+}
+
+/* ログインフォーム */
+.auth-layout {
+    position: relative;
+    z-index: 1;
+
+    width: min(440px, 100%);
+    min-height: 600px;
+
+    margin: 0;
+    transform: none;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+/* フォーム内側 */
+.form-panel {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 30px clamp(24px, 4vw, 42px) 24px;
+}
+
+/* フォームの横幅 */
+.form-content {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+}
+
+/* ロゴがはみ出さないようにする */
+.form-content .logo {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.form-content .logo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* 入力欄 */
+.login-form {
+    width: 100%;
+}
+
+.login-form input {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* ========================================
+   ノートPC・タブレット
+======================================== */
+
+@media screen and (max-width: 850px) {
+
+    body {
+        justify-content: center;
+        padding: 24px;
+    }
+
+    .auth-layout {
+        width: min(440px, 100%);
+        min-height: 580px;
+    }
+
+    .form-panel {
+        padding: 28px;
+    }
+}
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 14px;
+    }
+
+    .auth-layout {
+        width: 100%;
+        min-height: 550px;
+    }
+
+    .form-panel {
+        padding: 22px 20px;
+    }
+
+    .form-content {
+        max-width: 100%;
+    }
+
+    .form-content h1 {
+        font-size: 21px;
+    }
+
+    .intro {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+}
+
+/* ========================================
+   画面の高さが低い場合
+======================================== */
+
+@media screen and (max-height: 760px) {
+
+    body {
+        align-items: flex-start;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .auth-layout {
+        min-height: 0;
+    }
+
+    .form-panel {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .form-content .logo {
+        margin: 6px 0;
+    }
+
+    .ornament {
+        margin: 14px 0;
+    }
+
+    .intro {
+        margin-bottom: 16px;
+    }
+
+    .login-form input {
+        height: 42px;
+        margin-bottom: 14px;
+    }
+
+    .submit-button {
+        height: 44px;
+    }
+
+    .register-link {
+        margin-top: 16px;
+    }
+
+    .panel-footer {
+        padding-top: 12px;
+    }
+}
+
+/* ========================================
+   ログインエラーメッセージ
+======================================== */
+
+.login-form .password-error {
+    display: block;
+
+    width: 100%;
+    margin-top: -12px;
+    margin-bottom: 18px;
+
+    color: #ff7777;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ライトモード */
+html[data-theme="light"] .login-form .password-error {
+    color: #c0392b;
 }

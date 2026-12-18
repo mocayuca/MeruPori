@@ -52,7 +52,7 @@ public class GoodsDetailServlet extends HttpServlet {
             request.setAttribute("goods", goods);
 
             request.getRequestDispatcher(
-                "/goodsdetail.jsp"
+                "/WEB-INF/views/goodsdetail.jsp"
             ).forward(request, response);
 
         } catch (Exception e) {

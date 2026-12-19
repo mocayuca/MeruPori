@@ -39,13 +39,17 @@
 			</div>
 
   <!-- 登録完了コンテンツ -->
-            <div class="form-content complete-content">
+  
+<div class="form-content">
+				<h1 class="logo">
+					<img src="<%=request.getContextPath()%>/images/logo2.png"
+						alt="Merpori">
+				</h1>
+				<p class="english-title">森の密かなマーケット</p>
 
-                <!-- ロゴ -->
-                <div class="brand-mark" aria-hidden="true">
-                    <span id="themeIcon">☾</span> ✧
-                </div>
-
+				<div class="ornament" aria-hidden="true">
+					<span>✧</span>
+				</div>
                 <!-- メッセージ -->
                 <h1>住人登録が完了しました</h1>
 

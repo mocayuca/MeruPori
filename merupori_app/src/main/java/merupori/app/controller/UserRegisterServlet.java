@@ -88,7 +88,7 @@ public class UserRegisterServlet extends HttpServlet {
 			throw new ServletException(e);
 		}
 
-		response.sendRedirect("user-registercomp.jsp");
+		response.sendRedirect("/WEB-INF/views/user-registercomp.jsp");
 
 	}
 

@@ -66,7 +66,7 @@ public class MenuServlet extends HttpServlet {
 
 
             // メニューページを表示
-            request.getRequestDispatcher("/menu.jsp")
+            request.getRequestDispatcher("/WEB-INF/views/menu.jsp")
                    .forward(request, response);
 
         } catch (Exception e) {

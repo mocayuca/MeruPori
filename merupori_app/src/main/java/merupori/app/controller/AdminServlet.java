@@ -42,7 +42,7 @@ public class AdminServlet extends HttpServlet {
 			throw new ServletException(e);
 		}
 
-		request.getRequestDispatcher("administrator.jsp").forward(request, response);
+		request.getRequestDispatcher("/WEB-INF/views/administrator.jsp").forward(request, response);
 	}
 	
 

@@ -58,6 +58,7 @@ public class LoginServlet extends HttpServlet {
                             && Objects.equals(u.getUserPass(), pass)) {
 
                         session.setAttribute("userid", u.getUserId());
+                        session.setAttribute("isAdmin", false);
 
                         request.setAttribute("user", u);
 
@@ -81,6 +82,7 @@ public class LoginServlet extends HttpServlet {
                             && Objects.equals(ad.getAdminpass(), pass)) {
 
                         session.setAttribute("adminid", ad.getAdminid());
+                        session.setAttribute("isAdmin", true);
 
                         request.setAttribute("admin", ad);
 

@@ -15,12 +15,21 @@ if (goods == null) {
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>Merpori | 商品詳細</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet"
-	href="<%=request.getContextPath()%>/css/style.css">
-<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
+    <title>Merpori | 商品詳細</title>
+
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+        href="${pageContext.request.contextPath}/css/style.css">
+        
+        <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 
 </head>
 

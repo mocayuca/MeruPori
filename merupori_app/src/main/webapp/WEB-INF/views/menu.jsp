@@ -1,32 +1,42 @@
 
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-	
-<%@ page import="java.util.List" %>
-<%@ page import="merupori.app.model.dto.Category" %>
-<%@ page import="merupori.app.model.dto.Goods" %>
+
+<%@ page import="java.util.List"%>
+<%@ page import="merupori.app.model.dto.Category"%>
+<%@ page import="merupori.app.model.dto.Goods"%>
 
 <%
-    List<Category> categories =
-        (List<Category>) request.getAttribute("categories");
+List<Category> categories = (List<Category>) request.getAttribute("categories");
 %>
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark">
 
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Merpori | Menu</title>
 
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
 	href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap"
 	rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- 共通CSS -->
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/style.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+	
+
 </head>
+
 
 <body>
 
@@ -39,14 +49,30 @@
 		<!-- ヘッダー -->
 		<header class="site-header">
 
-			<a href="<%=request.getContextPath()%>/MenuServlet"
-				class="site-logo"> <img
-				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
-			</a> 
+			<a href="<%=request.getContextPath()%>/MenuServlet" class="site-logo">
+				<img src="<%=request.getContextPath()%>/images/logo2.png"
+				alt="Merpori">
+			</a>
 
 			<nav class="header-nav">
-				<a href="#">♡ お気に入り</a> <a href="#">♧ 買い物かご</a> <a href="#">♙
-					マイページ</a>
+
+				<a href="#">♡ お気に入り</a> <a href="#">♧ 買い物かご</a> <a href="#">♙マイページ</a>
+				<a href="${pageContext.request.contextPath}/LogoutServlet"
+					class="logout-link" id="logoutButton"> ☽ログアウト
+				</a>
+				<%-- 管理者のみ表示 --%>
+				<%
+				Boolean isAdmin = (Boolean) session.getAttribute("isAdmin");
+
+				if (Boolean.TRUE.equals(isAdmin)) {
+				%>
+				<a href="<%=request.getContextPath()%>/AdminServlet"
+					class="admin-link"> <i class="fa-solid fa-gear"></i> 管理者画面
+				</a>
+				<%
+				}
+				%>
+
 			</nav>
 
 
@@ -62,49 +88,46 @@
 
 		<main>
 
-			
-<!-- 検索エリア -->
-<section class="search-section">
-    <form action="<%= request.getContextPath() %>/SearchServlet"
-          class="search-form" method="get">
 
-        <!-- カテゴリ選択 -->
-        <div class="search-item">
-            <label for="categoryId">カテゴリ</label>
+			<!-- 検索エリア -->
+			<section class="search-section">
+				<form action="<%=request.getContextPath()%>/SearchServlet"
+					class="search-form" method="get">
 
-            <select name="categoryid" id="categoryId">
-                <option value="">すべてのカテゴリ</option>
+					<!-- カテゴリ選択 -->
+					<div class="search-item">
+						<label for="categoryId">カテゴリ</label> <select name="categoryid"
+							id="categoryId">
+							<option value="">すべてのカテゴリ</option>
 
-                <% if (categories != null) {
-                    for (Category category : categories) { %>
-                        <option value="<%= category.getCategoryId() %>">
-                            <%= category.getCategoryName() %>
-                        </option>
-                <%  }
-                   } %>
-            </select>
-        </div>
+							<%
+							if (categories != null) {
+								for (Category category : categories) {
+							%>
+							<option value="<%=category.getCategoryId()%>">
+								<%=category.getCategoryName()%>
+							</option>
+							<%
+							}
+							}
+							%>
+						</select>
+					</div>
 
-        <!-- キーワード入力 -->
-        <div class="search-item">
-            <label for="keyword">キーワード</label>
+					<!-- キーワード入力 -->
+					<div class="search-item">
+						<label for="keyword">キーワード</label> <input type="text"
+							name="keyword" id="keyword" placeholder="商品名・キーワードで検索">
+					</div>
 
-            <input type="text"
-                   name="keyword"
-                   id="keyword"
-                   placeholder="商品名・キーワードで検索">
-        </div>
+					<!-- 検索ボタン -->
+					<button type="submit" class="search-button" aria-label="検索">
+						<span aria-hidden="true"><i
+							class="fa-solid fa-magnifying-glass"></i></span>
+					</button>
 
-        <!-- 検索ボタン -->
-        <button type="submit" class="search-button"
-                aria-label="検索">
-            <span aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
-        </button>
-
-    </form>
-</section>
-
-</section>
+				</form>
+			</section>
 
 
 
@@ -124,150 +147,132 @@
 			</section>
 
 
-			
-<!-- メニューカード -->
-<section class="menu-section">
 
-    <div class="section-heading">
-        <p class="eyebrow">MARKET GUIDE</p>
-        <h2>市場のご案内</h2>
-        <p>行きたい場所を選んでください。</p>
-    </div>
+			<!-- メニューカード -->
+			<section class="menu-section">
 
-    <!-- めるにゃ -->
-    <div class="mascot-card">
-        <div class="mascot-container">
-            <img
-                src="<%=request.getContextPath()%>/images/マスコット02.png"
-                alt="MeruPoriの森の案内人"
-                class="mascot-image">
+				<div class="section-heading">
+					<p class="eyebrow">MARKET GUIDE</p>
+					<h2>市場のご案内</h2>
+					<p>行きたい場所を選んでください。</p>
+				</div>
 
-            <div class="mascot-bubble">
-                <p>
-                    やあ！旅人さん！<br>
-                    森の市場へようこそ。<br>
-                    素敵な宝物を探してみてね！
-                </p>
-            </div>
-        </div>
-        <p class="mascot-name">森の案内人 ✧ めるにゃ</p>
-    </div>
-<div class="menu-divider">
-    <span class="divider-line"></span>
-    <span class="divider-decoration">❧</span>
-    <span class="divider-line"></span>
-</div>
-    <!-- 3つのメニュー -->
-    <div class="menu-grid">
+				<!-- めるにゃ -->
+				<div class="mascot-card">
+					<div class="mascot-container">
+						<img src="<%=request.getContextPath()%>/images/マスコット02.png"
+							alt="MeruPoriの森の案内人" class="mascot-image">
 
-        <a href="<%=request.getContextPath()%>/ProductRegisterServlet"
-           class="menu-card">
-            <span class="card-icon">
-                <i class="fa-solid fa-box-open"></i>
-            </span>
-            <h3>商品登録</h3>
-            <p>新しい商品を森の市場へ出品しましょう。</p>
-            <span class="card-arrow">→</span>
-        </a>
+						<div class="mascot-bubble">
+							<p>
+								やあ！旅人さん！<br> 森の市場へようこそ。<br> 素敵な宝物を探してみてね！
+							</p>
+						</div>
+					</div>
+					<p class="mascot-name">森の案内人 ✧ めるにゃ</p>
+				</div>
+				<div class="menu-divider">
+					<span class="divider-line"></span> <span class="divider-decoration">❧</span>
+					<span class="divider-line"></span>
+				</div>
+				<!-- 3つのメニュー -->
+				<div class="menu-grid">
 
-        <a href="<%=request.getContextPath()%>/GoodsListServlet"
-           class="menu-card">
-            <span class="card-icon">
-                <i class="fa-solid fa-bag-shopping"></i>
-            </span>
-            <h3>出品一覧</h3>
-            <p>出品した商品を確認できます。</p>
-            <span class="card-arrow">→</span>
-        </a>
+					<a href="<%=request.getContextPath()%>/ProductRegisterServlet"
+						class="menu-card"> <span class="card-icon"> <i
+							class="fa-solid fa-box-open"></i>
+					</span>
+						<h3>商品登録</h3>
+						<p>新しい商品を森の市場へ出品しましょう。</p> <span class="card-arrow">→</span>
+					</a> <a href="<%=request.getContextPath()%>/GoodsListServlet"
+						class="menu-card"> <span class="card-icon"> <i
+							class="fa-solid fa-bag-shopping"></i>
+					</span>
+						<h3>出品一覧</h3>
+						<p>出品した商品を確認できます。</p> <span class="card-arrow">→</span>
+					</a> <a href="<%=request.getContextPath()%>/BuyServlet"
+						class="menu-card"> <span class="card-icon">◇</span>
+						<h3>購入履歴</h3>
+						<p>これまでのお買い物を確認できます。</p> <span class="card-arrow">→</span>
+					</a>
 
-        <a href="<%=request.getContextPath()%>/BuyServlet"
-           class="menu-card">
-            <span class="card-icon">◇</span>
-            <h3>購入履歴</h3>
-            <p>これまでのお買い物を確認できます。</p>
-            <span class="card-arrow">→</span>
-        </a>
-
-    </div>
-</section>
+				</div>
+			</section>
 
 
-			
-<!-- おすすめ商品 -->
-<section class="recommend-section">
 
-    <div class="section-heading">
-        <p class="eyebrow">TODAY'S FINDS</p>
-        <h2>森で見つけたもの</h2>
-        <p>今日のおすすめ商品</p>
-    </div>
+			<!-- おすすめ商品 -->
+			<section class="recommend-section">
 
-    <div class="product-grid">
+				<div class="section-heading">
+					<p class="eyebrow">TODAY'S FINDS</p>
+					<h2>森で見つけたもの</h2>
+					<p>今日のおすすめ商品</p>
+				</div>
 
-        <%
-        List<Goods> recommendList =
-            (List<Goods>) request.getAttribute("recommendList");
+				<div class="product-grid">
 
-        if (recommendList != null && !recommendList.isEmpty()) {
-            for (Goods goods : recommendList) {
-        %>
+					<%
+					List<Goods> recommendList = (List<Goods>) request.getAttribute("recommendList");
 
-        <a href="<%= request.getContextPath() %>/GoodsDetailServlet?goodsid=<%= goods.getGoodsid() %>"
-           class="product-card">
+					if (recommendList != null && !recommendList.isEmpty()) {
+						for (Goods goods : recommendList) {
+					%>
 
-            <div class="product-visual">
+					<a
+						href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
+						class="product-card">
 
-                <img
-                    src="<%= request.getContextPath() %>/GoodsImageServlet?goodsid=<%= goods.getGoodsid() %>"
-                    alt="<%= goods.getGoodsname() %>"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+						<div class="product-visual">
 
-                <div class="no-image" style="display:none;">
-                    🌲
-                </div>
+							<img
+								src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
+								alt="<%=goods.getGoodsname()%>"
+								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
-            </div>
+							<div class="no-image" style="display: none;">🌲</div>
 
-            <div class="product-info">
+						</div>
 
-                <span class="product-category">
-                    <%= goods.getCategoryName() %>
-                </span>
+						<div class="product-info">
 
-                <h3>
-                    <%= goods.getGoodsname() %>
-                </h3>
+							<span class="product-category"> <%=goods.getCategoryName()%>
+							</span>
 
-                <p class="product-price">
-                    ¥ <%= goods.getPrice() %>
-                </p>
+							<h3>
+								<%=goods.getGoodsname()%>
+							</h3>
 
-            </div>
+							<p class="product-price">
+								¥
+								<%=goods.getPrice()%>
+							</p>
 
-        </a>
+						</div>
 
-        <%
-            }
-        } else {
-        %>
+					</a>
 
-            <p>現在、おすすめできる商品はありません。</p>
+					<%
+					}
+					} else {
+					%>
 
-        <%
-        }
-        %>
+					<p>現在、おすすめできる商品はありません。</p>
 
-    </div>
+					<%
+					}
+					%>
 
-</section>
+				</div>
 
-		<!--  		<div class="more-link">
+			</section>
+
+			<!--  		<div class="more-link">
 					<a href="#">もっと商品を見る →</a>
 				</div> 
 				
 		-->
 
-			</section>
 
 		</main>
 
@@ -281,25 +286,38 @@
 		</footer>
 
 	</div>
+	
+	
+	
+	<div class="logout-modal" id="logoutModal">
+    <div class="logout-modal-content">
 
+        <div class="logout-modal-icon">
+            <i class="fa-solid fa-door-open"></i>
+        </div>
 
-	<!-- テーマ切り替え -->
-	<script>
-        const themeToggle = document.getElementById("themeToggle");
+        <h2>森を離れますか？</h2>
 
-        themeToggle.addEventListener("click", () => {
+        <p>
+            秘密の市場からログアウトします。<br>
+            またのお越しをお待ちしております。
+        </p>
 
-            const html = document.documentElement;
+        <div class="logout-modal-buttons">
 
-            const currentTheme = html.getAttribute("data-theme");
+            <button type="button" id="cancelLogout">
+                キャンセル
+            </button>
 
-            const nextTheme =
-                currentTheme === "dark" ? "light" : "dark";
+            <a href="${pageContext.request.contextPath}/LogoutServlet">
+                ログアウト
+            </a>
 
-            html.setAttribute("data-theme", nextTheme);
+        </div>
+    </div>
+</div>
 
-        });
-    </script>
-
+	<!-- 共通JS -->
+	<script src="${pageContext.request.contextPath}/js/theme.js"></script>
 </body>
 </html>

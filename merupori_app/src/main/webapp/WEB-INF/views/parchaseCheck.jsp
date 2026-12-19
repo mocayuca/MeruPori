@@ -6,12 +6,19 @@
 <html lang="ja" data-theme="dark">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merpori | 購入内容の確認</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet"
-    href="<%= request.getContextPath() %>/css/style.css">
+    <title>Merpori | 購入内容確認</title>
+
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+        href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <head>
 <!-- 共通ヘッダー -->

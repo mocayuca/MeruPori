@@ -24,8 +24,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Merpori | 商品一覧</title>
+    <title>Merpori | 出品一覧</title>
 
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+
+    <!-- 共通CSS -->
     <link rel="stylesheet"
         href="${pageContext.request.contextPath}/css/style.css">
 </head>
@@ -302,6 +308,15 @@
     %>
 
 </section>
+
+<!-- メニューページへ戻る -->
+        <div class="back-link">
+
+            <a href="${pageContext.request.contextPath}/MenuServlet">
+                ← メニューへ戻る
+            </a>
+
+        </div>
 
     </main>
 

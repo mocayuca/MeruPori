@@ -3,20 +3,23 @@
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
-<%@ page import="merupori.app.model.dto.Buy" %>
+<%@ page import="merupori.app.model.dto.Goods" %>
 
 <%
-    List<Buy> buyList = (List<Buy>) request.getAttribute("buyList");
+    List<Goods> buyList =
+        (List<Goods>) request.getAttribute("buyList");
+
     DateTimeFormatter dateFormatter =
         DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm");
 %>
 
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>購入履歴 | 森のひそかなマーケット</title>
+    <title>Merpori | 購入履歴</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -24,23 +27,25 @@
 
 <header class="site-header">
     <div class="header-inner">
-<a href="<%=request.getContextPath()%>/menu.jsp"
-				class="site-logo"> <img
-				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
-			</a>
+
+        <a href="<%=request.getContextPath()%>/MenuServlet"
+           class="site-logo">
+            <img src="<%=request.getContextPath()%>/images/logo2.png"
+                 alt="Merpori">
+        </a>
 
         <nav class="header-nav">
-            <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
-            
+            <a href="<%=request.getContextPath()%>/MenuServlet">メニュー</a>
         </nav>
 
-       <button class="theme-toggle" id="themeToggle" type="button"
-                    aria-label="ライトモードとダークモードを切り替える"
-                    title="テーマ切り替え">
-                <span aria-hidden="true">☀</span>
-                <span class="toggle-divider" aria-hidden="true">|</span>
-                <span aria-hidden="true">☾</span>
-            </button>
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="ライトモードとダークモードを切り替える"
+                title="テーマ切り替え">
+            <span aria-hidden="true">☀</span>
+            <span class="toggle-divider" aria-hidden="true">|</span>
+            <span aria-hidden="true">☾</span>
+        </button>
+
     </div>
 </header>
 
@@ -59,7 +64,12 @@
             <h2>購入履歴一覧</h2>
             <p>過去のお買い物の記録です。</p>
         </div>
-
+<div class="history-summary">
+    <span>これまでのお買い物</span>
+    <span class="history-count">
+        <%= buyList.size() %> 件の記録
+    </span>
+</div>
         <% if (buyList == null || buyList.isEmpty()) { %>
 
             <div class="empty-state">
@@ -67,7 +77,7 @@
                 <h3>購入履歴はありません</h3>
                 <p>購入した商品はまだありません。</p>
 
-                <a href="<%= request.getContextPath() %>/menu.jsp"
+                <a href="<%=request.getContextPath()%>/menu.jsp"
                    class="purchase-button">
                     商品を探す
                 </a>
@@ -76,35 +86,52 @@
         <% } else { %>
 
             <div class="history-table-wrapper">
+
                 <table class="history-table">
+
                     <thead>
                         <tr>
-                            <th>購入ID</th>
-                            <th>商品ID</th>
+                            <th>商品名</th>
                             <th>購入日</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <% for (Buy buy : buyList) { %>
+
+                        <% for (Goods goods : buyList) { %>
+
                             <tr>
-                                <td><%= buy.getBuyId() %></td>
-                                <td><%= buy.getGoodsId() %></td>
+                                <td class="goods-name">
+    <i data-lucide="package"></i>
+    <%= goods.getGoodsname() %>
+</td>
+
                                 <td>
-                                    <%= buy.getBuyDate() != null
-                                        ? buy.getBuyDate().format(dateFormatter)
+                                    <%= goods.getBuyDate() != null
+                                        ? goods.getBuyDate().format(dateFormatter)
                                         : "－" %>
                                 </td>
                             </tr>
+
                         <% } %>
+
                     </tbody>
+
                 </table>
+
             </div>
 
         <% } %>
 
     </section>
+ <!-- メニューページへ戻る -->
+        <div class="back-link">
 
+            <a href="${pageContext.request.contextPath}/MenuServlet">
+                ← メニューへ戻る
+            </a>
+
+        </div>
 </main>
 
 <footer class="site-footer">
@@ -113,20 +140,24 @@
 
 <script>
     const themeToggle = document.getElementById("themeToggle");
-
     const savedTheme = localStorage.getItem("theme") || "dark";
+
     document.documentElement.setAttribute("data-theme", savedTheme);
 
     themeToggle.addEventListener("click", () => {
         const currentTheme =
             document.documentElement.getAttribute("data-theme");
 
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
 
         document.documentElement.setAttribute("data-theme", newTheme);
         localStorage.setItem("theme", newTheme);
     });
 </script>
-
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
 </body>
 </html>

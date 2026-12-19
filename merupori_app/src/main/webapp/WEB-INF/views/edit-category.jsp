@@ -15,13 +15,13 @@
 
 <header class="site-header">
     <div class="header-inner">
-         <a href="<%=request.getContextPath()%>/menu.jsp"
+         <a href="<%=request.getContextPath()%>/MenuServlet"
 				class="site-logo"> <img
 				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
 			</a>
 
         <nav class="header-nav">
-            <a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+            <a href="<%= request.getContextPath() %>/MenuServlet">メニュー</a>
             <a href="<%= request.getContextPath() %>/AdminServlet">管理者画面</a>
         </nav>
 <button class="theme-toggle" id="themeToggle" type="button"
@@ -37,7 +37,7 @@
 <main class="page-container category-edit-container">
 
     <div class="page-heading">
-        <p class="heading-sub">CATEGORY MANAGEMENT</p>
+      <span class="admin-menu-icon">🌿</span>
         <h1>カテゴリー編集</h1>
         <p>市場に並ぶ商品のカテゴリーを整えましょう。</p>
     </div>
@@ -130,7 +130,14 @@
 
         </form>
     </section>
+ <!-- メニューページへ戻る -->
+        <div class="back-link">
 
+            <a href="${pageContext.request.contextPath}/MenuServlet">
+                ← メニューへ戻る
+            </a>
+
+        </div>
 </main>
 
 <footer class="site-footer">

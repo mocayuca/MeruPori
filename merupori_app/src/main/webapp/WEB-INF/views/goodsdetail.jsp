@@ -1,0 +1,141 @@
+
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+
+<%@ page import="merupori.app.model.dto.Goods"%>
+
+<%
+Goods goods = (Goods) request.getAttribute("goods");
+
+if (goods == null) {
+	response.sendError(404);
+	return;
+}
+%>
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Merpori | 商品詳細</title>
+
+<link rel="stylesheet"
+	href="<%=request.getContextPath()%>/css/style.css">
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
+
+</head>
+
+<body>
+
+	<!-- 背景 -->
+	<div class="background-layer bg-dark"></div>
+	<div class="background-layer bg-light"></div>
+
+	<!-- 共通ヘッダー -->
+	<header class="site-header">
+
+		<div class="header-inner">
+			<a href="<%=request.getContextPath()%>/MenuServlet" class="site-logo">
+				<img src="<%=request.getContextPath()%>/images/logo2.png"
+				alt="Merpori">
+			</a>
+			<nav class="header-nav">
+				<a href="<%=request.getContextPath()%>/MenuServlet">メニュー</a>
+
+			</nav>
+			<button class="theme-toggle" id="themeToggle" type="button"
+				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
+
+				<span aria-hidden="true">☀</span> <span class="toggle-divider"
+					aria-hidden="true">|</span> <span aria-hidden="true">☾</span>
+
+			</button>
+	</header>
+
+
+	<main class="detail-container">
+
+		<a href="javascript:history.back()" class="back-link"> ← 戻る </a>
+
+		<div class="detail-card">
+
+			<div class="detail-image">
+
+				<img
+					src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
+					alt="<%=goods.getGoodsname()%>"
+					onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+				<div class="no-image" style="display: none;">NO IMAGE</div>
+
+			</div>
+
+			<div class="detail-info">
+
+				<h2><%=goods.getGoodsname()%></h2>
+
+				<p class="price">
+					¥<%=String.format("%,d", goods.getPrice())%>
+				</p>
+
+				<hr>
+
+				<h3>商品説明</h3>
+				<p class="memo">
+					<%=goods.getMemo() == null
+		? "商品説明はありません。"
+		: goods.getMemo()%>
+				</p>
+
+				<hr>
+
+				<h3>商品情報</h3>
+
+				<dl>
+					<dt>カテゴリー</dt>
+					<dd><%=goods.getCategoryName()%></dd>
+
+					<dt>商品の状態</dt>
+					<dd><%=goods.getConditionName()%></dd>
+
+					<dt>配送方法</dt>
+					<dd><%=goods.getDeliveryName()%></dd>
+
+					<dt>出品者</dt>
+					<dd><%=goods.getUserName()%></dd>
+
+					<dt>出品日時</dt>
+					<dd>
+						<%=goods.getRegisterdate() != null
+		? goods.getRegisterdate().format(
+				java.time.format.DateTimeFormatter.ofPattern(
+						"yyyy年MM月dd日 HH:mm"))
+		: "未登録"%>
+					</dd>
+
+
+				</dl>
+
+				<form action="<%=request.getContextPath()%>/PurchaseServlet"
+					method="get">
+
+					<input type="hidden" name="goodsId" value="<%=goods.getGoodsid()%>">
+
+					<button type="submit" class="purchase-button">購入する</button>
+
+				</form>
+
+			</div>
+
+		</div>
+ <!-- メニューページへ戻る -->
+        <div class="back-link">
+
+            <a href="${pageContext.request.contextPath}/MenuServlet">
+                ← メニューへ戻る
+            </a>
+
+        </div>
+	</main>
+
+</body>
+</html>

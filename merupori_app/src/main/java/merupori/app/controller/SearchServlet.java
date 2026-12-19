@@ -1,3 +1,4 @@
+
 package merupori.app.controller;
 
 import java.io.IOException;
@@ -12,44 +13,56 @@ import jakarta.servlet.http.HttpServletResponse;
 import merupori.app.model.dao.GoodsDao;
 import merupori.app.model.dto.Goods;
 
-/**
- * Servlet implementation class SearchServlet
- */
 @WebServlet("/SearchServlet")
 public class SearchServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-	 */
-	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		String categoryIdStr = req.getParameter("categoryid");
-		
-		// 空欄チェック
-		if(categoryIdStr == null || categoryIdStr.trim().isEmpty()) {
-			req.setAttribute("errorMessage", "カテゴリーIDを入力してください");
-			req.getRequestDispatcher("testgoods.jsp").forward(req, resp);
-			return;
-		}
-		try {
-			int categoryid = Integer.parseInt(categoryIdStr.trim());
-			GoodsDao dao = new GoodsDao();
-			List<Goods> resultList = dao.selectByCategoryIdWithNames(categoryid);
-			req.setAttribute("list", resultList);
-		}catch (NumberFormatException e) {
-			req.setAttribute("errorMessage", "カテゴリーIDは数値で入力してください");
-		}catch (Exception e) {
-			throw new ServletException(e);
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
 
-		}
-			req.getRequestDispatcher("testgoods.jsp").forward(req, resp);
-		}
+        req.setCharacterEncoding("UTF-8");
 
-		protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-			throws ServletException, IOException{
-			req.getRequestDispatcher("testgoods.jsp").forward(req, resp);
-			doGet(req, resp);
-		}
-		
-	
-	}
+        // 検索条件を取得
+        String categoryIdStr = req.getParameter("categoryid");
+        String keyword = req.getParameter("keyword");
+
+        if (keyword != null) {
+            keyword = keyword.trim();
+        }
+
+        Integer categoryId = null;
+
+        try {
+            // カテゴリが入力されている場合だけ数値に変換
+            if (categoryIdStr != null && !categoryIdStr.trim().isEmpty()) {
+                categoryId = Integer.parseInt(categoryIdStr.trim());
+            }
+
+            // DAOで検索
+            GoodsDao dao = new GoodsDao();
+            List<Goods> resultList = dao.search(categoryId, keyword);
+
+            // 検索結果をJSPに渡す
+            req.setAttribute("list", resultList);
+            req.setAttribute("keyword", keyword);
+            req.setAttribute("categoryid", categoryIdStr);
+
+        } catch (NumberFormatException e) {
+            req.setAttribute("errorMessage", "カテゴリの指定が正しくありません。");
+        } catch (Exception e) {
+            throw new ServletException(e);
+        }
+
+        // 検索結果画面へ
+        req.getRequestDispatcher("/WEB-INF/views/goods.jsp")
+           .forward(req, resp);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        doGet(req, resp);
+    }
+}

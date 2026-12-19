@@ -32,13 +32,13 @@
 <!-- 共通ヘッダー -->
 	<header class="site-header">
 		<div class="header-inner">
- <a href="<%=request.getContextPath()%>/menu.jsp"
+ <a href="<%=request.getContextPath()%>/MenuServlet"
 				class="site-logo"> <img
 				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
 			</a>
 			
 			<nav class="header-nav">
-			<a href="<%= request.getContextPath() %>/menu.jsp">メニュー</a>
+			<a href="<%= request.getContextPath() %>/MenuServlet">メニュー</a>
 				
 			</nav>
 

@@ -416,4 +416,65 @@ public class SGoodsDAO {
             "delivery_name"
         );
     }
+    
+ // 購入履歴取得（商品情報・画像・購入日）
+    public List<Goods> getPurchaseHistory(String userId)
+            throws SQLException {
+
+        List<Goods> list = new ArrayList<>();
+
+        String sql =
+        	    "SELECT g.*, "
+        	    + "c.category_name, "
+        	    + "co.condition_name, "
+        	    + "d.delivery_name, "
+        	    + "u.user_name, "
+        	    + "b.buy_date, "
+        	    + "b.pickup_point "
+        	    + "FROM public.buys b "
+        	    + "INNER JOIN goods g "
+        	    + "ON b.goods_id = g.goods_id "
+        	    + "LEFT JOIN categories c "
+        	    + "ON g.category_id = c.category_id "
+        	    + "LEFT JOIN conditions co "
+        	    + "ON g.condition_id = co.condition_id "
+        	    + "LEFT JOIN deliveries d "
+        	    + "ON g.delivery_id = d.delivery_id "
+        	    + "LEFT JOIN users u "
+        	    + "ON g.user_id = u.user_id "
+        	    + "WHERE b.user_id = ? "
+        	    + "ORDER BY b.buy_date DESC";
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Goods goods = mapGoods(rs);
+
+                    Timestamp buyTimestamp =
+                        rs.getTimestamp("buy_date");
+
+                    if (buyTimestamp != null) {
+                        goods.setBuyDate(
+                            buyTimestamp.toLocalDateTime()
+                        );
+                    }
+
+                    goods.setPickupPoint(
+                        rs.getString("pickup_point")
+                    );
+
+                    list.add(goods);
+                }
+            }
+        }
+
+        return list;
+    }
+    
 }

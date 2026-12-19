@@ -1,0 +1,137 @@
+
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merpori | 購入内容の確認</title>
+
+<link rel="stylesheet"
+    href="<%= request.getContextPath() %>/css/style.css">
+</head>
+<head>
+<!-- 共通ヘッダー -->
+	<header class="site-header">
+		<div class="header-inner">
+ <a href="<%=request.getContextPath()%>/MenuServlet"
+				class="site-logo"> <img
+				src="<%=request.getContextPath()%>/images/logo2.png" alt="Merpori">
+			</a>
+			
+			<nav class="header-nav">
+			<a href="<%= request.getContextPath() %>/MenuServlet">メニュー</a>
+				
+			</nav>
+
+			<button class="theme-toggle" id="themeToggle" type="button"
+				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
+				<span aria-hidden="true">☀</span> <span class="toggle-divider"
+					aria-hidden="true">|</span> <span aria-hidden="true">☾</span>
+			</button>
+
+		</div>
+	</header>
+<body>
+
+<%
+    String errorMessage = (String) request.getAttribute("errorMessage");
+
+    String goodsId = (String) request.getAttribute("goodsId");
+    String deliveryName = (String) request.getAttribute("deliveryName");
+    String payName = (String) request.getAttribute("payName");
+    String pickup_point = (String) request.getAttribute("pickup_point");
+
+    if (goodsId == null) goodsId = "";
+    if (deliveryName == null) deliveryName = "";
+    if (payName == null) payName = "";
+    if (pickup_point == null) pickup_point = "";
+%>
+
+<main class="purchase-confirm-container">
+
+    <section class="purchase-confirm-panel">
+
+        <h2 class="page-title">購入内容の確認</h2>
+
+        <p class="page-description">
+            以下の内容で購入を確定しますか？
+        </p>
+
+        <% if (errorMessage != null && !errorMessage.trim().isEmpty()) { %>
+            <p class="error-message">
+                <%= errorMessage %>
+            </p>
+        <% } %>
+
+        <div class="purchase-confirm-table-wrapper">
+
+            <table class="purchase-confirm-table">
+
+                <tr>
+                    <th>商品ID</th>
+                    <td><%= goodsId %></td>
+                </tr>
+
+                <tr>
+                    <th>配達方法</th>
+                    <td><%= deliveryName %></td>
+                </tr>
+
+                <tr>
+                    <th>支払方法</th>
+                    <td><%= payName %></td>
+                </tr>
+
+                <tr>
+                    <th>受取方法</th>
+                    <td><%= pickup_point %></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="purchase-confirm-actions">
+        
+          <%-- 入力画面へ戻るフォーム --%>
+            <form action="<%= request.getContextPath() %>/PurchaseServlet"
+                method="get">
+
+                <input type="hidden" name="goodsid" value="<%= goodsId %>">
+
+                <button type="submit" class="purchase-back-button">
+                    戻る
+                </button>
+
+            </form>
+
+            <%-- 購入を確定するフォーム --%>
+            <form action="<%= request.getContextPath() %>/PurchaseServlet"
+                method="post">
+
+                <input type="hidden" name="action" value="complete">
+                <input type="hidden" name="goodsId" value="<%= goodsId %>">
+                <input type="hidden" name="deliveryName" value="<%= deliveryName %>">
+                <input type="hidden" name="payName" value="<%= payName %>">
+                <input type="hidden" name="pickup_point" value="<%= pickup_point %>">
+
+                <button type="submit" class="purchase-confirm-button">
+                    購入を確定する
+                </button>
+
+            </form>
+
+          
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

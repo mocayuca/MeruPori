@@ -218,8 +218,6 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 <!-- 共通JS -->
 <script src="${pageContext.request.contextPath}/js/theme.js"></script>
 
-	<!-- 共通JS -->
-	<script src="${pageContext.request.contextPath}/js/theme.js"></script>
 
 </body>
 </html>

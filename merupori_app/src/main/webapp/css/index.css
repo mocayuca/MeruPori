@@ -1,14 +1,25 @@
 
 
 /* ========================================
-   基本設定
+   基本設定・全画面共通フォント
 ======================================== */
 
+:root {
+    --main-font: "Kaisei Opti", serif;
+}
+
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-	font-family: "Kaisei Opti", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--main-font);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: var(--main-font);
 }
 
 /*================================

@@ -1,59 +1,37 @@
 
-
-
 /*======================================
     ダークモード・ライトモード切替
 ======================================*/
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
     const root = document.documentElement;
 
     // 前回選択したテーマを復元
     const savedTheme = localStorage.getItem("secret-market-theme") || "dark";
-
     root.dataset.theme = savedTheme;
 
-    // 月と太陽のアイコンを更新する関数
-    function updateThemeIcon() {
-
-        if (!themeIcon) return;
-
-        if (root.dataset.theme === "dark") {
-            themeIcon.textContent = "☾";
-        } else {
-            themeIcon.textContent = "🌥";
-        }
-    }
-
-    // 初回表示時にアイコンを設定
-    updateThemeIcon();
-
-    // テーマ切り替えボタン
+    // テーマ切り替え
     if (themeToggle) {
-
         themeToggle.addEventListener("click", () => {
 
             const nextTheme =
                 root.dataset.theme === "dark" ? "light" : "dark";
 
             root.dataset.theme = nextTheme;
-
             localStorage.setItem("secret-market-theme", nextTheme);
-
-            // アイコンも切り替える
-            updateThemeIcon();
 
         });
     }
 
 });
 
-/*======================================
-    パスワードの表示非表示
-======================================*/
 
+/*======================================
+    パスワードの表示・非表示
+    パスワード一致確認
+======================================*/
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -68,17 +46,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const targetId =
                 toggle.getAttribute("data-password-target");
 
-            const password =
-                document.getElementById(targetId);
+            const password = document.getElementById(targetId);
+
+            if (!password) return;
 
             if (password.type === "password") {
+
                 password.type = "text";
                 toggle.textContent = "🙈";
                 toggle.setAttribute("aria-label", "パスワードを隠す");
+
             } else {
+
                 password.type = "password";
                 toggle.textContent = "👁";
                 toggle.setAttribute("aria-label", "パスワードを表示");
+
             }
 
         });
@@ -88,60 +71,110 @@ document.addEventListener("DOMContentLoaded", () => {
     // パスワード一致確認
     const form = document.querySelector(".login-form");
     const password = document.getElementById("password");
-    const passwordConfirm =
-        document.getElementById("passwordConfirm");
-    const passwordError =
-        document.getElementById("passwordError");
+    const passwordConfirm = document.getElementById("passwordConfirm");
+    const passwordError = document.getElementById("passwordError");
 
-    // 登録ボタンを押したとき
-    form.addEventListener("submit", (event) => {
-        // 文字数チェック
-        if (password.value.length < 8 || password.value.length > 50) {
-            event.preventDefault();
+    // 必要な要素がある画面だけ実行
+    if (form && password && passwordConfirm && passwordError) {
 
-            passwordError.textContent =
-                "※パスワードは8～50字で入力してください。";
+        form.addEventListener("submit", (event) => {
 
-            passwordError.classList.add("show");
+            // 文字数チェック
+            if (password.value.length < 8 || password.value.length > 50) {
 
-            password.focus();
+                event.preventDefault();
 
-            return;
-        }
+                passwordError.textContent =
+                    "※パスワードは8～50字で入力してください。";
+
+                passwordError.classList.add("show");
+                password.focus();
+
+                return;
+            }
+
+            // 一致チェック
+            if (password.value !== passwordConfirm.value) {
+
+                event.preventDefault();
+
+                passwordError.textContent =
+                    "※ パスワードが一致しません。もう一度入力してください。";
+
+                passwordError.classList.add("show");
+                passwordConfirm.focus();
+
+                return;
+            }
+
+            // エラーを非表示
+            passwordError.textContent = "";
+            passwordError.classList.remove("show");
+
+        });
+
+        // 確認用パスワードを入力し直したらエラーを消す
+        passwordConfirm.addEventListener("input", () => {
+
+            passwordError.textContent = "";
+            passwordError.classList.remove("show");
+
+        });
+
+    }
+
+});
 
 
+/*======================================
+    ログアウト確認ダイアログ
+======================================*/
 
-        // 一致のチェック
-        if (password.value !== passwordConfirm.value) {
+document.addEventListener("DOMContentLoaded", () => {
 
-            // フォーム送信を中止
-            event.preventDefault();
+    const logoutButton = document.getElementById("logoutButton");
+    const logoutModal = document.getElementById("logoutModal");
+    const cancelLogout = document.getElementById("cancelLogout");
 
-            // エラーメッセージを表示
-            passwordError.textContent =
-                "※ パスワードが一致しません。もう一度入力してください。";
+    // ログアウト関連の要素がない画面では何もしない
+    if (!logoutButton || !logoutModal || !cancelLogout) return;
 
-            passwordError.classList.add("show");
+    // ログアウトボタンを押したとき
+    logoutButton.addEventListener("click", (event) => {
 
-            passwordConfirm.focus();
+        event.preventDefault();
 
-            return;
-        }
-
-        // 問題なければエラーを非表示
-        passwordError.textContent = "";
-        passwordError.classList.remove("show");
-
+        logoutModal.classList.add("active");
 
     });
 
-    // 確認用パスワードを入力し直したらエラーを消す
-    passwordConfirm.addEventListener("input", () => {
+    // キャンセルボタン
+    cancelLogout.addEventListener("click", () => {
 
-        passwordError.textContent = "";
-        passwordError.classList.remove("show");
+        logoutModal.classList.remove("active");
 
     });
 
+    // 背景をクリックしたとき
+    logoutModal.addEventListener("click", (event) => {
+
+        if (event.target === logoutModal) {
+
+            logoutModal.classList.remove("active");
+
+        }
+
+    });
+
+    // Escapeキーで閉じる
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            logoutModal.classList.remove("active");
+
+        }
+
+    });
 
 });

@@ -10,12 +10,23 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merpori | 管理者画面</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merpori | 管理者画面</title>
+
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+        href="${pageContext.request.contextPath}/css/style.css">
 </head>
+
 
 <body>
 
@@ -30,6 +41,11 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 			<nav class="header-nav">
 			<a href="<%= request.getContextPath() %>/MenuServlet">メニュー</a>
 				 <a	href="<%=request.getContextPath()%>/CategoryServlet"> カテゴリー編集 </a>
+				 <a href="${pageContext.request.contextPath}/LogoutServlet"
+					class="logout-link" id="logoutButton"> ☽ログアウト
+				</a>
+    </a>
+				 
 			</nav>
 			<button class="theme-toggle" id="themeToggle" type="button"
 				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
@@ -170,37 +186,40 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
 	<footer class="site-footer">
 		<p>© M E R P O R I</p>
 	</footer>
+	
+	<!-- 管理者ログアウト確認ダイアログ -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-modal-content">
 
-	<script>
-    // テーマ切替
-    const themeToggle = document.getElementById("themeToggle");
+        <div class="logout-modal-icon">
+            ✧
+        </div>
 
-    const savedTheme = localStorage.getItem("theme") || "dark";
-    document.documentElement.setAttribute("data-theme", savedTheme);
+        <h2>管理画面を離れますか？</h2>
 
-    themeToggle.addEventListener("click", () => {
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
+        <p>
+            ログアウトすると、管理者セッションが終了します。<br>
+            またのお越しをお待ちしております。
+        </p>
 
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        <div class="logout-modal-buttons">
+            <button type="button" id="cancelLogout">
+                キャンセル
+            </button>
 
-        document.documentElement.setAttribute("data-theme", newTheme);
-        localStorage.setItem("theme", newTheme);
-    });
+            <a href="${pageContext.request.contextPath}/LogoutServlet">
+                ログアウト
+            </a>
+        </div>
 
-    // 削除確認
-    function confirmDelete() {
-        const checkedCount =
-            document.querySelectorAll(".row-checkbox:checked").length;
+    </div>
+</div>
 
-        if (checkedCount === 0) {
-            alert("削除する項目を選択してください。");
-            return false;
-        }
+<!-- 共通JS -->
+<script src="${pageContext.request.contextPath}/js/theme.js"></script>
 
-        return confirm(checkedCount + " 件のデータを削除しますか？");
-    }
-</script>
+	<!-- 共通JS -->
+	<script src="${pageContext.request.contextPath}/js/theme.js"></script>
 
 </body>
 </html>

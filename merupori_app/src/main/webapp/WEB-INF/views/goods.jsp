@@ -8,11 +8,19 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merpori | 商品検索結果</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merpori | 商品検索結果</title>
+
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+        href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body class="search-result-page">
 
@@ -92,7 +100,7 @@
 				<div class="empty-icon">🌿</div>
 				<h3>商品が見つかりませんでした</h3>
 				<p>別のカテゴリーを選択して、もう一度探してみてください。</p>
-				<a href="<%=request.getContextPath()%>/menu.jsp" class="back-button">
+				<a href="<%=request.getContextPath()%>/MenuServlet" class="back-button">
 					メニューに戻る </a>
 			</div>
 
@@ -192,7 +200,7 @@
 
 		</section>
 		<div class="search-menu-return">
-			<a href="<%=request.getContextPath()%>/menu.jsp"
+			<a href="<%=request.getContextPath()%>/MenuServlet"
 				class="search-menu-return-link">
 				 <small> ← メニューへ戻る</small>
 			</a>

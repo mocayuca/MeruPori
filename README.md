@@ -102,12 +102,16 @@
 - **メンバーIS**：アクター管理者 / 統合管理 / テスト仕様書作成
 - 
 ##
-##🎵 BGM・音源素材について
-本アプリのログイン画面では、以下のフリーBGM素材を使用しています。
-配布サイト： OpenTracks
-使用箇所： ログイン画面
-音源名： HorrorMusicBox
-配布元URL：　[https://opentracks.com/bgm/detail/7449]
-音源の著作権は各権利者に帰属します。
+
+
+## 🎵 BGM・音源素材について
+本アプリのログイン画面では、以下のBGM素材を使用しています。
+- **配布サイト：** OpenTracks
+- **使用箇所：** ログイン画面
+- **音源名：** HorrorMusicBox
+- **配布元URL：** [OpenTracks - HorrorMusicBox](https://opentracks.com/bgm/detail/7449)
+音源の著作権は各権利者に帰属します。  
 利用にあたっては、配布元が定める利用規約・ライセンス条件に従っています。
+
+
 

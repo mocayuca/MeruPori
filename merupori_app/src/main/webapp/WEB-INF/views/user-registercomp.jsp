@@ -3,22 +3,21 @@
 <html lang="ja" data-theme="dark">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Merpori｜新規登録完了</title>
+<title>Merpori｜新規登録完了</title>
 
-    <!-- Google Fonts：Kaisei Opti -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+<!-- Google Fonts：Kaisei Opti -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+	href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap"
+	rel="stylesheet">
 
-    <!-- 共通CSS（認証画面用） -->
-    <link rel="stylesheet"
-        href="${pageContext.request.contextPath}/css/index.css">
-
-    <!-- テーマ切り替え -->
-    <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
+<!-- 共通CSS（認証画面用） -->
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/index.css">
 </head>
 
 <body>
@@ -45,9 +44,9 @@
 
 			</div>
 
-  <!-- 登録完了コンテンツ -->
-  
-<div class="form-content">
+			<!-- 登録完了コンテンツ -->
+
+			<div class="form-content">
 				<h1 class="logo">
 					<img src="<%=request.getContextPath()%>/images/logo2.png"
 						alt="Merpori">
@@ -57,40 +56,35 @@
 				<div class="ornament" aria-hidden="true">
 					<span>✧</span>
 				</div>
-                <!-- メッセージ -->
-                <h1>住人登録が完了しました</h1>
+				<!-- メッセージ -->
+				<h1>住人登録が完了しました</h1>
 
-                <p class="english-title">
-                    Welcome to Merpori
-                </p>
+				<p class="english-title">Welcome to Merpori</p>
 
-                <div class="ornament" aria-hidden="true">
-                    <span>✧</span>
-                </div>
+				<div class="ornament" aria-hidden="true">
+					<span>✧</span>
+				</div>
 
-                <p class="complete-message">
-                    ようこそ、秘密のマーケットへ。<br>
-                    新しい住人としての登録が完了しました。<br>
-                    Merporiでのお買い物をお楽しみください🛒
-                </p>
-
-                <p class="register-link">
-
-					<a href="${pageContext.request.contextPath}/index.jsp">
-						マーケットの入口へ戻る <span aria-hidden="true">›</span>
-					</a>
-
+				<p class="complete-message">
+					ようこそ、秘密のマーケットへ。<br> 新しい住人としての登録が完了しました。<br>
+					Merporiでのお買い物をお楽しみください🛒
 				</p>
-            </div>
+				<div class="complete-content">
+				<div class="register-link">
+					<a href="${pageContext.request.contextPath}/index.jsp"> <span>🗝*.</span>
+						マーケットの入口へ戻る
+					</a>
+				</div>
 
-            <!-- フッター -->
-            <p class="panel-footer">
-                WELCOME TO THE SECRET MARKET
-            </p>
+			</div>
 
-        </section>
+			<!-- フッター -->
+			<p class="panel-footer">WELCOME TO THE SECRET MARKET</p>
 
-    </main>
+		</section>
 
+	</main>
+	<!-- JavaScript -->
+	<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

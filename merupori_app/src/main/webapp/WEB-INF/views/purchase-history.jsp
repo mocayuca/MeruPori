@@ -30,6 +30,9 @@
     <!-- 共通CSS -->
     <link rel="stylesheet"
         href="${pageContext.request.contextPath}/css/style.css">
+        
+        <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </head>
 
 <body>
@@ -86,7 +89,7 @@
                 <h3>購入履歴はありません</h3>
                 <p>購入した商品はまだありません。</p>
 
-                <a href="<%=request.getContextPath()%>/menu.jsp"
+                <a href="<%=request.getContextPath()%>/MenuServlet"
                    class="purchase-button">
                     商品を探す
                 </a>
@@ -146,24 +149,6 @@
 <footer class="site-footer">
     <p>© M E R P O R I</p>
 </footer>
-
-<script>
-    const themeToggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("theme") || "dark";
-
-    document.documentElement.setAttribute("data-theme", savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-        const currentTheme =
-            document.documentElement.getAttribute("data-theme");
-
-        const newTheme =
-            currentTheme === "dark" ? "light" : "dark";
-
-        document.documentElement.setAttribute("data-theme", newTheme);
-        localStorage.setItem("theme", newTheme);
-    });
-</script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
     lucide.createIcons();

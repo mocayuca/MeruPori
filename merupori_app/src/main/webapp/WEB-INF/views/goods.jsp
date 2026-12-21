@@ -210,6 +210,7 @@
 	<footer class="site-footer">
 		<p>© M E R P O R I</p>
 	</footer>
-
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

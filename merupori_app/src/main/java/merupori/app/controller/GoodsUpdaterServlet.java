@@ -35,7 +35,7 @@ public class GoodsUpdaterServlet extends HttpServlet {
 
 	// 配送方法チェック
 	private boolean validDelivery(String id) {
-	    return "D0001".equals(id) || "D0002".equals(id);
+		return id != null && id.matches("D000[0-8]");
 	    }
 
     // マスターリストを設定

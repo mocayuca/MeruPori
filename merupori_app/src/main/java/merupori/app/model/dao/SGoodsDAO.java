@@ -209,6 +209,8 @@ public class SGoodsDAO {
         return null;
     }
 
+
+
     // 商品更新
     // 新しい画像がない場合は既存画像を維持する
     public boolean updateGoods(
@@ -231,10 +233,8 @@ public class SGoodsDAO {
             + "category_id = ?, "
             + "condition_id = ?, "
             + "delivery_id = ?, "
-            + "image_data = CASE WHEN ? IS NULL "
-            + "THEN image_data ELSE ? END, "
-            + "image_type = CASE WHEN ? IS NULL "
-            + "THEN image_type ELSE ? END "
+            + "image_data = COALESCE(?, image_data), "
+            + "image_type = COALESCE(?, image_type) "
             + "WHERE goods_id = ? "
             + "AND user_id = ? "
             + "AND status = TRUE";
@@ -250,17 +250,15 @@ public class SGoodsDAO {
             ps.setString(6, deliveryid);
 
             ps.setBytes(7, imageData);
-            ps.setBytes(8, imageData);
+            ps.setString(8, imageType);
 
-            ps.setString(9, imageType);
-            ps.setString(10, imageType);
-
-            ps.setString(11, goodsid);
-            ps.setString(12, userid);
+            ps.setString(9, goodsid);
+            ps.setString(10, userid);
 
             return ps.executeUpdate() == 1;
         }
     }
+
 
     // 商品削除
     public boolean deleteGoods(

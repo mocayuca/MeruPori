@@ -151,64 +151,8 @@
 <footer class="site-footer">
     <p>© M E R P O R I</p>
 </footer>
-
-<script>
-    const themeToggle = document.getElementById("themeToggle");
-
-    themeToggle.addEventListener("click", function() {
-        const html = document.documentElement;
-        const currentTheme = html.getAttribute("data-theme");
-
-        html.setAttribute(
-            "data-theme",
-            currentTheme === "dark" ? "light" : "dark"
-        );
-    });
-
-    function showValidationMessage(message) {
-        const msgEl = document.getElementById("validationMessage");
-        if (!msgEl) {
-            alert(message);
-            return;
-        }
-        msgEl.textContent = message;
-        msgEl.style.display = "block";
-    }
-
-    function clearValidationMessage() {
-        const msgEl = document.getElementById("validationMessage");
-        if (!msgEl) return;
-        msgEl.textContent = "";
-        msgEl.style.display = "none";
-    }
-
-    function validateCategoryInputs() {
-        clearValidationMessage();
-        const inputs = Array.from(document.querySelectorAll(".category-name-input"));
-        const seen = new Set();
-
-        for (let i = 0; i < inputs.length; i++) {
-            const rawValue = inputs[i].value;
-            const trimmedValue = rawValue.trim();
-            const normalized = trimmedValue.toLowerCase();
-            if (seen.has(normalized)) {
-                showValidationMessage("カテゴリー名が重複しています（「" + trimmedValue + "」）。");
-                inputs[i].focus();
-                return false;
-            }
-            seen.add(normalized);
-        }
-
-        return true;
-    }
-
-    function confirmCategoryChange() {
-        if (!validateCategoryInputs()) {
-            return false;
-        }
-        return confirm("カテゴリーの変更を保存しますか？");
-    }
-</script>
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 
 </body>
 </html>

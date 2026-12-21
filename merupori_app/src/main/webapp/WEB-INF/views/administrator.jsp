@@ -215,9 +215,7 @@ List<Goods> goodslist = (List<Goods>) request.getAttribute("list");
     </div>
 </div>
 
-<!-- 共通JS -->
-<script src="${pageContext.request.contextPath}/js/theme.js"></script>
-
-
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

@@ -28,8 +28,6 @@ if (goods == null) {
     <!-- 共通CSS -->
     <link rel="stylesheet"
         href="${pageContext.request.contextPath}/css/style.css">
-        
-        <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 
 </head>
 
@@ -145,6 +143,7 @@ if (goods == null) {
 
         </div>
 	</main>
-
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

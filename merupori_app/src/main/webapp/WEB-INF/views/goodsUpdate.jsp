@@ -405,6 +405,7 @@
         </div>
 
     </main>
-
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

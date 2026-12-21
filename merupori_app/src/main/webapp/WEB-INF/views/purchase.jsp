@@ -110,7 +110,7 @@
             </div>
 
             <div class="form-actions">
-                <a href="<%= request.getContextPath() %>/menu.jsp"
+                <a href="<%= request.getContextPath() %>/MenuServlet"
                    class="back-button">
                     戻る
                 </a>

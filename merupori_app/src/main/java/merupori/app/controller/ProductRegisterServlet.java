@@ -46,7 +46,7 @@ public class ProductRegisterServlet extends HttpServlet {
 
     // 配達方法チェック
     private boolean validDelivery(String id) {
-        return "D0001".equals(id) || "D0002".equals(id);
+    	return id != null && id.matches("D000[0-8]");
     }
 
     // マスター情報をJSPに渡す

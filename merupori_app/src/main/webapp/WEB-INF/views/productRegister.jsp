@@ -109,7 +109,8 @@
             <form
                 action="${pageContext.request.contextPath}/ProductRegisterServlet"
                 method="post"
-                enctype="multipart/form-data">
+                enctype="multipart/form-data"
+                onsubmit="return confirm('商品を登録しますか?');">
 
                 <!-- 商品画像 -->
                 <div class="form-section">

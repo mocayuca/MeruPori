@@ -104,7 +104,7 @@ public class SGoodsDAO {
             + "ON g.user_id = u.user_id "
             + "LEFT JOIN public.buys b "
             + "ON g.goods_id = b.goods_id "
-            + "ORDER BY g.goods_id";
+            + "ORDER BY g.status DESC , g.register_date DESC";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -155,7 +155,7 @@ public class SGoodsDAO {
             + "LEFT JOIN users u "
             + "ON g.user_id = u.user_id "
             + "WHERE g.user_id = ? "
-            + "ORDER BY g.goods_id";
+            + "ORDER BY g.status DESC , g.register_date DESC";
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql)) {

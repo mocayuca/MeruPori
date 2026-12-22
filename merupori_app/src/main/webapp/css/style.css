@@ -3421,3 +3421,117 @@ html[data-theme="light"] .bgm-toggle:hover {
     }
 }
 
+/* 購入履歴の行全体をクリック可能にする */
+.history-table tbody tr.history-row {
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* マウスを乗せたとき */
+.history-table tbody tr.history-row:hover {
+    background-color: var(--hover-bg);
+}
+
+/* キーボード操作時 */
+.history-table tbody tr.history-row:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+
+
+
+/* 購入・カートボタン */
+.purchase-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.purchase-actions form {
+    margin: 0;
+}
+
+.cart-button,
+.purchase-button {
+    min-width: 150px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+
+/* =====================================
+   商品詳細画面：ボタン配置
+===================================== */
+
+.detail-info .purchase-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin-top: 35px;
+}
+
+/* 各フォーム */
+.detail-info .purchase-actions form {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* ボタン共通 */
+.detail-info .purchase-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 58px;
+    margin: 0;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* カートに入れる */
+.detail-info .purchase-actions .cart-button {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+/* 購入する */
+.detail-info .purchase-actions .purchase-button {
+    background: var(--gold);
+    color: #263329;
+    border: 1px solid var(--gold);
+}
+
+/* ホバー */
+.detail-info .purchase-actions .cart-button:hover {
+    background: var(--hover-bg);
+}
+
+.detail-info .purchase-actions .purchase-button:hover {
+    opacity: 0.8;
+}

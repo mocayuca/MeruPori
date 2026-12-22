@@ -207,7 +207,7 @@ public class GoodsDao {
             sql.append("AND g.goods_name LIKE ? ");
         }
 
-        sql.append("ORDER BY g.register_date DESC");
+        sql.append("ORDER BY g.register_date DESC,g.register_date DESC");
 
         List<Goods> resultList = new ArrayList<>();
 

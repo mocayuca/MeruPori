@@ -122,14 +122,33 @@ if (goods == null) {
 
 				</dl>
 
-				<form action="<%=request.getContextPath()%>/PurchaseServlet"
-					method="get">
+				<div class="purchase-actions">
 
-					<input type="hidden" name="goodsId" value="<%=goods.getGoodsid()%>">
+    <!-- カートに入れる -->
+    <form action="<%=request.getContextPath()%>/CartServlet"
+          method="post">
 
-					<button type="submit" class="purchase-button">購入する</button>
+        <input type="hidden" name="goodsId"
+               value="<%=goods.getGoodsid()%>">
 
-				</form>
+        <button type="submit" class="cart-button">
+            カートに入れる
+        </button>
+    </form>
+
+    <!-- 購入する -->
+    <form action="<%=request.getContextPath()%>/PurchaseServlet"
+          method="get">
+
+        <input type="hidden" name="goodsId"
+               value="<%=goods.getGoodsid()%>">
+
+        <button type="submit" class="purchase-button">
+            購入する
+        </button>
+    </form>
+
+</div>
 
 			</div>
 

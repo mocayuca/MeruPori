@@ -40,7 +40,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 <body>
 
-	<!-- 音楽 -->	
+	<!-- 音楽 -->
 	<audio id="loginBgm" loop>
 		<source
 			src="${pageContext.request.contextPath}/audio/HorrorMusicBox.mp3"
@@ -62,7 +62,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 			<nav class="header-nav">
 
-				<a href="#">♡ お気に入り</a> <a href="#">♧ 買い物かご</a> <a href="#">♙マイページ</a>
+				<a href="#">♡ お気に入り</a> <a href="/CartServlet">♧ 買い物かご</a> <a href="#">♙マイページ</a>
 				<a href="${pageContext.request.contextPath}/LogoutServlet"
 					class="logout-link" id="logoutButton"> ☽ログアウト </a>
 				<%-- 管理者のみ表示 --%>
@@ -238,6 +238,18 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 								onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
 
 							<div class="no-image" style="display: none;">🌲</div>
+							<!-- 販売状態 -->
+							<%
+							if (goods.isStatus()) {
+							%>
+							<span class="status-badge available">ON SALE</span>
+							<%
+							} else {
+							%>
+							<span class="status-badge sold">SOLD OUT</span>
+							<%
+							}
+							%>
 
 						</div>
 

@@ -17,7 +17,7 @@
 %>
 
 <!DOCTYPE html>
-<html lang="ja" data-theme="dark">
+<html lang="ja" >
 
 
 <head>
@@ -180,9 +180,9 @@
 
                     <!-- 販売状態 -->
                     <% if (goods.isStatus()) { %>
-                        <span class="status-badge available">販売中</span>
+                        <span class="status-badge available">ON SALE</span>
                     <% } else { %>
-                        <span class="status-badge sold">完売</span>
+                        <span class="status-badge sold">SOLD OUT</span>
                     <% } %>
 
                 </div>

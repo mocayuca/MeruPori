@@ -136,7 +136,7 @@
             <%
             } else {
             %>
-                <span class="product-status available">販売中</span>
+                <span class="product-status available">ON SALE</span>
             <%
             }
             %>

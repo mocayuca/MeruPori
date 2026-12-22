@@ -19,8 +19,8 @@
     <!-- 共通CSS -->
     <link rel="stylesheet"
         href="${pageContext.request.contextPath}/css/style.css">
+</head>
 <body>
-
 <header class="site-header">
     <div class="header-inner">
          <a href="<%=request.getContextPath()%>/MenuServlet"
@@ -104,6 +104,7 @@
          						oninvalid="this.setCustomValidity('1～50文字以下にしてください。')"
          						oninput="this.setCustomValidity('')"
          						required>
+         						<p class="row-error-message" style="display:none; color:#ff6b6b; font-size:0.85rem; margin:4px 0 0;"></p>
                             </td>
                         </tr>
                     <%
@@ -141,8 +142,8 @@
  <!-- メニューページへ戻る -->
         <div class="back-link">
 
-            <a href="${pageContext.request.contextPath}/MenuServlet">
-                ← メニューへ戻る
+            <a href="${pageContext.request.contextPath}/AdminServlet">
+                ← 管理者画面へ戻る
             </a>
 
         </div>
@@ -153,6 +154,94 @@
 </footer>
  <!-- JavaScript -->
 <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
+<script>
+
+function confirmCategoryChange() {
+    const validationMessage = document.querySelector("#validationMessage");
+    const inputs = Array.from(document.querySelectorAll(".category-name-input"));
+
+    let hasBlank = false;
+    inputs.forEach(input => {
+        if (input.value.trim() === "") {
+            input.value = "";
+            input.reportValidity();
+            hasBlank = true;
+        }
+    });
+    if (hasBlank) return false;
+
+
+    // 1. 全行の現在の入力値を配列に集める
+    const allNames = inputs.map(input => input.value.trim());
+
+    let duplicateInput = null; // エラーを出す対象のinput要素
+    const changedItems = [];
+
+    // 2. 各行をチェック
+    inputs.forEach(input => {
+        // 前回のエラー表示・赤枠をリセット
+        input.setCustomValidity("");
+        input.style.borderColor = "";
+        const rowError = input.parentElement.querySelector(".row-error-message");
+        if (rowError) {
+            rowError.style.display = "none";
+        }
+
+        const before = input.defaultValue.trim();
+        const after = input.value.trim();
+
+        // 同じ名前がリスト全体に2個以上あるか数える
+        const count = allNames.filter(name => name === after).length;
+
+        // 重複していて、かつ「この行が新しく編集された行」ならエラー対象にする
+        if (count >= 2 && before !== after && !duplicateInput) {
+            duplicateInput = input;
+        }
+
+        // 新旧の比較
+        if (before !== after) {
+            changedItems.push("・" + before + " → " + after);
+        }
+    });
+
+    // 重複エラーがある場合（編集された側のinputにエラーを出す）
+    if (duplicateInput) {
+        const msg = "「" + duplicateInput.value.trim() + "」は他のカテゴリーと重複しています。";
+        
+        // 該当のテキストボックスにエラーを出す
+    duplicateInput.style.borderColor = "#ff6b6b";
+    const targetError = duplicateInput.parentElement.querySelector(".row-error-message");
+    if (targetError) {
+        targetError.textContent = msg;
+        targetError.style.display = "block";
+    }
+
+    validationMessage.style.display = "none";
+    duplicateInput.focus();
+    return false;
+}
+
+    // 変更なしエラー
+    if (changedItems.length === 0) {
+        validationMessage.textContent = "変更されたカテゴリーがありません。";
+        validationMessage.style.display = "block";
+        return false;
+    }
+
+    validationMessage.style.display = "none";
+
+    // 確認ダイアログを表示
+    const isOk = window.confirm(
+        "以下の内容でカテゴリーを更新しますか？\n\n" + changedItems.join("\n")
+    );
+
+    if (isOk) {
+        return true;
+    } else {
+        return false;
+    }
+}
+</script>
 
 </body>
 </html>

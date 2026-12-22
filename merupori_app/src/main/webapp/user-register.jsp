@@ -68,8 +68,8 @@
 					method="post">
 
 					<!-- ユーザーID -->
-					<label for="userId">ユーザーID</label> <input id="userId" name="userId"
-						type="text" placeholder="ユーザーIDを入力" autocomplete="username"
+					<label for="userId">ユーザー名</label> <input id="userId" name="userId"
+						type="text" placeholder="ユーザー名を入力" autocomplete="username"
 						required>
 
 					<!-- パスワード -->

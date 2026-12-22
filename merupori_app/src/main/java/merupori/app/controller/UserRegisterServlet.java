@@ -71,7 +71,7 @@ public class UserRegisterServlet extends HttpServlet {
 			if (list != null) {
 				for (User u : list) {
 					if (Objects.equals(u.getUserName(), name) || Objects.equals(u.getUserPass(), pass)) {
-						request.setAttribute("errorMsg", "名前またはパスワードが既に使用されています。");
+						request.setAttribute("errorMsg", "ユーザー名またはパスワードが既に使用されています。");
 						request.getRequestDispatcher("user-register.jsp").forward(request, response);
 						return;
 					}

@@ -58,7 +58,7 @@
 
         <div class="panel-heading">
             <h2>ご購入内容</h2>
-            <p>配達方法とお支払い方法を選択してください。</p>
+            <p>お支払方法・受取方法・受け渡し場所を選択してください。</p>
         </div>
 
         <% if (errorMessage != null) { %>
@@ -75,6 +75,21 @@
                 value="<%= request.getAttribute("goodsId") != null
                     ? request.getAttribute("goodsId") : "" %>">
 
+             <div class="form-section">
+                <label for="payName">支払方法</label>
+                <p class="form-description">
+                    ご希望のお支払い方法を選択してください。
+                </p>
+
+                <select id="payName" name="payName" required>
+                    <option value="">選択してください</option>
+                    <option value="代引き">代引き</option>
+                    <option value="クレジットカード">クレジットカード</option>
+                    <option value="コンビニ払い">コンビニ払い</option>
+                </select>
+
+               </div>
+
             <div class="form-section">
                 <label for="deliveryName">配達方法</label>
                 <p class="form-description">
@@ -89,28 +104,27 @@
                 </select>
             </div>
 
-            <div class="form-divider"></div>
+                <div class="form-section">
+    <label for="pickup_point">受け渡し場所</label>
 
-            <div class="form-section">
-                <label for="payName">支払方法</label>
-                <p class="form-description">
-                    ご希望のお支払い方法を選択してください。
-                </p>
+    <p class="form-description">
+        商品を受け取る場所を入力してください。
+    </p>
 
-                <select id="payName" name="payName" required>
-                    <option value="">選択してください</option>
-                    <option value="代引き">代引き</option>
-                    <option value="クレジットカード">クレジットカード</option>
-                    <option value="コンビニ払い">コンビニ払い</option>
-                </select>
-            </div>
+    <textarea
+        id="pickup_point"
+        name="pickup_point"
+        rows="4"
+        placeholder="例：埠頭、自宅玄関前、コンビニなど"
+        required></textarea>
+</div>
 
             <div class="purchase-note">
                 ※ 注文内容を確認してから購入を確定してください。
             </div>
 
             <div class="form-actions">
-                <a href="<%= request.getContextPath() %>/MenuServlet"
+                <a href="<%= request.getContextPath() %>/GoodsDetailServlet"
                    class="back-button">
                     戻る
                 </a>

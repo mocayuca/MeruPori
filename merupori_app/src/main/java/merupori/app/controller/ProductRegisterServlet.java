@@ -23,30 +23,19 @@ import merupori.app.model.dto.Goods;
 )
 public class ProductRegisterServlet extends HttpServlet {
 
-    // カテゴリーIDチェック
+    // カテゴリーIDチェック（0～9）
     private boolean validCategory(String id) {
-
-        if (id == null) {
-            return false;
-        }
-
-        try {
-            int categoryid = Integer.parseInt(id);
-            return categoryid >= 0 && categoryid <= 9;
-
-        } catch (NumberFormatException e) {
-            return false;
-        }
+        return id != null && id.matches("[0-9]");
     }
 
- // 商品状態チェック
+    // 商品状態チェック（C0000～C0006）
     private boolean validCondition(String id) {
         return id != null && id.matches("C000[0-6]");
     }
 
-    // 配達方法チェック
+    // 配送方法チェック（D0000～D0008）
     private boolean validDelivery(String id) {
-    	return id != null && id.matches("D000[0-8]");
+        return id != null && id.matches("D000[0-8]");
     }
 
     // マスター情報をJSPに渡す
@@ -142,33 +131,58 @@ public class ProductRegisterServlet extends HttpServlet {
 
             SGoodsDAO dao = new SGoodsDAO();
 
-            // 入力チェック
+            // 商品名チェック
             if (goodsname == null
                     || goodsname.isBlank()
-                    || goodsname.length() > 100
-                    || priceText == null
-                    || priceText.isBlank()
-                    || memo == null
-                    || memo.isBlank()
-                    || memo.length() > 1000
-                    || !validCategory(categoryidText)
-                    || !validCondition(conditionid)
-                    || !validDelivery(deriveryid)) {
+                    || goodsname.length() > 100) {
 
-                request.setAttribute(
-                    "error",
-                    "すべての項目を正しく入力してください。");
-
-                setMasterList(request, dao);
-
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
-
+                forwardError(request, response, dao,
+                        "商品名を正しく入力してください。");
                 return;
             }
 
-         // 価格チェック（1～2,147,483,647）
+            // 価格入力チェック
+            if (priceText == null || priceText.isBlank()) {
+
+                forwardError(request, response, dao,
+                        "価格を入力してください。");
+                return;
+            }
+
+            // 商品説明チェック
+            if (memo == null || memo.isBlank()
+                    || memo.length() > 1000) {
+
+                forwardError(request, response, dao,
+                        "商品説明を正しく入力してください。");
+                return;
+            }
+
+            // カテゴリーチェック
+            if (!validCategory(categoryidText)) {
+
+                forwardError(request, response, dao,
+                        "カテゴリーを正しく選択してください。");
+                return;
+            }
+
+            // 商品状態チェック
+            if (!validCondition(conditionid)) {
+
+                forwardError(request, response, dao,
+                        "商品状態を正しく選択してください。");
+                return;
+            }
+
+            // 配送方法チェック
+            if (!validDelivery(deriveryid)) {
+
+                forwardError(request, response, dao,
+                        "配送方法を正しく選択してください。");
+                return;
+            }
+
+            // 価格チェック（1～2,147,483,647）
             int price;
 
             try {
@@ -181,20 +195,12 @@ public class ProductRegisterServlet extends HttpServlet {
 
             } catch (NumberFormatException e) {
 
-                request.setAttribute(
-                    "error",
-                    "価格は1～2,147,483,647の整数で入力してください。");
-
-                setMasterList(request, dao);
-
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
-
+                forwardError(request, response, dao,
+                        "価格は1～2,147,483,647の整数で入力してください。");
                 return;
             }
 
-            // カテゴリーIDをINTEGERに変換
+            // カテゴリーIDをint型に変換
             int categoryid;
 
             try {
@@ -203,16 +209,8 @@ public class ProductRegisterServlet extends HttpServlet {
 
             } catch (NumberFormatException e) {
 
-                request.setAttribute(
-                    "error",
-                    "カテゴリーを正しく選択してください。");
-
-                setMasterList(request, dao);
-
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
-
+                forwardError(request, response, dao,
+                        "カテゴリーを正しく選択してください。");
                 return;
             }
 
@@ -232,16 +230,8 @@ public class ProductRegisterServlet extends HttpServlet {
                         && !"image/png".equals(imageType)
                         && !"image/gif".equals(imageType)) {
 
-                    request.setAttribute(
-                        "error",
-                        "画像形式はJPEG、PNG、GIFのみ対応しています。");
-
-                    setMasterList(request, dao);
-
-                    request.getRequestDispatcher(
-                        "/WEB-INF/views/productRegister.jsp"
-                    ).forward(request, response);
-
+                    forwardError(request, response, dao,
+                            "画像形式はJPEG、PNG、GIFのみ対応しています。");
                     return;
                 }
 
@@ -261,9 +251,7 @@ public class ProductRegisterServlet extends HttpServlet {
             goods.setMemo(memo);
             goods.setStatus(true);
 
-            // INTEGER型のカテゴリーID
             goods.setCategoryid(categoryid);
-
             goods.setUserid(userid);
             goods.setConditionid(conditionid);
             goods.setDeliveryid(deriveryid);
@@ -282,15 +270,8 @@ public class ProductRegisterServlet extends HttpServlet {
 
             } else {
 
-                request.setAttribute(
-                    "error",
-                    "商品登録に失敗しました。");
-
-                setMasterList(request, dao);
-
-                request.getRequestDispatcher(
-                    "/WEB-INF/views/productRegister.jsp"
-                ).forward(request, response);
+                forwardError(request, response, dao,
+                        "商品登録に失敗しました。");
             }
 
         } catch (Exception e) {
@@ -298,5 +279,22 @@ public class ProductRegisterServlet extends HttpServlet {
             throw new ServletException(
                 "商品登録処理中にエラーが発生しました。", e);
         }
+    }
+
+    // エラー時に登録画面へ戻す
+    private void forwardError(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            SGoodsDAO dao,
+            String message)
+            throws Exception {
+
+        request.setAttribute("error", message);
+
+        setMasterList(request, dao);
+
+        request.getRequestDispatcher(
+            "/WEB-INF/views/productRegister.jsp"
+        ).forward(request, response);
     }
 }

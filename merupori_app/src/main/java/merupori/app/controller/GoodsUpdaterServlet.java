@@ -28,9 +28,9 @@ public class GoodsUpdaterServlet extends HttpServlet {
 	    return id != null && id.matches("[0-9]");
 	}
 
-	// 商品状態チェック（C0000～C0004）
+	// 商品状態チェック（C0000～C0006）
 	private boolean validCondition(String id) {
-	    return id != null && id.matches("C000[0-4]");
+	    return id != null && id.matches("C000[0-6]");
 	}
 
 	// 配送方法チェック
@@ -182,25 +182,6 @@ public class GoodsUpdaterServlet extends HttpServlet {
                 return;
             }
 
-            // 入力チェック
-            if (goodsname == null
-                    || goodsname.isBlank()
-                    || goodsname.length() > 100
-                    || priceText == null
-                    || priceText.isBlank()
-                    || memo == null
-                    || memo.isBlank()
-                    || memo.length() > 1000
-                    || !validCategory(categoryidText)
-                    || !validCondition(conditionid)
-                    || !validDelivery(deriveryid)) {
-
-                forwardError(
-                    request, response, dao, existing,
-                    "すべての項目を正しく入力してください。");
-                return;
-            }
-            
          // 入力チェック
             if (goodsname == null
                     || goodsname.isBlank()

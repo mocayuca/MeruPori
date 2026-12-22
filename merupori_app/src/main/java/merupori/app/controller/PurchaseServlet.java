@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpSession;
 import merupori.app.model.dao.GoodsDao;
 import merupori.app.model.dao.PurchaseDao;
 import merupori.app.model.dto.Buy;
+import merupori.app.model.dto.Goods;
 
 /**
  * Servlet implementation class PurchaseServlet
@@ -63,6 +64,22 @@ public class PurchaseServlet extends HttpServlet {
 		String deliveryName = request.getParameter("deliveryName");
 		String pickup_point = request.getParameter("pickup_point");
 		
+		// 商品IDから商品情報を取得
+		Goods goods = null;
+		String goodsName= "";
+		
+		try {
+			if(goodsId != null && !goodsId.isBlank()) {
+				goods = goodsDao.findById(goodsId);
+				
+				if(goods != null) {
+					goodsName = goods.getGoodsname();
+				}
+			}
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
 		// pickup_pointがnullの場合は空文字にする
 		if (pickup_point == null) {
 		    pickup_point = "";
@@ -76,6 +93,7 @@ public class PurchaseServlet extends HttpServlet {
 		
 		// 入力内容のチェック
 		if (goodsId == null || goodsId.isBlank()
+				|| goodsName == null ||goodsName.isBlank()
 		        || payName == null || payName.isBlank()
 		        || deliveryName == null || deliveryName.isBlank()
 		        || ("コンビニ".equals(deliveryName)
@@ -132,6 +150,7 @@ public class PurchaseServlet extends HttpServlet {
 		}
 	// 通常送信
 		request.setAttribute("goodsId", goodsId);
+		request.setAttribute("goodsName", goodsName);
 		request.setAttribute("payName", payName);
 		request.setAttribute("deliveryName", deliveryName);
 		request.setAttribute("pickup_point", pickup_point);

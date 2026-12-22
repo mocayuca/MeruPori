@@ -10,7 +10,7 @@
 List<Category> categories = (List<Category>) request.getAttribute("categories");
 %>
 <!DOCTYPE html>
-<html lang="ja" data-theme="dark">
+<html lang="ja">
 
 
 <head>
@@ -33,13 +33,19 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 <!-- Font Awesome -->
 <link rel="stylesheet"
 	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-	
+
 
 </head>
 
 
 <body>
 
+	<!-- 音楽 -->	
+	<audio id="loginBgm" loop>
+		<source
+			src="${pageContext.request.contextPath}/audio/HorrorMusicBox.mp3"
+			type="audio/mpeg">
+	</audio>
 	<!-- 背景 -->
 	<div class="background-layer bg-dark"></div>
 	<div class="background-layer bg-light"></div>
@@ -58,8 +64,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 				<a href="#">♡ お気に入り</a> <a href="#">♧ 買い物かご</a> <a href="#">♙マイページ</a>
 				<a href="${pageContext.request.contextPath}/LogoutServlet"
-					class="logout-link" id="logoutButton"> ☽ログアウト
-				</a>
+					class="logout-link" id="logoutButton"> ☽ログアウト </a>
 				<%-- 管理者のみ表示 --%>
 				<%
 				Boolean isAdmin = (Boolean) session.getAttribute("isAdmin");
@@ -75,6 +80,8 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 			</nav>
 
+			<button type="button" id="bgmToggle" class="bgm-toggle">♫
+				OFF</button>
 
 			<button class="theme-toggle" id="themeToggle" type="button"
 				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
@@ -286,38 +293,35 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 		</footer>
 
 	</div>
-	
-	
-	
+
+
+
 	<div class="logout-modal" id="logoutModal">
-    <div class="logout-modal-content">
+		<div class="logout-modal-content">
 
-        <div class="logout-modal-icon">
-            <i class="fa-solid fa-door-open"></i>
-        </div>
+			<div class="logout-modal-icon">
+				<i class="fa-solid fa-door-open"></i>
+			</div>
 
-        <h2>森を離れますか？</h2>
+			<h2>森を離れますか？</h2>
 
-        <p>
-            秘密の市場からログアウトします。<br>
-            またのお越しをお待ちしております。
-        </p>
+			<p>
+				秘密の市場からログアウトします。<br> またのお越しをお待ちしております。
+			</p>
 
-        <div class="logout-modal-buttons">
+			<div class="logout-modal-buttons">
 
-            <button type="button" id="cancelLogout">
-                キャンセル
-            </button>
+				<button type="button" id="cancelLogout">キャンセル</button>
 
-            <a href="${pageContext.request.contextPath}/LogoutServlet">
-                ログアウト
-            </a>
+				<a href="${pageContext.request.contextPath}/LogoutServlet">
+					ログアウト </a>
 
-        </div>
-    </div>
-</div>
+			</div>
+		</div>
+	</div>
 
 	<!-- 共通JS -->
 	<script src="${pageContext.request.contextPath}/js/theme.js"></script>
+	<script src="${pageContext.request.contextPath}/js/bgm.js"></script>
 </body>
 </html>

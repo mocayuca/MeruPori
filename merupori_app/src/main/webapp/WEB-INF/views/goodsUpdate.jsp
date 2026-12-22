@@ -119,7 +119,8 @@
                 <form
                     action="${pageContext.request.contextPath}/GoodsUpdaterServlet"
                     method="post"
-                    enctype="multipart/form-data">
+                    enctype="multipart/form-data"
+                    onsubmit="return confirm('商品を更新しますか?');" >
 
                     <!-- 商品ID -->
                     <input

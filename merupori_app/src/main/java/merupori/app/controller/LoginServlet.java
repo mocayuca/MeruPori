@@ -41,8 +41,10 @@ public class LoginServlet extends HttpServlet {
             request.setAttribute("errorMsg",
                     "名前またはパスワードを入力してください。");
 
-            request.getRequestDispatcher("/index.jsp")
-                    .forward(request, response);
+         // メニュー画面へリダイレクト
+            response.sendRedirect(
+                request.getContextPath() + "/MenuServlet"
+            );
             return;
         }
 
@@ -60,14 +62,15 @@ public class LoginServlet extends HttpServlet {
                         session.setAttribute("userid", u.getUserId());
                         session.setAttribute("isAdmin", false);
                         session.setAttribute("loginUserName",u.getUserName());
+                        session.setAttribute("loginUserPass", u.getUserPass());
                         request.setAttribute("user", u);
 
-                        RequestDispatcher rd =
-                                request.getRequestDispatcher("/MenuServlet");
-
-                        rd.forward(request, response);
+                        
+                     // メニュー画面へリダイレクト
+                        response.sendRedirect(
+                            request.getContextPath() + "/MenuServlet"
+                        );
                         return;
-                    }
                 }
             }
 
@@ -105,12 +108,13 @@ public class LoginServlet extends HttpServlet {
 
             rd.forward(request, response);
             return;
+            }
 
         } catch (Exception e) {
             throw new ServletException("ログイン処理中にエラーが発生しました。", e);
         }
     }
-
+    
     @Override
     protected void doGet(HttpServletRequest request,
             HttpServletResponse response)

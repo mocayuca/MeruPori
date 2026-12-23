@@ -124,10 +124,10 @@
             </div>
 
             <div class="form-actions">
-                <a href="<%= request.getContextPath() %>/GoodsDetailServlet"
-                   class="back-button">
-                    戻る
-                </a>
+               <a href="<%= request.getContextPath() %>/GoodsDetailServlet?goodsid=<%= request.getAttribute("goodsId") %>"
+   class="back-button">
+    戻る
+</a>
 
                 <button type="submit" class="purchase-button">
                     購入する

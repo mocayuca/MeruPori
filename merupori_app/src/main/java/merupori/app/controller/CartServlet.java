@@ -1,6 +1,8 @@
 package merupori.app.controller;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -33,6 +35,10 @@ public class CartServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		HttpSession session = request.getSession();
+		Map<String, Goods> cart = getOrCreateCart(session);
+		request.setAttribute("cartItems", cart.values());
+		
 		request.getRequestDispatcher("/WEB-INF/views/shoppingcart.jsp").forward(request, response);
 	}
 	/**
@@ -63,52 +69,38 @@ public class CartServlet extends HttpServlet {
 					400, "商品が見つからないか、既に売約済みです");
 				return;
 				}
-		
-				session.setAttribute("cartGoods", goods);
-				session.setAttribute("cartQuantity", 1);
-		
-	}else if("update".equals(action)) {
-			Goods goods = (Goods) session.getAttribute("cartGoods");
-			
-			if (goods == null) {
-				response.sendRedirect(
-						request.getContextPath() + "/CartServlet");
-				return;
-			}
-			
-			String quantityText = request.getParameter("quantity");
-			
-			int quantity;
-			
-			try {
-				quantity = Integer.parseInt(quantityText);
 				
-			}catch (NumberFormatException e) {
-				quantity = 1;
-			}
-			
-			if (quantity < 1) {
-				quantity = 1;
-			}
-			
-			if (quantity > 99) {
-				quantity = 99;
-			}
-			
-			session.setAttribute("cartQuantity", quantity);
+				Map<String, Goods> cart = getOrCreateCart(session);
+				cart.put(goodsId, goods);
 				
-			}else if("remove".equals(action)) {
+			}else if ("remove".equals(action)) {
+				String goodsId = request.getParameter("goodsId");
 				
-				session.removeAttribute("cartGoods");
-				session.removeAttribute("cartQuantity");
+				if (goodsId != null && !goodsId.isBlank()) {
+					Map<String, Goods> cart = getOrCreateCart(session);
+					cart.remove(goodsId);
+				}
+			
+			}else if ("clear".equals(action)) {
+				session.removeAttribute("cart");
 			}
 			
 			response.sendRedirect(request.getContextPath() + "/CartServlet");
-			
+
 		}catch(Exception e) {
 			throw new ServletException("買い物かごの処理に失敗しました", e);
 			
 		}
+	}
+	@SuppressWarnings("unchecked")
+	private Map<String, Goods> getOrCreateCart(HttpSession session) {
+		Object attr = session.getAttribute("cart");
+		if (attr instanceof Map<?, ?>) {
+			return (Map<String, Goods>) attr;
+		}
+		Map<String, Goods> cart = new LinkedHashMap<>();
+		session.setAttribute("cart", cart);
+		return cart;
 	}
 
 }

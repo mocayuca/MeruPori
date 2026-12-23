@@ -62,7 +62,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 			<nav class="header-nav">
 
-				<a href="#">♡ お気に入り</a> <a href="/CartServlet">♧ 買い物かご</a> <a href="#">♙マイページ</a>
+				<a href="#">♡ お気に入り</a> <a href="${pageContext.request.contextPath}/CartServlet">♧ 買い物かご</a> <a href="#">♙マイページ</a>
 				<a href="${pageContext.request.contextPath}/LogoutServlet"
 					class="logout-link" id="logoutButton"> ☽ログアウト </a>
 				<%-- 管理者のみ表示 --%>

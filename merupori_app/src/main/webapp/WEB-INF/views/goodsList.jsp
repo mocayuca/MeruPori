@@ -133,6 +133,43 @@
         </div>
 
         
+        
+<form action="${pageContext.request.contextPath}/GoodsListServlet"
+      method="get">
+
+    <!-- すべての商品・自分の商品を維持 -->
+    <input type="hidden" name="mode" value="${mode}">
+
+    <label for="sort">並び替え：</label>
+
+    <select name="sort" id="sort"
+            onchange="this.form.submit()">
+
+        <option value="new"
+            ${sort == 'new' ? 'selected' : ''}>
+            新しい順
+        </option>
+
+        <option value="old"
+            ${sort == 'old' ? 'selected' : ''}>
+            古い順
+        </option>
+
+        <option value="cheap"
+            ${sort == 'cheap' ? 'selected' : ''}>
+            値段の安い順
+        </option>
+
+        <option value="expensive"
+            ${sort == 'expensive' ? 'selected' : ''}>
+            値段の高い順
+        </option>
+
+    </select>
+
+</form>
+        
+        
 <!-- 商品一覧 -->
 <section class="product-list">
 
@@ -255,11 +292,13 @@
         : "未購入" %>
                         </p>
 
+                        <% if (showMine) {  %>
                         <p>
                             <span class="label">受取場所：</span>
                             <%=goods.getPickupPoint() != null
                                 ? goods.getPickupPoint() : "未設定"%>
                         </p>
+                        <% }%>
 
                     </div>
 

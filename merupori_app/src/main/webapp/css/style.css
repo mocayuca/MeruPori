@@ -3027,11 +3027,36 @@ html[data-theme="light"] .search-section .search-item input {
     transition: transform 0.3s ease;
 }
 
-/* ホバー時に少し動く */
+/* ホバー時に少し動く 
 .mascot-container:hover .mascot-image {
     transform: translateY(-7px) rotate(-3deg);
-}
+} */
 
+
+.mascot-container:bound .mascot-image {
+	animation: 4s 0s bound ease-in infinite;
+}
+@keyframes bound {
+	79%,
+	90%,
+	97%,
+	100% {
+		-webkit-transform: translate(0);
+		        transform: translate(0);
+	}
+	85% {
+		-webkit-transform: translateY(-20px);
+		        transform: translateY(-20px);
+	}
+	94% {
+		-webkit-transform: translateY(-4px);
+		        transform: translateY(-4px);
+	}
+	99% {
+		-webkit-transform: translateY(-2px);
+		        transform: translateY(-2px);
+	}
+}
 /* ==============================
    めるにゃ吹き出し
 \============================== */
@@ -3556,3 +3581,314 @@ html[data-theme="light"] .bgm-toggle:hover {
     background: rgba(255, 255, 255, 0.08);
     white-space: nowrap;
 }
+
+
+/* ========================================
+   マイページ
+======================================== */
+
+.mypage-section {
+    width: min(90%, 850px);
+    margin: 45px auto 70px;
+    color: var(--text-color, #eee5d0);
+}
+
+/* 見出し */
+.mypage-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.mypage-heading .eyebrow {
+    display: block;
+    color: #c5a66b;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.mypage-heading h2 {
+    font-size: 1.6rem;
+    margin: 0 0 12px;
+    color: #e8d5a8;
+}
+
+.mypage-heading p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* ========================================
+   マイページ：ユーザー情報カード
+======================================== */
+
+.mypage-user-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px 40px;
+    background: rgba(25, 38, 29, 0.88);
+    border: 1px solid rgba(197, 166, 107, 0.65);
+    border-radius: 18px;
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(197, 166, 107, 0.05);
+    transition: background 0.3s, border-color 0.3s;
+}
+
+/* ユーザーアイコン */
+.mypage-user-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    color: #e2c68b;
+    font-size: 2.2rem;
+    background: rgba(197, 166, 107, 0.12);
+    border: 1px solid #c5a66b;
+    border-radius: 50%;
+}
+
+/* ユーザー情報 */
+.mypage-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mypage-label {
+    margin: 12px 0 5px;
+    color: #c5a66b;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.mypage-value {
+    margin: 0;
+    padding: 10px 14px;
+    color: #f5eddb;
+    font-size: 1.05rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(197, 166, 107, 0.35);
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   マイページ：メニューカード
+======================================== */
+
+.mypage-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 650px;
+    margin: 30px auto 0;
+	margin-bottom: 80px;
+}
+
+.mypage-menu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 20px;
+    color: var(--text-color, #f5eddb);
+    text-decoration: none;
+    background: var(--card-color, rgba(35, 50, 39, 0.72));
+    border: 1px solid var(--border-color, rgba(218, 185, 119, 0.35));
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.mypage-menu-card:hover {
+    transform: translateY(-5px);
+    background: var(--hover-bg, rgba(255, 255, 255, 0.08));
+    border-color: var(--gold, #e7c98f);
+}
+
+.mypage-menu-icon {
+    color: var(--gold, #e7c98f);
+    font-size: 30px;
+}
+
+.mypage-menu-title {
+    color: var(--gold, #e7c98f);
+    font-size: 16px;
+}
+
+.mypage-menu-description {
+    color: var(--muted-text, #aaa);
+    font-size: 11px;
+    text-align: center;
+}
+
+.mypage-menu-arrow {
+    align-self: flex-end;
+    color: var(--gold, #e7c98f);
+    font-size: 18px;
+}
+
+
+/* ========================================
+   マイページ：ライトモード
+======================================== */
+
+html[data-theme="light"] .mypage-user-card {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(161, 123, 62, 0.55);
+    box-shadow:
+        0 8px 25px rgba(80, 65, 40, 0.12),
+        inset 0 0 20px rgba(161, 123, 62, 0.04);
+}
+
+html[data-theme="light"] .mypage-user-icon {
+    color: #8c682f;
+    background: rgba(161, 123, 62, 0.10);
+    border-color: #a17b3e;
+}
+
+html[data-theme="light"] .mypage-label {
+    color: #8c682f;
+}
+
+html[data-theme="light"] .mypage-value {
+    color: #40382b;
+    background: rgba(161, 123, 62, 0.07);
+    border-bottom-color: rgba(161, 123, 62, 0.35);
+}
+
+html[data-theme="light"] .mypage-menu-card:hover {
+    background: rgba(161, 123, 62, 0.10);
+    border-color: #a17b3e;
+}
+
+html[data-theme="light"] .mypage-menu-description {
+    color: #756b5b;
+}
+
+
+/* ========================================
+   マイページ：スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .mypage-section {
+        width: 92%;
+        margin-top: 30px;
+    }
+
+    .mypage-heading h2 {
+        font-size: 1.3rem;
+    }
+
+    .mypage-user-card {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .mypage-user-info {
+        width: 100%;
+    }
+
+    .mypage-menu {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+/* めるにゃとユーザー情報を横並びにする */
+.mypage-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: min(900px, 100%);
+    margin: 35px auto;
+}
+
+/* めるにゃ */
+.mypage-profile .mascot-card {
+    flex: 0 0 250px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ユーザー情報 */
+.mypage-profile .mypage-user-card {
+    flex: 1;
+    max-width: 550px;
+    margin: 0;
+}
+
+/* スマホ表示 */
+@media screen and (max-width: 700px) {
+    .mypage-profile {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .mypage-profile .mascot-card {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .mypage-profile .mypage-user-card {
+        width: 100%;
+    }
+}
+
+/* めるにゃとユーザー情報の横並び */
+.mypage-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: min(900px, 100%);
+    margin: 35px auto;
+}
+
+/* めるにゃ */
+.mypage-profile .mascot-card {
+    flex: 0 0 250px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ユーザー情報カード */
+.mypage-profile .mypage-user-card {
+    flex: 1;
+    max-width: 550px;
+    margin: 0;
+}
+
+/* ユーザー情報の配置 */
+.mypage-user-info {
+    width: 100%;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 700px) {
+    .mypage-profile {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .mypage-profile .mascot-card {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .mypage-profile .mypage-user-card {
+        width: 100%;
+    }
+}
+

@@ -80,10 +80,33 @@ public class SGoodsDAO {
         }
     }
 
-    // 商品一覧取得（購入情報・出品者名付き）
-    public List<Goods> getGoodsList() throws SQLException {
+
+    // 並び替え条件を取得
+    private String getOrderBy(String sort) {
+
+        switch (sort) {
+
+            case "cheap":
+                return "g.price ASC";
+
+            case "expensive":
+                return "g.price DESC";
+
+            case "old":
+                return "g.register_date ASC";
+
+            case "new":
+            default:
+                return "g.register_date DESC";
+        }
+    }
+
+    // 商品一覧取得（購入情報・出品者名付き・並び替え対応）
+    public List<Goods> getGoodsList(String sort) throws SQLException {
 
         List<Goods> list = new ArrayList<>();
+
+        String orderBy = getOrderBy(sort);
 
         String sql =
             "SELECT g.*, "
@@ -104,7 +127,7 @@ public class SGoodsDAO {
             + "ON g.user_id = u.user_id "
             + "LEFT JOIN public.buys b "
             + "ON g.goods_id = b.goods_id "
-            + "ORDER BY g.status DESC , g.register_date DESC";
+            + "ORDER BY g.status DESC, " + orderBy;
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -123,8 +146,8 @@ public class SGoodsDAO {
                 }
 
                 goods.setPickupPoint(
-                	    rs.getString("pickup_point")
-                	);
+                    rs.getString("pickup_point")
+                );
 
                 list.add(goods);
             }
@@ -133,11 +156,18 @@ public class SGoodsDAO {
         return list;
     }
 
-    // 自分が出品した商品だけ取得
-    public List<Goods> getGoodsListByUserId(String userid)
-            throws SQLException {
+    // 商品一覧取得（従来の呼び出しにも対応）
+    public List<Goods> getGoodsList() throws SQLException {
+        return getGoodsList("new");
+    }
+
+    // 自分が出品した商品だけ取得（並び替え対応）
+    public List<Goods> getGoodsListByUserId(
+            String userid, String sort) throws SQLException {
 
         List<Goods> list = new ArrayList<>();
+
+        String orderBy = getOrderBy(sort);
 
         String sql =
             "SELECT g.*, "
@@ -155,7 +185,7 @@ public class SGoodsDAO {
             + "LEFT JOIN users u "
             + "ON g.user_id = u.user_id "
             + "WHERE g.user_id = ? "
-            + "ORDER BY g.status DESC , g.register_date DESC";
+            + "ORDER BY g.status DESC, " + orderBy;
 
         try (Connection con = DbConnection.open();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -171,6 +201,13 @@ public class SGoodsDAO {
         }
 
         return list;
+    }
+
+    // 自分の商品一覧取得（従来の呼び出しにも対応）
+    public List<Goods> getGoodsListByUserId(String userid)
+            throws SQLException {
+
+        return getGoodsListByUserId(userid, "new");
     }
 
     // 商品IDから取得

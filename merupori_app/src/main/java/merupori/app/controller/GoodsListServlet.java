@@ -35,22 +35,29 @@ public class GoodsListServlet extends HttpServlet {
             // ログイン中のユーザーID
             String userid = (String) session.getAttribute("userid");
 
-            // 表示モード取得（初期値はすべての商品）
+            // 表示モード取得
             String mode = request.getParameter("mode");
 
             if (!"mine".equals(mode)) {
                 mode = "all";
             }
 
+            // 並び替え条件取得
+            String sort = request.getParameter("sort");
+
+            if (sort == null || sort.isEmpty()) {
+                sort = "new";
+            }
+
             SGoodsDAO dao = new SGoodsDAO();
 
             List<Goods> goodsList;
 
-            // 表示切り替え
+            // 表示切り替え＋並び替え
             if ("mine".equals(mode)) {
-                goodsList = dao.getGoodsListByUserId(userid);
+                goodsList = dao.getGoodsListByUserId(userid, sort);
             } else {
-                goodsList = dao.getGoodsList();
+                goodsList = dao.getGoodsList(sort);
             }
 
             // マスター情報取得
@@ -68,8 +75,9 @@ public class GoodsListServlet extends HttpServlet {
             request.setAttribute("conditionList", conditionList);
             request.setAttribute("deliveryList", deliveryList);
 
-            // JSPに表示モードを渡す
+            // 表示モード・並び替え条件
             request.setAttribute("mode", mode);
+            request.setAttribute("sort", sort);
 
             request.getRequestDispatcher(
                 "/WEB-INF/views/goodsList.jsp"

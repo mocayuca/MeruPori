@@ -59,12 +59,16 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 				<img src="<%=request.getContextPath()%>/images/logo2.png"
 				alt="Merpori">
 			</a>
-
+			<!-- ログイン中のユーザー名 -->
+			<span class="login-user"> ♡ ${sessionScope.loginUserName} さん </span>
 			<nav class="header-nav">
 
-				<a href="#">♡ お気に入り</a> <a href="${pageContext.request.contextPath}/CartServlet">♧ 買い物かご</a> <a href="#">♙マイページ</a>
+				<a href="${pageContext.request.contextPath}/CartServlet">♧ 買い物かご</a> 
+				<a href="#">♙マイページ</a> 
 				<a href="${pageContext.request.contextPath}/LogoutServlet"
 					class="logout-link" id="logoutButton"> ☽ログアウト </a>
+					
+					
 				<%-- 管理者のみ表示 --%>
 				<%
 				Boolean isAdmin = (Boolean) session.getAttribute("isAdmin");
@@ -172,7 +176,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
 						<div class="mascot-bubble">
 							<p>
-								やあ！旅人さん！<br> 森の市場へようこそ。<br> 素敵な宝物を探してみてね！
+								やあ！${sessionScope.loginUserName} さん！<br> 森の市場へようこそ。<br> 素敵な宝物を探してみてね！
 							</p>
 						</div>
 					</div>

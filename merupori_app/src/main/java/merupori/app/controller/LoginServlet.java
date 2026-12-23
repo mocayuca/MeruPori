@@ -59,7 +59,7 @@ public class LoginServlet extends HttpServlet {
 
                         session.setAttribute("userid", u.getUserId());
                         session.setAttribute("isAdmin", false);
-
+                        session.setAttribute("loginUserName",u.getUserName());
                         request.setAttribute("user", u);
 
                         RequestDispatcher rd =
@@ -83,6 +83,7 @@ public class LoginServlet extends HttpServlet {
 
                         session.setAttribute("adminid", ad.getAdminid());
                         session.setAttribute("isAdmin", true);
+                        session.setAttribute("loginUserName",ad.getAdminname());
 
                         request.setAttribute("admin", ad);
 

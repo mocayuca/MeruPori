@@ -3535,3 +3535,24 @@ html[data-theme="light"] .bgm-toggle:hover {
 .detail-info .purchase-actions .purchase-button:hover {
     opacity: 0.8;
 }
+
+
+/* ========================================
+   ログインユーザー表示
+======================================== */
+
+.login-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+
+    font-size: 13px;
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+}

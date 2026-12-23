@@ -127,6 +127,8 @@ if (goods == null) {
     <!-- カートに入れる -->
     <form action="<%=request.getContextPath()%>/CartServlet"
           method="post">
+          
+        <input type="hidden" name="action" value="add">
 
         <input type="hidden" name="goodsId"
                value="<%=goods.getGoodsid()%>">
@@ -139,6 +141,7 @@ if (goods == null) {
     <!-- 購入する -->
     <form action="<%=request.getContextPath()%>/PurchaseServlet"
           method="get">
+     
 
         <input type="hidden" name="goodsId"
                value="<%=goods.getGoodsid()%>">

@@ -1,6 +1,7 @@
 package merupori.app.controller;
 
 import java.io.IOException;
+import java.util.Comparator;
 import java.util.List;
 
 import jakarta.servlet.ServletException;
@@ -44,7 +45,9 @@ public class AdminServlet extends HttpServlet {
 			
 			UserDAO userdao = new UserDAO();
 			
-			List<User> userList = userdao.findall(); 
+			List<User> userList = userdao.findall();
+			
+			userList.sort(Comparator.comparing(User::getUserId));
 			
 			request.setAttribute("userlist", userList);
 			

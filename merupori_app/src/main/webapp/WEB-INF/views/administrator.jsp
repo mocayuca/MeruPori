@@ -145,6 +145,7 @@ List<User> userlist = (List<User>) request.getAttribute("userlist");
 							<tr>
 								<td><input type="checkbox" name="delete"
 									value="<%=goods.getGoodsid()%>" class="row-checkbox"
+									data-type="商品" data-name="<%=goods.getGoodsname()%>"
 									aria-label="商品 <%=goods.getGoodsid()%> を削除"></td>
 
 								<td><%=goods.getGoodsid()%></td>
@@ -156,6 +157,7 @@ List<User> userlist = (List<User>) request.getAttribute("userlist");
 								<td><%=goods.getCategoryName()%></td>
 								<td><input type="checkbox" name="deleteUser"
 									value="<%=goods.getUserid()%>" class="row-checkbox"
+									data-type="ユーザー" data-name="<%=goods.getUserName()%>"
 									aria-label="ユーザー <%=goods.getUserid()%> を削除"></td>
 
 								<td><%=goods.getUserName()%></td>
@@ -227,6 +229,7 @@ List<User> userlist = (List<User>) request.getAttribute("userlist");
 							<tr>
 								<td><input type="checkbox" name="deleteUser"
 									value="<%=user.getUserId()%>" class="row-checkbox"
+									data-type="ユーザー" data-name="<%=user.getUserName()%>"
 									aria-label="ユーザー<%=user.getUserId()%>を削除"></td>
 
 								<td><%=user.getUserId()%></td>
@@ -324,9 +327,9 @@ List<User> userlist = (List<User>) request.getAttribute("userlist");
 
 					e.preventDefault();
 
-					const checkedCount = form.querySelectorAll('.row-checkbox:checked').length;
+					const checkedBoxes = form.querySelectorAll('.row-checkbox:checked');
 
-					if(checkedCount === 0){
+					if(checkedBoxes.length === 0){
 						targetForm = null;
 						deleteIcon.textContent = '🌱';
 						deleteTitle.textContent = '項目が選択されていません';
@@ -341,11 +344,34 @@ List<User> userlist = (List<User>) request.getAttribute("userlist");
 						return;
 						}
 
+					const seenItems = new Set();
+					let listHtml = '<div style="padding: 10px; margin: 12px 0; max-height: 150px; overflow-y: auto; background: rgba(0, 0, 0, 0.25); border-radius: 6px; text-align: left; font-size: 12px;">';
+
+					checkedBoxes.forEach(box => {
+						const type = box.dataset.type;
+						const id = box.value;
+						const name = box.dataset.name;
+
+						// 同じ種別・同じIDがすでにあればスキップ（重複まとめ）
+						const uniqueKey = type + '-' + id;
+						if (seenItems.has(uniqueKey)) {
+							return;
+						}
+						seenItems.add(uniqueKey);
+
+						const safeName = (name || '名称なし').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+						listHtml += '<div style="padding: 4px 0; border-bottom: 1px solid rgba(218, 185, 119, 0.2);">・【' + type + '】ID: <strong>' + id + '</strong> / ' + safeName + '</div>';
+					});
+					listHtml += '</div>';
+
 						//削除ダイアログ
 						targetForm = form;
 						deleteIcon.textContent = '⚠';
 						deleteTitle.textContent = '本当に削除しますか？';
-						deleteMessage.innerHTML = '選択した<strong>' + checkedCount + '件</strong>の項目を削除します。<br>この操作は取り消せません。';
+						deleteMessage.innerHTML =
+							 '選択した項目を削除します。<br>' + 
+							 listHtml +
+							 'この操作は取り消せません。';
 
 
 						//隠した削除ボタンの表示、閉じるにしたキャンセルボタンをもとに戻す

@@ -10,7 +10,7 @@
 「特定のコミュニティ内（会員制・クローズド環境）で完結する取引」をコンセプトとして企画・開発しました。  
 限定されたユーザー間でのスムーズな出品・購入体験の実現を目指しています。
 
-<img src="merupori_app/src/main/webapp/images/ダークモード背景.png" alt="ダークモード背景" width="600">
+<img src="merupori_app/src/main/webapp/images/SampleScreen.png" alt="サンプル画面" width="1000">
 
 ---
 

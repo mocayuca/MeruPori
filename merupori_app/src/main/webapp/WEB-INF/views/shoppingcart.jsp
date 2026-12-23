@@ -40,7 +40,7 @@ if (goods != null) {
 			<p>買い物かごに商品はありません</p>
 		<% }else { %>
 			<div class="cart-item">
-				<h2><%= goods.getName() %></h2>
+				<h2><%= goods.getGoodsname() %></h2>
 				<p>単価:\<%= String.format("%,d", goods.getPrice()) %></p>
 				
 				<form action="${pageContext.request.contextPath}/CartServlet" method="post">

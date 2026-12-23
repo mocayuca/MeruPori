@@ -156,12 +156,7 @@ public class SGoodsDAO {
         return list;
     }
 
-    // 商品一覧取得（従来の呼び出しにも対応）
-    public List<Goods> getGoodsList() throws SQLException {
-        return getGoodsList("new");
-    }
-
-    // 自分が出品した商品だけ取得（並び替え対応）
+    // 自分が出品した商品だけ取得（購入情報・並び替え対応）
     public List<Goods> getGoodsListByUserId(
             String userid, String sort) throws SQLException {
 
@@ -174,7 +169,9 @@ public class SGoodsDAO {
             + "c.category_name, "
             + "co.condition_name, "
             + "d.delivery_name, "
-            + "u.user_name "
+            + "u.user_name, "
+            + "b.buy_date, "
+            + "b.pickup_point "
             + "FROM goods g "
             + "LEFT JOIN categories c "
             + "ON g.category_id = c.category_id "
@@ -184,6 +181,8 @@ public class SGoodsDAO {
             + "ON g.delivery_id = d.delivery_id "
             + "LEFT JOIN users u "
             + "ON g.user_id = u.user_id "
+            + "LEFT JOIN public.buys b "
+            + "ON g.goods_id = b.goods_id "
             + "WHERE g.user_id = ? "
             + "ORDER BY g.status DESC, " + orderBy;
 
@@ -195,13 +194,33 @@ public class SGoodsDAO {
             try (ResultSet rs = ps.executeQuery()) {
 
                 while (rs.next()) {
-                    list.add(mapGoods(rs));
+
+                    Goods goods = mapGoods(rs);
+
+                    // 購入日時を取得
+                    Timestamp buyTimestamp =
+                        rs.getTimestamp("buy_date");
+
+                    if (buyTimestamp != null) {
+                        goods.setBuyDate(
+                            buyTimestamp.toLocalDateTime()
+                        );
+                    }
+
+                    // 受け渡し場所を取得
+                    goods.setPickupPoint(
+                        rs.getString("pickup_point")
+                    );
+
+                    list.add(goods);
                 }
             }
         }
 
         return list;
     }
+    
+    
 
     // 自分の商品一覧取得（従来の呼び出しにも対応）
     public List<Goods> getGoodsListByUserId(String userid)

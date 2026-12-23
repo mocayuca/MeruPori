@@ -111,42 +111,46 @@ public class PurchaseServlet extends HttpServlet {
 		}
 		// 購入情報を作成
 		if ("complete".equals(action)) {
-		Buy by = new Buy();
-		
-		by.setUserId(userId);
-		by.setGoodsId(goodsId);
-		by.setBuyDate(LocalDateTime.now());
-		by.setPickup_point(pickup_point);
-		
-		// Daoで購入情報を登録
-		boolean result = purchaseDao.insert(by);
-		
-		if (result) {
-
 		    boolean stockUpdated = goodsDao.markAsSoldOut(goodsId);
 
 		    if (!stockUpdated) {
-		        request.setAttribute("errorMessage", "在庫の更新に失敗しました。");
+		        request.setAttribute("errorMessage", "購入処理に失敗しました。または、商品が売約済みでした。");
+
+		        request.setAttribute("goodsId", goodsId);
+		        request.setAttribute("goodsName", goodsName);
+		        request.setAttribute("payName", payName);
+		        request.setAttribute("deliveryName", deliveryName);
+		        request.setAttribute("pickup_point", pickup_point);
+
 		        request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
 		        return;
 		    }
 
-		    // 購入成功後、メニューページへ戻る
-		    response.sendRedirect(request.getContextPath() + "/MenuServlet");
-		    return;
+		    Buy by = new Buy();
+		    by.setUserId(userId);
+		    by.setGoodsId(goodsId);
+		    by.setBuyDate(LocalDateTime.now());
+		    by.setPickup_point(pickup_point);
+		    
+		    // Daoで購入情報を登録
+		    boolean result = purchaseDao.insert(by);
+		    
+		    if (result) {
+		        // 購入成功後、メニューページへ戻る
+		        response.sendRedirect(request.getContextPath() + "/MenuServlet");
+		        return;
+		    } else {
+		        request.setAttribute("errorMessage", "購入履歴の登録に失敗しました。");
 
-		} else {
+		        request.setAttribute("goodsId", goodsId);
+		        request.setAttribute("goodsName", goodsName);
+		        request.setAttribute("payName", payName);
+		        request.setAttribute("deliveryName", deliveryName);
+		        request.setAttribute("pickup_point", pickup_point);
 
-		    request.setAttribute("errorMessage", "購入処理に失敗しました。または、商品が売約済みでした。");
-
-		    request.setAttribute("goodsId", goodsId);
-		    request.setAttribute("payName", payName);
-		    request.setAttribute("deliveryName", deliveryName);
-		    request.setAttribute("pickup_point", pickup_point);
-
-		    request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
-		}
-		return;
+		        request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);
+		        return;
+		    }
 		}
 	// 通常送信
 		request.setAttribute("goodsId", goodsId);
@@ -160,4 +164,4 @@ public class PurchaseServlet extends HttpServlet {
 
 		
 	}
-	
+

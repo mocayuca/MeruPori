@@ -10,7 +10,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import merupori.app.model.dao.SGoodsDAO;
+import merupori.app.model.dao.UserDAO;
 import merupori.app.model.dto.Goods;
+import merupori.app.model.dto.User;
 
 /**
  * Servlet implementation class AdminServlet
@@ -38,6 +40,14 @@ public class AdminServlet extends HttpServlet {
 			List<Goods> resultList = dao.goodsall();
 
 			request.setAttribute("list", resultList);
+			
+			
+			UserDAO userdao = new UserDAO();
+			
+			List<User> userList = userdao.findall(); 
+			
+			request.setAttribute("userlist", userList);
+			
 		} catch (Exception e) {
 			throw new ServletException(e);
 		}

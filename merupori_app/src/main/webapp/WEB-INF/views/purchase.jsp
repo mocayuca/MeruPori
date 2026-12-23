@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -124,10 +123,15 @@
             </div>
 
             <div class="form-actions">
-               <a href="<%= request.getContextPath() %>/GoodsDetailServlet?goodsid=<%= request.getAttribute("goodsId") %>"
-   class="back-button">
-    戻る
-</a>
+                <%
+                    String backUrl = (errorMessage != null && !errorMessage.isBlank())
+                        ? request.getContextPath() + "/MenuServlet"
+                        : request.getContextPath() + "/GoodsDetailServlet?goodsid=" + request.getAttribute("goodsId");
+                %>
+                <a href="<%= backUrl %>"
+                   class="back-button">
+                    戻る
+                </a>
 
                 <button type="submit" class="purchase-button">
                     購入する

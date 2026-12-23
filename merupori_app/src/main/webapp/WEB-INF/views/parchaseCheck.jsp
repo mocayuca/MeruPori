@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -105,16 +104,26 @@
 
         <div class="purchase-confirm-actions">
 
-            <!-- 入力画面へ戻るフォーム -->
-            <form action="<%= request.getContextPath() %>/PurchaseServlet"
-                method="get">
+            <% if (errorMessage != null && !errorMessage.trim().isEmpty()) { %>
+                <form action="<%= request.getContextPath() %>/MenuServlet"
+                    method="get">
 
-                <input type="hidden" name="goodsid" value="<%= goodsId %>">
+                    <button type="submit" class="purchase-back-button">
+                        メニューへ戻る
+                    </button>
+                </form>
+            <% } else { %>
+                <!-- 入力画面へ戻るフォーム -->
+                <form action="<%= request.getContextPath() %>/PurchaseServlet"
+                    method="get">
 
-                <button type="submit" class="purchase-back-button">
-                    戻る
-                </button>
-            </form>
+                    <input type="hidden" name="goodsId" value="<%= goodsId %>">
+
+                    <button type="submit" class="purchase-back-button">
+                        戻る
+                    </button>
+                </form>
+            <% } %>
 
             <!-- 購入を確定するフォーム -->
             <form action="<%= request.getContextPath() %>/PurchaseServlet"
@@ -136,7 +145,10 @@
     </section>
 </main>
 
-<!-- JavaScript -->
+<footer class="site-footer">
+    <p>© M E R P O R I</p>
+</footer>
+
 <script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 
 </body>

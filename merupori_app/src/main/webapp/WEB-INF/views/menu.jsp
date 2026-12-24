@@ -224,102 +224,75 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
     <div class="product-grid">
 
-        <%
-        List<Goods> recommendList =
-            (List<Goods>) request.getAttribute("recommendList");
+    <%
+    List<Goods> recommendList =
+        (List<Goods>) request.getAttribute("recommendList");
 
-        // ログイン中のユーザーID
-        String userid = (String) session.getAttribute("userid");
+    int displayCount = 0;
 
-        boolean hasRecommend = false;
+    if (recommendList != null) {
 
-        if (recommendList != null && !recommendList.isEmpty()) {
+        for (Goods goods : recommendList) {
 
-            for (Goods goods : recommendList) {
-
-                // 売り切れ商品は表示しない
-                if (!goods.isStatus()) {
-                    continue;
-                }
-
-                hasRecommend = true;
-
-                // 自分の商品か判定
-                boolean isMyGoods = userid != null
-                    && userid.equals(goods.getUserid());
-        %>
-
-        <% if (!isMyGoods) { %>
-
-        <!-- 他人の商品：クリック可能 -->
-        <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
-           class="product-card">
-
-        <% } else { %>
-
-        <!-- 自分の商品：クリック不可 -->
-        <div class="product-card">
-
-        <% } %>
-
-            <div class="product-visual">
-
-                <img
-                    src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
-                    alt="<%=goods.getGoodsname()%>"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-
-                <div class="no-image" style="display: none;">🌲</div>
-
-                <!-- 販売状態 -->
-                <span class="status-badge available">ON SALE</span>
-
-            </div>
-
-            <div class="product-info">
-
-                <span class="product-category">
-                    <%=goods.getCategoryName()%>
-                </span>
-
-                <h3>
-                    <%=goods.getGoodsname()%>
-                </h3>
-
-                <p class="product-price">
-                    ¥<%=goods.getPrice()%>
-                </p>
-
-            </div>
-
-        <% if (!isMyGoods) { %>
-        </a>
-        <% } else { %>
-        </div>
-        <% } %>
-
-        <%
+            if (!goods.isStatus()) {
+                continue;
             }
-        }
 
-        if (!hasRecommend) {
-        %>
+            if (displayCount >= 3) {
+                break;
+            }
+
+            displayCount++;
+    %>
+
+    <!-- 自分の商品も他人の商品もクリック可能 -->
+    <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
+       class="product-card">
+
+        <div class="product-visual">
+
+            <img
+                src="<%=request.getContextPath()%>/GoodsImageServlet?goodsid=<%=goods.getGoodsid()%>"
+                alt="<%=goods.getGoodsname()%>"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+            <div class="no-image" style="display:none;">🌲</div>
+
+            <span class="status-badge available">ON SALE</span>
+
+        </div>
+
+        <div class="product-info">
+
+            <span class="product-category">
+                <%=goods.getCategoryName()%>
+            </span>
+
+            <h3><%=goods.getGoodsname()%></h3>
+
+            <p class="product-price">
+                ¥<%=goods.getPrice()%>
+            </p>
+
+        </div>
+
+    </a>
+
+    <%
+        }
+    }
+
+    if (displayCount == 0) {
+    %>
 
         <p>現在、おすすめできる商品はありません。</p>
 
-        <%
-        }
-        %>
+    <%
+    }
+    %>
 
-    </div>
+</div>
 </section>
-			<!--  		<div class="more-link">
-					<a href="#">もっと商品を見る →</a>
-				</div> 
-				
-		-->
-
-
 		</main>
 
 

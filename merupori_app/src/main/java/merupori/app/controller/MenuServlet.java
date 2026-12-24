@@ -48,19 +48,35 @@ public class MenuServlet extends HttpServlet {
             // JSPに渡す
             request.setAttribute("categories", categories);
             
-            // 登録済み商品をすべて取得
+         // 登録済み商品をすべて取得
             GoodsDao goodsDao = new GoodsDao();
             List<Goods> goodsList = goodsDao.selectAllWithNames();
-            
-         // 商品をランダムに並び替える
-            Collections.shuffle(goodsList);
-            
-            // 最大3件取得
-            List<Goods> recommendList = new ArrayList<>(
-                goodsList.subList(
-                    0, Math.min(3, goodsList.size())
-                )
-            );
+
+            // 販売中の商品だけを抽出
+            List<Goods> recommendList = new ArrayList<>();
+
+            for (Goods goods : goodsList) {
+                if (goods.isStatus()) {
+                    recommendList.add(goods);
+                }
+            }
+
+            // 販売中の商品をランダムに並び替える
+            Collections.shuffle(recommendList);
+
+            // 最大3件にする
+            if (recommendList.size() > 3) {
+                recommendList = new ArrayList<>(
+                    recommendList.subList(0, 3)
+                );
+            }
+
+            // 確認用ログ
+            System.out.println("全商品数：" + goodsList.size());
+            System.out.println("販売中の商品数：" + recommendList.size());
+            System.out.println("おすすめ表示件数：" + recommendList.size());
+
+            request.setAttribute("recommendList", recommendList);
             
             request.setAttribute("recommendList", recommendList);
 

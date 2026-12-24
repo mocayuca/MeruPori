@@ -181,27 +181,26 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
 // ========================================
 // めるにゃのランダムメッセージ
 // ========================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const messageElement = document.getElementById("merunyanMessage");
+    const mascot = document.querySelector(".mascot-image");
 
     // めるにゃがいるページだけ実行
     if (!messageElement) {
         return;
     }
-	// 今の時間を取得（00:00 の形式に整える）
-			const now = new Date();
-			const hours = String(now.getHours()).padStart(2, '0');
-			const minutes = String(now.getMinutes()).padStart(2, '0');
-			const currentTime = hours + ":" + minutes;
-			
+
     const userName = messageElement.dataset.username || "";
 
+    // メッセージ一覧
     const messages = [
-       `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
+        `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
         `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
         `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
         `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
@@ -210,20 +209,38 @@ document.addEventListener("DOMContentLoaded", function () {
         `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
         `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
         `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
-		`やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
-		`あまり、さわられると、くすぐったいよ、${userName} さん・・・`,
-		`なやんだら、カテゴリー検索がおすすめだよ！`,
-		`${userName} さんも、出品してみたら？`, 
-		`え？今の時間？<br>えっと～${currentTime}だよ！${userName} さん`
+        `あまり、さわられると、くすぐったいよ、${userName} さん・・・`,
+        `なやんだら、カテゴリー検索がおすすめだよ！`,
+        `${userName} さんも、出品してみたら？`
     ];
 
-    const randomIndex = Math.floor(Math.random() * messages.length);
+    // 前回と違うメッセージを選ぶ
+    let previousIndex = -1;
 
-    messageElement.innerHTML = messages[randomIndex];
+    function showRandomMessage() {
+
+        let randomIndex;
+
+        do {
+            randomIndex = Math.floor(Math.random() * messages.length);
+        } while (messages.length > 1 && randomIndex === previousIndex);
+
+        previousIndex = randomIndex;
+
+        messageElement.innerHTML = messages[randomIndex];
+    }
+
+    // ページを開いたときにも表示
+    showRandomMessage();
+
+    // めるにゃにカーソルを合わせたとき
+    if (mascot) {
+        mascot.addEventListener("mouseenter", function () {
+            showRandomMessage();
+        });
+    }
 
 });
-
-
 
 // ========================================
 // めるにゃのランダムアニメーション

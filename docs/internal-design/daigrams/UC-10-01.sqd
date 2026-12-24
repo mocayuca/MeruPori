@@ -1611,7 +1611,7 @@
                               <constraint>
                                 <height>143</height>
                                 <width>10</width>
-                                <x>129</x>
+                                <x>139</x>
                                 <y>131</y>
                               </constraint>
                               <sourceConnections>
@@ -1661,7 +1661,7 @@
                                     <constraint>
                                       <height>49</height>
                                       <width>10</width>
-                                      <x>258</x>
+                                      <x>264</x>
                                       <y>131</y>
                                     </constraint>
                                     <sourceConnections>
@@ -1845,7 +1845,7 @@
                                                             <constraint>
                                                               <height>131</height>
                                                               <width>10</width>
-                                                              <x>750</x>
+                                                              <x>741</x>
                                                               <y>469</y>
                                                             </constraint>
                                                             <sourceConnections>
@@ -2136,7 +2136,7 @@
                                                               <constraint>
                                                                 <height>620</height>
                                                                 <width>5</width>
-                                                                <x>755</x>
+                                                                <x>746</x>
                                                                 <y>20</y>
                                                               </constraint>
                                                               <sourceConnections/>
@@ -2161,8 +2161,8 @@
                                                                 </listeners>
                                                                 <constraint>
                                                                   <height>-1</height>
-                                                                  <width>85</width>
-                                                                  <x>712</x>
+                                                                  <width>98</width>
+                                                                  <x>697</x>
                                                                   <y>20</y>
                                                                 </constraint>
                                                                 <sourceConnections/>
@@ -2171,7 +2171,7 @@
                                                                   <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                                                                 </children>
                                                                 <filterProperty/>
-                                                                <name>Buysurvlet</name>
+                                                                <name>PurchaseServlet</name>
                                                                 <lifeLine reference="../.."/>
                                                                 <root reference="../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../.."/>
                                                               </owner>
@@ -2260,7 +2260,7 @@
                                                             <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                                                           </children>
                                                           <filterProperty/>
-                                                          <name>dao:BuyDao</name>
+                                                          <name>PurchaseDao</name>
                                                           <lifeLine reference="../.."/>
                                                           <root reference="../../../../../../../../../../../../../../../../../../../../../../../../../../../../.."/>
                                                         </owner>
@@ -2345,7 +2345,7 @@
                                       <constraint>
                                         <height>620</height>
                                         <width>5</width>
-                                        <x>263</x>
+                                        <x>269</x>
                                         <y>20</y>
                                       </constraint>
                                       <sourceConnections/>
@@ -2370,8 +2370,8 @@
                                         </listeners>
                                         <constraint>
                                           <height>-1</height>
-                                          <width>145</width>
-                                          <x>191</x>
+                                          <width>93</width>
+                                          <x>223</x>
                                           <y>20</y>
                                         </constraint>
                                         <sourceConnections/>
@@ -2380,7 +2380,7 @@
                                           <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                                         </children>
                                         <filterProperty/>
-                                        <name>dao:PostgresGoodsDao</name>
+                                        <name>GoodsDao</name>
                                         <lifeLine reference="../.."/>
                                         <root reference="../../../../../../../../../../../../../../../../../../../.."/>
                                       </owner>
@@ -2422,7 +2422,7 @@
                                     <constraint>
                                       <height>30</height>
                                       <width>10</width>
-                                      <x>379</x>
+                                      <x>385</x>
                                       <y>234</y>
                                     </constraint>
                                     <sourceConnections>
@@ -2466,7 +2466,7 @@
                                       <constraint>
                                         <height>620</height>
                                         <width>5</width>
-                                        <x>384</x>
+                                        <x>390</x>
                                         <y>20</y>
                                       </constraint>
                                       <sourceConnections/>
@@ -2491,7 +2491,7 @@
                                         </listeners>
                                         <constraint>
                                           <height>-1</height>
-                                          <width>84</width>
+                                          <width>96</width>
                                           <x>342</x>
                                           <y>20</y>
                                         </constraint>
@@ -2501,7 +2501,7 @@
                                           <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                                         </children>
                                         <filterProperty/>
-                                        <name>Goods.jsp</name>
+                                        <name>goodsdetail.jsp</name>
                                         <lifeLine reference="../.."/>
                                         <root reference="../../../../../../../../../../../../../../../../../../../.."/>
                                       </owner>
@@ -2539,7 +2539,7 @@
                                 <constraint>
                                   <height>620</height>
                                   <width>5</width>
-                                  <x>134</x>
+                                  <x>144</x>
                                   <y>20</y>
                                 </constraint>
                                 <sourceConnections/>
@@ -2564,7 +2564,7 @@
                                   </listeners>
                                   <constraint>
                                     <height>-1</height>
-                                    <width>100</width>
+                                    <width>121</width>
                                     <x>84</x>
                                     <y>20</y>
                                   </constraint>
@@ -2574,7 +2574,7 @@
                                     <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                                   </children>
                                   <filterProperty/>
-                                  <name>GoodsServlet</name>
+                                  <name>GoodsDetailServlet</name>
                                   <lifeLine reference="../.."/>
                                   <root reference="../../../../../../../../../../../../../../../../.."/>
                                 </owner>
@@ -2760,8 +2760,8 @@
                 </listeners>
                 <constraint>
                   <height>-1</height>
-                  <width>80</width>
-                  <x>587</x>
+                  <width>108</width>
+                  <x>573</x>
                   <y>20</y>
                 </constraint>
                 <sourceConnections/>
@@ -2770,7 +2770,7 @@
                   <net.java.amateras.uml.sequencediagram.model.LifeLineModel reference="../../.."/>
                 </children>
                 <filterProperty/>
-                <name>Cart.jsp</name>
+                <name>shoppingcart.jsp</name>
                 <lifeLine reference="../.."/>
                 <root reference="../../../../../../../.."/>
               </owner>

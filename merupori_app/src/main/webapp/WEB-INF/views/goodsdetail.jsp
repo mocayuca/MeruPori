@@ -131,58 +131,45 @@ String purchaseError = request.getParameter("purchaseError");
 
 				</dl>
 
-				<div class="purchase-actions">
+<div class="purchase-actions">
 
-    <%-- 購入エラーメッセージ --%>
-    <% if ("own".equals(purchaseError) || isMyGoods) { %>
+    <%-- 自分が出品した商品 --%>
+    <% if (isMyGoods) { %>
 
         <p class="purchase-error">
             出品した商品は購入できません。
         </p>
 
+    <%-- 売り切れの商品 --%>
     <% } else if ("sold".equals(purchaseError) || !goods.isStatus()) { %>
 
         <p class="purchase-error">
             この商品はすでに売り切れています。
         </p>
 
+    <%-- 他人の販売中の商品 --%>
     <% } else { %>
 
         <!-- カートに入れる -->
-        <form action="<%=request.getContextPath()%>/CartServlet"
-              method="post">
-
+        <form action="<%=request.getContextPath()%>/CartServlet" method="post">
             <input type="hidden" name="action" value="add">
-
-            <input type="hidden" name="goodsId"
-                   value="<%=goods.getGoodsid()%>">
-
+            <input type="hidden" name="goodsId" value="<%=goods.getGoodsid()%>">
             <button type="submit" class="cart-button">
                 カートに入れる
             </button>
-
         </form>
 
         <!-- 購入する -->
-        <form action="<%=request.getContextPath()%>/PurchaseServlet"
-              method="get">
-
-            <input type="hidden" name="goodsId"
-                   value="<%=goods.getGoodsid()%>">
-
+        <form action="<%=request.getContextPath()%>/PurchaseServlet" method="get">
+            <input type="hidden" name="goodsId" value="<%=goods.getGoodsid()%>">
             <button type="submit" class="purchase-button">
                 購入する
             </button>
-
         </form>
 
     <% } %>
 
 </div>
-
-			</div>
-
-		</div>
  <!-- メニューページへ戻る -->
         <div class="back-link">
 

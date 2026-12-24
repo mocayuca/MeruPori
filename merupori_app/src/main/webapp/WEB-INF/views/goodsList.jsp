@@ -211,18 +211,9 @@ boolean isMyGoods = userid != null
         && userid.equals(goods.getUserid());
 %>
 
-<% if (!isMyGoods) { %>
-  <!-- 他人の商品：クリック可能 -->
-    <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
-       class="product-card-link">
-
-<% } else { %>
-
-    <!-- 自分の商品：クリック無効 -->
-    <div class="product-card-link">
-
-<% } %>
-                <!-- 商品画像 -->
+<!-- 自分の商品も他人の商品もクリック可能 -->
+<a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
+   class="product-card-link">        <!-- 商品画像 -->
                 <div class="product-image">
 
                     <% if (goods.getImageData() != null) { %>
@@ -325,15 +316,8 @@ boolean isMyGoods = userid != null
 
                 </div>
 
-            <% if (!isMyGoods) { %>
-
     </a>
 
-<% } else { %>
-
-    </div>
-
-<% } %>
 
             <!-- 編集・削除ボタン -->
             <% if (userid != null

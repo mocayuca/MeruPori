@@ -21,26 +21,64 @@
 <html lang="ja">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>買い物かご</title>
+    <title>Merpori | 商品詳細</title>
 
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
+    <!-- Google Fonts：Kaisei Opti -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti&display=swap" rel="stylesheet">
 
-<!-- 共通CSS -->
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <!-- 共通CSS -->
+    <link rel="stylesheet"
+        href="${pageContext.request.contextPath}/css/style.css">
+
 </head>
+
+<body>
+
+	<!-- 背景 -->
+	<div class="background-layer bg-dark"></div>
+	<div class="background-layer bg-light"></div>
+
+	<!-- 共通ヘッダー -->
+	<header class="site-header">
+
+		<div class="header-inner">
+			<a href="<%=request.getContextPath()%>/MenuServlet" class="site-logo">
+				<img src="<%=request.getContextPath()%>/images/logo2.png"
+				alt="Merpori">
+			</a>
+			<nav class="header-nav">
+				<a href="<%=request.getContextPath()%>/MenuServlet">メニュー</a>
+
+			</nav>
+			<button class="theme-toggle" id="themeToggle" type="button"
+				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
+
+				<span aria-hidden="true">☀</span> <span class="toggle-divider"
+					aria-hidden="true">|</span> <span aria-hidden="true">☾</span>
+
+			</button>
+	</header>
+
 
 <body>
 	<main class="cart-container">
 		<h1>買い物かご</h1>
 
 		<% if (cartItems.isEmpty()) { %>
+		
+		<div class="empty-state">
+		<div class="empty-icon">🛒</div>
 			<p>買い物かごに商品はありません</p>
+			<p>
+            気になる商品を見つけたら、<br>
+            カートに入れてみてね。
+        </p>
+    </div>
 		<% } else { %>
 			<% for (Goods item : cartItems) {
 					if (item == null) {
@@ -146,5 +184,8 @@
 <%
 	}
 %>
+
+ <!-- JavaScript -->
+<script src="${pageContext.request.contextPath}/js/theme.js" defer></script>
 </body>
 </html>

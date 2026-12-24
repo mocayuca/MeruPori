@@ -141,42 +141,43 @@
 
         
         
-<form action="${pageContext.request.contextPath}/GoodsListServlet"
-      method="get">
+<!-- 並び替え -->
+<div class="sort-toolbar">
+    <form action="${pageContext.request.contextPath}/GoodsListServlet"
+          method="get"
+          class="sort-form">
 
-    <!-- すべての商品・自分の商品を維持 -->
-    <input type="hidden" name="mode" value="${mode}">
+        <input type="hidden" name="mode" value="${mode}">
 
-    <label for="sort">並び替え：</label>
+        <label for="sort">並び替え</label>
 
-    <select name="sort" id="sort"
-            onchange="this.form.submit()">
+        <select name="sort" id="sort"
+                onchange="this.form.submit()">
 
-        <option value="new"
-            ${sort == 'new' ? 'selected' : ''}>
-            新しい順
-        </option>
+            <option value="new"
+                ${sort == 'new' ? 'selected' : ''}>
+                新しい順
+            </option>
 
-        <option value="old"
-            ${sort == 'old' ? 'selected' : ''}>
-            古い順
-        </option>
+            <option value="old"
+                ${sort == 'old' ? 'selected' : ''}>
+                古い順
+            </option>
 
-        <option value="cheap"
-            ${sort == 'cheap' ? 'selected' : ''}>
-            値段の安い順
-        </option>
+            <option value="cheap"
+                ${sort == 'cheap' ? 'selected' : ''}>
+                値段の安い順
+            </option>
 
-        <option value="expensive"
-            ${sort == 'expensive' ? 'selected' : ''}>
-            値段の高い順
-        </option>
+            <option value="expensive"
+                ${sort == 'expensive' ? 'selected' : ''}>
+                値段の高い順
+            </option>
 
-    </select>
+        </select>
+    </form>
+</div>
 
-</form>
-        
-        
 <!-- 商品一覧 -->
 <section class="product-list">
 
@@ -204,10 +205,23 @@
 
         <!-- 商品カード -->
         <article class="product-card">
+        
+        <%
+boolean isMyGoods = userid != null
+        && userid.equals(goods.getUserid());
+%>
 
-            <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
-               class="product-card-link">
+<% if (!isMyGoods) { %>
+  <!-- 他人の商品：クリック可能 -->
+    <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
+       class="product-card-link">
 
+<% } else { %>
+
+    <!-- 自分の商品：クリック無効 -->
+    <div class="product-card-link">
+
+<% } %>
                 <!-- 商品画像 -->
                 <div class="product-image">
 
@@ -311,12 +325,27 @@
 
                 </div>
 
-            </a>
+            <% if (!isMyGoods) { %>
+
+    </a>
+
+<% } else { %>
+
+    </div>
+
+<% } %>
 
             <!-- 編集・削除ボタン -->
             <% if (userid != null
                     && userid.equals(goods.getUserid())
                     && goods.isStatus()) { %>
+                    
+                    <% if (isMyGoods) { %>
+    <div class="product-actions">
+
+  
+
+
 
                 <div class="product-actions">
 
@@ -343,7 +372,8 @@
                     </form>
 
                 </div>
-
+    </div>
+<% } %>
             <% } %>
 
         </article>

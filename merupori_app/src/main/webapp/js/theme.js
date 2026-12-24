@@ -179,3 +179,112 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+// ========================================
+// めるにゃのランダムメッセージ
+// ========================================
+document.addEventListener("DOMContentLoaded", function () {
+
+    const messageElement = document.getElementById("merunyanMessage");
+
+    // めるにゃがいるページだけ実行
+    if (!messageElement) {
+        return;
+    }
+	// 今の時間を取得（00:00 の形式に整える）
+			const now = new Date();
+			const hours = String(now.getHours()).padStart(2, '0');
+			const minutes = String(now.getMinutes()).padStart(2, '0');
+			const currentTime = hours + ":" + minutes;
+			
+    const userName = messageElement.dataset.username || "";
+
+    const messages = [
+       `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
+        `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
+        `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
+        `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
+        `おや？新しい商品があるみたい！<br>さっそく見に行ってみよう！`,
+        `森の市場へようこそ！<br>素敵な出会いがありますように♪`,
+        `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
+        `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
+        `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
+		`やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
+		`あまり、さわられると、くすぐったいよ、${userName} さん・・・`,
+		`なやんだら、カテゴリー検索がおすすめだよ！`,
+		`${userName} さんも、出品してみたら？`, 
+		`え？今の時間？<br>えっと～${currentTime}だよ！${userName} さん`
+    ];
+
+    const randomIndex = Math.floor(Math.random() * messages.length);
+
+    messageElement.innerHTML = messages[randomIndex];
+
+});
+
+
+
+// ========================================
+// めるにゃのランダムアニメーション
+// ========================================
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mascot = document.querySelector(".mascot-image");
+
+    if (!mascot) return;
+
+    // ランダムに選ぶ動き
+    const motions = [
+        "motion-jump",
+        "motion-sway",
+        "motion-tilt",
+        "motion-shake",
+        "motion-pop"
+    ];
+
+    let previousMotion = "";
+
+    function playRandomMotion() {
+
+        // 前回と同じ動きが連続しないようにする
+        const choices = motions.filter(
+            motion => motion !== previousMotion
+        );
+
+        const motion =
+            choices[Math.floor(Math.random() * choices.length)];
+
+        previousMotion = motion;
+
+        mascot.classList.remove(...motions);
+
+        // アニメーションを再実行
+        void mascot.offsetWidth;
+
+        mascot.classList.add(motion);
+
+        // 終了後にクラスを削除
+        mascot.addEventListener("animationend", function handler() {
+            mascot.classList.remove(motion);
+            mascot.removeEventListener("animationend", handler);
+        });
+    }
+
+    // 最初の動き
+    setTimeout(playRandomMotion, 1000);
+
+    // 4〜8秒ごとにランダムで動く
+    function scheduleNextMotion() {
+        const delay = 4000 + Math.random() * 4000;
+
+        setTimeout(function () {
+            playRandomMotion();
+            scheduleNextMotion();
+        }, delay);
+    }
+
+    scheduleNextMotion();
+
+});
+

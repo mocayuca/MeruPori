@@ -10,6 +10,15 @@ if (goods == null) {
 	response.sendError(404);
 	return;
 }
+
+String loginUserId = (String) session.getAttribute("userid");
+
+//自分が出品した商品か判定
+boolean isMyGoods = loginUserId != null
+     && loginUserId.equals(goods.getUserid());
+
+//エラー判定
+String purchaseError = request.getParameter("purchaseError");
 %>
 
 <!DOCTYPE html>
@@ -124,32 +133,50 @@ if (goods == null) {
 
 				<div class="purchase-actions">
 
-    <!-- カートに入れる -->
-    <form action="<%=request.getContextPath()%>/CartServlet"
-          method="post">
-          
-        <input type="hidden" name="action" value="add">
+    <%-- 購入エラーメッセージ --%>
+    <% if ("own".equals(purchaseError) || isMyGoods) { %>
 
-        <input type="hidden" name="goodsId"
-               value="<%=goods.getGoodsid()%>">
+        <p class="purchase-error">
+            出品した商品は購入できません。
+        </p>
 
-        <button type="submit" class="cart-button">
-            カートに入れる
-        </button>
-    </form>
+    <% } else if ("sold".equals(purchaseError) || !goods.isStatus()) { %>
 
-    <!-- 購入する -->
-    <form action="<%=request.getContextPath()%>/PurchaseServlet"
-          method="get">
-     
+        <p class="purchase-error">
+            この商品はすでに売り切れています。
+        </p>
 
-        <input type="hidden" name="goodsId"
-               value="<%=goods.getGoodsid()%>">
+    <% } else { %>
 
-        <button type="submit" class="purchase-button">
-            購入する
-        </button>
-    </form>
+        <!-- カートに入れる -->
+        <form action="<%=request.getContextPath()%>/CartServlet"
+              method="post">
+
+            <input type="hidden" name="action" value="add">
+
+            <input type="hidden" name="goodsId"
+                   value="<%=goods.getGoodsid()%>">
+
+            <button type="submit" class="cart-button">
+                カートに入れる
+            </button>
+
+        </form>
+
+        <!-- 購入する -->
+        <form action="<%=request.getContextPath()%>/PurchaseServlet"
+              method="get">
+
+            <input type="hidden" name="goodsId"
+                   value="<%=goods.getGoodsid()%>">
+
+            <button type="submit" class="purchase-button">
+                購入する
+            </button>
+
+        </form>
+
+    <% } %>
 
 </div>
 

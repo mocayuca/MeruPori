@@ -1,5 +1,4 @@
 
-
 /*======================================
     ダークモード・ライトモード切替
 ======================================*/
@@ -181,7 +180,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-
 // ========================================
 // めるにゃのランダムメッセージ
 // ========================================
@@ -198,27 +196,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const userName = messageElement.dataset.username || "";
 
-    // メッセージ一覧
-    const messages = [
-        `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
-        `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
-        `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
-        `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
-        `おや？新しい商品があるみたい！<br>さっそく見に行ってみよう！`,
-        `森の市場へようこそ！<br>素敵な出会いがありますように♪`,
-        `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
-        `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
-        `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
-        `あまり、さわられると、くすぐったいよ、${userName} さん・・・`,
-        `なやんだら、カテゴリー検索がおすすめだよ！`,
-        `${userName} さんも、出品してみたら？`
-    ];
-
-    // 前回と違うメッセージを選ぶ
+    // 前回と同じメッセージが連続しないようにする
     let previousIndex = -1;
 
-    function showRandomMessage() {
+    // メッセージを更新する関数
+    function updateMerunyanMessage() {
 
+        // 現在時刻を取得
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const currentTime = hours + ":" + minutes;
+
+        // メッセージ一覧
+        const messages = [
+            `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
+            `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
+            `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
+            `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
+            `おや？新しい商品があるみたい！<br>さっそく見に行ってみよう！`,
+            `森の市場へようこそ！<br>素敵な出会いがありますように♪`,
+            `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
+            `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
+            `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
+            `あまりさわられると、くすぐったいよ～！<br>${userName} さん・・・`,
+            `なやんだら<br>カテゴリー検索がおすすめだよ！`,
+            `${userName} さんも、<br>出品してみたら？`,
+            `え？今の時間？<br>えっと～${currentTime}だよ！<br>${userName} さん`
+        ];
+
+        // 前回と違うメッセージを選ぶ
         let randomIndex;
 
         do {
@@ -230,21 +237,21 @@ document.addEventListener("DOMContentLoaded", function () {
         messageElement.innerHTML = messages[randomIndex];
     }
 
-    // ページを開いたときにも表示
-    showRandomMessage();
+    // ページ読み込み時に最初のメッセージを表示
+    updateMerunyanMessage();
 
     // めるにゃにカーソルを合わせたとき
     if (mascot) {
-        mascot.addEventListener("mouseenter", function () {
-            showRandomMessage();
-        });
+        mascot.addEventListener("mouseenter", updateMerunyanMessage);
     }
 
 });
 
+
 // ========================================
 // めるにゃのランダムアニメーション
 // ========================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const mascot = document.querySelector(".mascot-image");
@@ -286,6 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
             mascot.classList.remove(motion);
             mascot.removeEventListener("animationend", handler);
         });
+
     }
 
     // 最初の動き
@@ -293,15 +301,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 4〜8秒ごとにランダムで動く
     function scheduleNextMotion() {
+
         const delay = 4000 + Math.random() * 4000;
 
         setTimeout(function () {
+
             playRandomMotion();
             scheduleNextMotion();
+
         }, delay);
+
     }
 
     scheduleNextMotion();
 
 });
-

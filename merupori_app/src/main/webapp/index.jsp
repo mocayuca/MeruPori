@@ -100,9 +100,10 @@
 
 					<!-- エラーメッセージ -->
 					<%
-					String errorMsg = (String) request.getAttribute("errorMsg");
+					String errorMsg = (String) session.getAttribute("errorMsg");
 
 					if (errorMsg != null && !errorMsg.isEmpty()) {
+						session.removeAttribute("errorMsg");
 					%>
 					<p class="password-error" role="alert">
 						<%=errorMsg.replace("&", "&amp;")

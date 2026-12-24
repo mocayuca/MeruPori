@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -38,13 +37,9 @@ public class LoginServlet extends HttpServlet {
         if (name == null || name.trim().isEmpty()
                 || pass == null || pass.isEmpty()) {
 
-            request.setAttribute("errorMsg",
-                    "名前またはパスワードを入力してください。");
-
-         // メニュー画面へリダイレクト
-            response.sendRedirect(
-                request.getContextPath() + "/MenuServlet"
-            );
+        	 session.setAttribute("errorMsg", "名前またはパスワードを入力してください。");
+        	    response.sendRedirect(request.getContextPath() + "/index.jsp");
+        	    
             return;
         }
 
@@ -73,7 +68,7 @@ public class LoginServlet extends HttpServlet {
                         return;
                 }
             }
-
+            }
             // 管理者のログイン
             AdminDAO admindao = new AdminDAO();
             List<Admin> adminlist = admindao.select(name);
@@ -88,27 +83,17 @@ public class LoginServlet extends HttpServlet {
                         session.setAttribute("isAdmin", true);
                         session.setAttribute("loginUserName",ad.getAdminname());
 
-                        request.setAttribute("admin", ad);
-
-                        RequestDispatcher rd =
-                                request.getRequestDispatcher("/AdminServlet");
-
-                        rd.forward(request, response);
+                        response.sendRedirect(request.getContextPath() + "/AdminServlet");
                         return;
                     }
                 }
             }
 
             // ログイン失敗
-            request.setAttribute("errorMsg",
-                    "名前またはパスワードが間違っています。");
-
-            RequestDispatcher rd =
-                    request.getRequestDispatcher("/index.jsp");
-
-            rd.forward(request, response);
+            session.setAttribute("errorMsg", "名前またはパスワードが間違っています。");
+            response.sendRedirect(request.getContextPath() + "/index.jsp");
             return;
-            }
+            
 
         } catch (Exception e) {
             throw new ServletException("ログイン処理中にエラーが発生しました。", e);

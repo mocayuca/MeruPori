@@ -14,6 +14,7 @@
 
     boolean showAll = mode == null || "all".equals(mode);
     boolean showMine = "mine".equals(mode);
+    boolean showOthers = "others".equals(mode);
 %>
 
 <!DOCTYPE html>
@@ -113,6 +114,12 @@
                     自分の商品
 
                 </a>
+                
+                 <a
+        href="${pageContext.request.contextPath}/GoodsListServlet?mode=others"
+        class="<%= showOthers ? "active" : "" %>">
+        自分以外の商品
+                 </a>
 
             </div>
 

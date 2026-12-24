@@ -4,6 +4,7 @@ package merupori.app.controller;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -38,7 +39,7 @@ public class GoodsListServlet extends HttpServlet {
             // 表示モード取得
             String mode = request.getParameter("mode");
 
-            if (!"mine".equals(mode)) {
+            if (!"mine".equals(mode) && !"others".equals(mode)) {
                 mode = "all";
             }
 
@@ -51,13 +52,25 @@ public class GoodsListServlet extends HttpServlet {
 
             SGoodsDAO dao = new SGoodsDAO();
 
-            List<Goods> goodsList;
+            // 商品一覧取得（並び替え条件を維持）
+            List<Goods> goodsList = dao.getGoodsList(sort);
 
-            // 表示切り替え＋並び替え
+            // 表示モードによる絞り込み
             if ("mine".equals(mode)) {
-                goodsList = dao.getGoodsListByUserId(userid, sort);
-            } else {
-                goodsList = dao.getGoodsList(sort);
+
+                // 自分の商品だけ表示
+                goodsList = goodsList.stream()
+                    .filter(goods ->
+                        userid.equals(goods.getUserid()))
+                    .collect(Collectors.toList());
+
+            } else if ("others".equals(mode)) {
+
+                // 自分以外の商品だけ表示
+                goodsList = goodsList.stream()
+                    .filter(goods ->
+                        !userid.equals(goods.getUserid()))
+                    .collect(Collectors.toList());
             }
 
             // マスター情報取得
@@ -70,6 +83,7 @@ public class GoodsListServlet extends HttpServlet {
             List<Map<String, String>> deliveryList =
                 dao.getDeliveryList();
 
+            // JSPへデータを渡す
             request.setAttribute("goodsList", goodsList);
             request.setAttribute("categoryList", categoryList);
             request.setAttribute("conditionList", conditionList);

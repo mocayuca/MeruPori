@@ -187,39 +187,57 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("DOMContentLoaded", function () {
 
     const messageElement = document.getElementById("merunyanMessage");
+    const mascot = document.querySelector(".mascot-image");
 
     // めるにゃがいるページだけ実行
     if (!messageElement) {
         return;
     }
-	// 今の時間を取得（00:00 の形式に整える）
-			const now = new Date();
-			const hours = String(now.getHours()).padStart(2, '0');
-			const minutes = String(now.getMinutes()).padStart(2, '0');
-			const currentTime = hours + ":" + minutes;
-			
+
     const userName = messageElement.dataset.username || "";
+    let previousIndex = -1; // 前回表示したメッセージの番号を記憶
 
-    const messages = [
-       `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
-        `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
-        `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
-        `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
-        `おや？新しい商品があるみたい！<br>さっそく見に行ってみよう！`,
-        `森の市場へようこそ！<br>素敵な出会いがありますように♪`,
-        `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
-        `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
-        `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
-		`やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
-		`あまり、さわられると、くすぐったいよ、${userName} さん・・・`,
-		`なやんだら、カテゴリー検索がおすすめだよ！`,
-		`${userName} さんも、出品してみたら？`, 
-		`え？今の時間？<br>えっと～${currentTime}だよ！${userName} さん`
-    ];
+    // メッセージを更新する関数
+    function updateMerunyanMessage() {
+        // マウスが載るたびに最新の時間を取得（00:00 の形式に整える）
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const currentTime = hours + ":" + minutes;
 
-    const randomIndex = Math.floor(Math.random() * messages.length);
+        const messages = [
+            `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
+            `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
+            `お気に入りの一品は見つかった？<br>森の中を探検してみよう！`,
+            `こんにちは！<br>今日はどんな宝物に出会えるかな？`,
+            `おや？新しい商品があるみたい！<br>さっそく見に行ってみよう！`,
+            `森の市場へようこそ！<br>素敵な出会いがありますように♪`,
+            `お買い物も出品も大歓迎！<br>今日も楽しい一日にしようね！`,
+            `めるにゃだよ！<br>気になる商品は早めにチェックしてね！`,
+            `宝物探しのお手伝いは任せて！<br>今日もいっぱい楽しんでね！`,
+            `あまりさわられると、くすぐったいよ～！<br>${userName} さん・・・`,
+            `なやんだら<br>カテゴリー検索がおすすめだよ！`,
+            `${userName} さんも、<br>出品してみたら？`,
+            `え？今の時間？<br>えっと～${currentTime}だよ！<br>${userName} さん`
+        ];
 
-    messageElement.innerHTML = messages[randomIndex];
+        // 前回と同じメッセージが連続しないように抽選
+        let randomIndex;
+        do {
+            randomIndex = Math.floor(Math.random() * messages.length);
+        } while (randomIndex === previousIndex && messages.length > 1);
+
+        previousIndex = randomIndex;
+        messageElement.innerHTML = messages[randomIndex];
+    }
+
+    // 1. ページ読み込み時に最初のメッセージを表示
+    updateMerunyanMessage();
+
+    // 2. めるにゃの画像（.mascot-image）にマウスが載ったらメッセージを更新
+    if (mascot) {
+        mascot.addEventListener("mouseenter", updateMerunyanMessage);
+    }
 
 });
 

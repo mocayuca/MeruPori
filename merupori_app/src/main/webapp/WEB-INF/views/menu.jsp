@@ -212,8 +212,7 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 			</section>
 
 
-
-			<!-- おすすめ商品 -->
+<!-- おすすめ商品 -->
 <section class="recommend-section">
 
     <div class="section-heading">
@@ -223,15 +222,13 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
     </div>
 
     <div class="product-grid">
+    
 
         <%
         List<Goods> recommendList =
             (List<Goods>) request.getAttribute("recommendList");
 
-        // ログイン中のユーザーID
-        String userid = (String) session.getAttribute("userid");
-
-        boolean hasRecommend = false;
+        int displayCount = 0;
 
         if (recommendList != null && !recommendList.isEmpty()) {
 
@@ -242,25 +239,17 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
                     continue;
                 }
 
-                hasRecommend = true;
+                // 3商品表示したら終了
+                if (displayCount >= 3) {
+                    break;
+                }
 
-                // 自分の商品か判定
-                boolean isMyGoods = userid != null
-                    && userid.equals(goods.getUserid());
+                displayCount++;
         %>
 
-        <% if (!isMyGoods) { %>
-
-        <!-- 他人の商品：クリック可能 -->
+        <!-- 商品カード：自分の商品もクリック可能 -->
         <a href="<%=request.getContextPath()%>/GoodsDetailServlet?goodsid=<%=goods.getGoodsid()%>"
            class="product-card">
-
-        <% } else { %>
-
-        <!-- 自分の商品：クリック不可 -->
-        <div class="product-card">
-
-        <% } %>
 
             <div class="product-visual">
 
@@ -292,26 +281,23 @@ List<Category> categories = (List<Category>) request.getAttribute("categories");
 
             </div>
 
-        <% if (!isMyGoods) { %>
         </a>
-        <% } else { %>
-        </div>
-        <% } %>
 
         <%
             }
         }
 
-        if (!hasRecommend) {
+        if (displayCount == 0) {
         %>
 
-        <p>現在、おすすめできる商品はありません。</p>
+            <p>現在、おすすめできる商品はありません。</p>
 
         <%
         }
         %>
 
     </div>
+
 </section>
 			<!--  		<div class="more-link">
 					<a href="#">もっと商品を見る →</a>

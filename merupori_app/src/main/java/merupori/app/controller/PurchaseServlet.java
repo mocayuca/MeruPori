@@ -28,18 +28,33 @@ public class PurchaseServlet extends HttpServlet {
 	/**
 	 * 購入画面を表示する
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String goodsId = request.getParameter("goodsId");
-		if (goodsId == null || goodsId.isBlank()) {
-			goodsId = request.getParameter("goodsid");
-		}
-		
-		request.setAttribute("goodsId", goodsId);
-	
-		
-		request.getRequestDispatcher("/WEB-INF/views/purchase.jsp").forward(request, response);
-	}
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("userid") == null) {
+            response.sendRedirect(request.getContextPath() + "/index.jsp");
+            return;
+        }
+
+        String userId = (String) session.getAttribute("userid");
+
+        String goodsId = request.getParameter("goodsId");
+
+        if (goodsId == null || goodsId.isBlank()) {
+            goodsId = request.getParameter("goodsid");
+        }
+
+        if (!canPurchase(goodsId, userId, request, response)) {
+            return;
+        }
+
+        request.setAttribute("goodsId", goodsId);
+
+        request.getRequestDispatcher("/WEB-INF/views/purchase.jsp")
+               .forward(request, response);
+    }
 	/**
 	 * 購入確認画面への遷移
 	 */
@@ -89,6 +104,11 @@ public class PurchaseServlet extends HttpServlet {
 			request.setAttribute("goodsId", goodsId);
 			request.getRequestDispatcher("/WEB-INF/views/goods.jsp").forward(request, response);
 			return;
+		}
+		
+		// 自分の商品・売り切れ商品の購入を防止
+		if (!canPurchase(goodsId, userId, request, response)) {
+		    return;
 		}
 		
 		// 入力内容のチェック
@@ -161,7 +181,55 @@ public class PurchaseServlet extends HttpServlet {
 		
 		request.getRequestDispatcher("/WEB-INF/views/parchaseCheck.jsp").forward(request, response);	
 	}
+	/**
+	 * 自分の商品・売り切れ商品の購入を防止する
+	 */
+	private boolean canPurchase(
+	        String goodsId,
+	        String userId,
+	        HttpServletRequest request,
+	        HttpServletResponse response
+	) throws IOException, ServletException {
 
+	    if (goodsId == null || goodsId.isBlank()) {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "商品IDが指定されていません。");
+	        return false;
+	    }
+
+	    try {
+	        Goods goods = goodsDao.findById(goodsId);
+
+	        if (goods == null) {
+	            response.sendError(HttpServletResponse.SC_NOT_FOUND, "商品が見つかりません。");
+	            return false;
+	        }
+
+	        // 自分の商品なら購入できない
+	        if (userId.equals(goods.getUserid())) {
+	            response.sendRedirect(
+	                request.getContextPath()
+	                + "/GoodsDetailServlet?goodsid=" + goodsId
+	                + "&purchaseError=own"
+	            );
+	            return false;
+	        }
+
+	        // 売り切れ商品なら購入できない
+	        if (!goods.isStatus()) {
+	            response.sendRedirect(
+	                request.getContextPath()
+	                + "/GoodsDetailServlet?goodsid=" + goodsId
+	                + "&purchaseError=sold"
+	            );
+	            return false;
+	        }
+
+	        return true;
+
+	    } catch (Exception e) {
+	        throw new ServletException("商品情報の確認に失敗しました。", e);
+	    }
+	}
 		
 	}
 

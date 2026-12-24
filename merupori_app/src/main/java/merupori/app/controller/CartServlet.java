@@ -52,26 +52,24 @@ public class CartServlet extends HttpServlet {
 		String action = request.getParameter("action");
 		
 		try {
-			if("add".equals(action)) {
-				
-				String goodsId = request.getParameter("goodsId");
-				
-				if(goodsId == null || goodsId.isBlank()) {
-					response.sendError(
-							400, "商品IDが指定されていません");
-					return;
-				}
-				
-				Goods goods = goodsDao.findById(goodsId);
-		
-				if(goods == null || !goods.isStatus()) {
-				response.sendError(
-					400, "商品が見つからないか、既に売約済みです");
-				return;
-				}
-				
-				Map<String, Goods> cart = getOrCreateCart(session);
-				cart.put(goodsId, goods);
+			if ("add".equals(action)) {
+			    String goodsId = request.getParameter("goodsId");
+
+			    if (goodsId == null || goodsId.isBlank()) {
+			        session.setAttribute("cartError", "商品IDが指定されていません。");
+			        response.sendRedirect(request.getContextPath() + "/CartServlet");
+			        return;
+			    }
+
+			    Goods goods = goodsDao.findById(goodsId);
+			    if (goods == null || !goods.isStatus()) {
+			        session.setAttribute("cartError", "この商品は、既に売約済みです。");
+			        response.sendRedirect(request.getContextPath() + "/CartServlet");
+			        return;
+			    }
+
+			    Map<String, Goods> cart = getOrCreateCart(session);
+			    cart.put(goodsId, goods);
 				
 			}else if ("remove".equals(action)) {
 				String goodsId = request.getParameter("goodsId");

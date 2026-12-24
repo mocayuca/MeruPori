@@ -130,5 +130,21 @@
 			</a>
 		</div>
 	</main>
+	
+<%
+	String cartError = (String) session.getAttribute("cartError");
+	if (cartError != null) {
+		session.removeAttribute("cartError");
+		String jsMsg = cartError.replace("\\", "\\\\")
+				.replace("'", "\\'")
+				.replace("\r", "")
+				.replace("\n", "\\n");
+%>
+<script>
+	alert('<%= jsMsg %>');
+</script>
+<%
+	}
+%>
 </body>
 </html>

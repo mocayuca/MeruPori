@@ -228,7 +228,49 @@ public class SGoodsDAO {
 
         return getGoodsListByUserId(userid, "new");
     }
+    
+ // ほかの人が出品した商品だけ取得（並び替え対応）
+    public List<Goods> getGoodsListByOtherUsers(
+            String userid, String sort) throws SQLException {
 
+        List<Goods> list = new ArrayList<>();
+
+        String orderBy = getOrderBy(sort);
+
+        String sql =
+            "SELECT g.*, "
+            + "c.category_name, "
+            + "co.condition_name, "
+            + "d.delivery_name, "
+            + "u.user_name "
+            + "FROM goods g "
+            + "LEFT JOIN categories c "
+            + "ON g.category_id = c.category_id "
+            + "LEFT JOIN conditions co "
+            + "ON g.condition_id = co.condition_id "
+            + "LEFT JOIN deliveries d "
+            + "ON g.delivery_id = d.delivery_id "
+            + "LEFT JOIN users u "
+            + "ON g.user_id = u.user_id "
+            + "WHERE g.user_id != ? "
+            + "ORDER BY g.status DESC, " + orderBy;
+
+        try (Connection con = DbConnection.open();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, userid);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+                    list.add(mapGoods(rs));
+                }
+            }
+        }
+
+        return list;
+    }
+    
     // 商品IDから取得
     public Goods getGoodsById(String goodsid) throws SQLException {
 

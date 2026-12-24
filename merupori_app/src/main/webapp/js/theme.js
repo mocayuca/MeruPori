@@ -1,5 +1,4 @@
 
-
 /*======================================
     ダークモード・ライトモード切替
 ======================================*/
@@ -184,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ========================================
 // めるにゃのランダムメッセージ
 // ========================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const messageElement = document.getElementById("merunyanMessage");
@@ -195,16 +195,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const userName = messageElement.dataset.username || "";
-    let previousIndex = -1; // 前回表示したメッセージの番号を記憶
+
+    // 前回と同じメッセージが連続しないようにする
+    let previousIndex = -1;
 
     // メッセージを更新する関数
     function updateMerunyanMessage() {
-        // マウスが載るたびに最新の時間を取得（00:00 の形式に整える）
+
+        // 現在時刻を取得
         const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
         const currentTime = hours + ":" + minutes;
 
+        // メッセージ一覧
         const messages = [
             `やあ！${userName} さん！<br>森の市場へようこそ。<br>素敵な宝物を探してみてね！`,
             `今日も森はにぎやかだよ！<br>新しい宝物が届いているかも？`,
@@ -221,20 +225,22 @@ document.addEventListener("DOMContentLoaded", function () {
             `え？今の時間？<br>えっと～${currentTime}だよ！<br>${userName} さん`
         ];
 
-        // 前回と同じメッセージが連続しないように抽選
+        // 前回と違うメッセージを選ぶ
         let randomIndex;
+
         do {
             randomIndex = Math.floor(Math.random() * messages.length);
-        } while (randomIndex === previousIndex && messages.length > 1);
+        } while (messages.length > 1 && randomIndex === previousIndex);
 
         previousIndex = randomIndex;
+
         messageElement.innerHTML = messages[randomIndex];
     }
 
-    // 1. ページ読み込み時に最初のメッセージを表示
+    // ページ読み込み時に最初のメッセージを表示
     updateMerunyanMessage();
 
-    // 2. めるにゃの画像（.mascot-image）にマウスが載ったらメッセージを更新
+    // めるにゃにカーソルを合わせたとき
     if (mascot) {
         mascot.addEventListener("mouseenter", updateMerunyanMessage);
     }
@@ -242,10 +248,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-
 // ========================================
 // めるにゃのランダムアニメーション
 // ========================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const mascot = document.querySelector(".mascot-image");
@@ -287,6 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
             mascot.classList.remove(motion);
             mascot.removeEventListener("animationend", handler);
         });
+
     }
 
     // 最初の動き
@@ -294,15 +301,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 4〜8秒ごとにランダムで動く
     function scheduleNextMotion() {
+
         const delay = 4000 + Math.random() * 4000;
 
         setTimeout(function () {
+
             playRandomMotion();
             scheduleNextMotion();
+
         }, delay);
+
     }
 
     scheduleNextMotion();
 
 });
-

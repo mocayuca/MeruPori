@@ -35,20 +35,18 @@ public class MenuServlet extends HttpServlet {
         showMenu(request, response);
     }
 
-    // カテゴリ一覧を取得してメニュー画面に渡す
+    // カテゴリ一覧とおすすめ商品を取得してメニュー画面に渡す
     private void showMenu(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         try {
-            // カテゴリ一覧情報
+            // カテゴリ一覧情報を取得
             CategoryDAO dao = new CategoryDAO();
             List<Category> categories = dao.all();
 
-           
-            // JSPに渡す
             request.setAttribute("categories", categories);
-            
-         // 登録済み商品をすべて取得
+
+            // 登録済み商品をすべて取得
             GoodsDao goodsDao = new GoodsDao();
             List<Goods> goodsList = goodsDao.selectAllWithNames();
 
@@ -61,22 +59,23 @@ public class MenuServlet extends HttpServlet {
                 }
             }
 
-            // 販売中の商品数を確認
-            System.out.println("全商品数：" + goodsList.size());
-            System.out.println("販売中の商品数：" + recommendList.size());
-
-            // ランダムに並び替え
+            // 販売中の商品をランダムに並び替える
             Collections.shuffle(recommendList);
 
-            // 最大3件にする
+            // おすすめ商品は最大3件
             if (recommendList.size() > 3) {
                 recommendList = new ArrayList<>(
                     recommendList.subList(0, 3)
                 );
             }
 
+            // 確認用ログ
+            System.out.println("全商品数：" + goodsList.size());
+            System.out.println("販売中の商品数：" + 
+                goodsList.stream().filter(Goods::isStatus).count());
             System.out.println("おすすめ表示件数：" + recommendList.size());
 
+            // JSPにおすすめ商品を渡す
             request.setAttribute("recommendList", recommendList);
 
             // メニューページを表示
@@ -87,6 +86,5 @@ public class MenuServlet extends HttpServlet {
             throw new ServletException(e);
         }
     }
-    
-    
 }
+

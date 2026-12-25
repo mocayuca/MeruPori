@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -44,9 +44,10 @@
 		<!-- ヘッダー -->
 		<header class="site-header">
 
-			<a href="${pageContext.request.contextPath}/MenuServlet" class="site-logo">
-				<img src="${pageContext.request.contextPath}/images/logo2.png"
-					alt="Merpori">
+			<a href="${pageContext.request.contextPath}/MenuServlet"
+				class="site-logo"> <img
+				src="${pageContext.request.contextPath}/images/logo2.png"
+				alt="Merpori">
 			</a>
 
 			<!-- ログイン中のユーザー名 -->
@@ -70,13 +71,13 @@
 				%>
 			</nav>
 
-			<button type="button" id="bgmToggle" class="bgm-toggle">♫ OFF</button>
+			<button type="button" id="bgmToggle" class="bgm-toggle">♫
+				OFF</button>
 
 			<button class="theme-toggle" id="themeToggle" type="button"
 				aria-label="ライトモードとダークモードを切り替える" title="テーマ切り替え">
-				<span aria-hidden="true">☀</span>
-				<span class="toggle-divider" aria-hidden="true">|</span>
-				<span aria-hidden="true">☾</span>
+				<span aria-hidden="true">☀</span> <span class="toggle-divider"
+					aria-hidden="true">|</span> <span aria-hidden="true">☾</span>
 			</button>
 
 		</header>
@@ -93,63 +94,110 @@
 							alt="MeruPoriの森の案内人" class="mascot-image">
 					</button>
 
+
 					<div class="mascot-bubble">
-						<p id="merunyanMessage" data-username="${sessionScope.loginUserName}">
-							ここでは<br>
-							${sessionScope.loginUserName} さんの情報が<br>
-							確認できるよ<br>
-							<span class="mascot-hint">✧ クリックで占い ✧</span>
-						</p>
+						<p id="merunyanMessage" data-username="${userName}">
+							<!-- めるにゃふきだし -->
 					</div>
+
 				</div>
 
 				<p class="mascot-name">森の案内人 ✧ めるにゃ</p>
 			</div>
 
+
 			<!-- ユーザー情報 -->
 			<div class="mypage-user-card">
 				<div class="mypage-user-info">
+
 					<p class="mypage-label">ユーザー名</p>
 					<p class="mypage-value">${userName}</p>
 
 					<p class="mypage-label">パスワード</p>
-					<p class="mypage-value">${userPass}</p>
+
+					<div class="password-display">
+						<span class="mypage-value">••••••••</span>
+
+						<button type="button" id="passwordToggle" class="password-toggle">
+							パスワードを変更</button>
+					</div>
+
+					<!-- 変更結果メッセージ -->
+					<p class="password-message">${passwordChangeMessage}</p>
+
+					<!-- パスワード変更フォーム -->
+					<div id="passwordFormArea" class="password-form-area" hidden>
+
+
+						<form
+							action="${pageContext.request.contextPath}/PasswordChangeServlet"
+							method="post" class="password-form">
+
+
+							<label for="currentPassword">現在のパスワード</label>
+							<div class="password-input-wrap">
+								<input type="password" id="currentPassword"
+									name="currentPassword" autocomplete="current-password" required>
+								<button type="button" class="password-toggle"
+									data-password-target="currentPassword" 
+									aria-label="パスワードを表示">👁</button>
+							</div>
+
+							<label for="newPassword">新しいパスワード</label>
+							<div class="password-input-wrap">
+								<input type="password" id="newPassword" name="newPassword"
+									autocomplete="new-password" required>
+								<button type="button" class="password-toggle"
+									data-password-target="newPassword" aria-label="パスワードを表示">👁</button>
+							</div>
+
+							<label for="confirmPassword">新しいパスワード（確認）</label>
+							<div class="password-input-wrap">
+								<input type="password" id="confirmPassword"
+									name="confirmPassword" autocomplete="new-password" required>
+								<button type="button" class="password-toggle"
+									data-password-target="confirmPassword" aria-label="パスワードを表示">👁</button>
+							</div>
+
+							<div class="password-form-buttons">
+								<button type="submit" class="password-submit">変更する</button>
+
+								<button type="button" id="passwordCancel"
+									class="password-cancel">キャンセル</button>
+							</div>
+
+						</form>
+					</div>
+
 				</div>
 			</div>
-
 		</div>
 
+
+
 		<div class="menu-divider">
+
+			<span class="divider-line"></span> <span class="divider-decoration">❧</span>
 			<span class="divider-line"></span>
-			<span class="divider-decoration">❧</span>
-			<span class="divider-line"></span>
+
 		</div>
 
 		<!-- マイメニュー -->
 		<div class="mypage-menu">
 
 			<a href="${pageContext.request.contextPath}/BuyServlet"
-				class="mypage-menu-card">
-				<span class="mypage-menu-icon">
+				class="mypage-menu-card"> <span class="mypage-menu-icon">
 					<i class="fa-solid fa-clock-rotate-left"></i>
-				</span>
-				<span class="mypage-menu-title">購入履歴</span>
-				<span class="mypage-menu-description">
-					これまでに購入した商品を確認できます
-				</span>
-				<span class="mypage-menu-arrow">→</span>
-			</a>
-
-			<a href="${pageContext.request.contextPath}/GoodsListServlet?mode=mine"
-				class="mypage-menu-card">
-				<span class="mypage-menu-icon">
+			</span> <span class="mypage-menu-title">購入履歴</span> <span
+				class="mypage-menu-description"> これまでに購入した商品を確認できます </span> <span
+				class="mypage-menu-arrow">→</span>
+			</a> <a
+				href="${pageContext.request.contextPath}/GoodsListServlet?mode=mine"
+				class="mypage-menu-card"> <span class="mypage-menu-icon">
 					<i class="fa-solid fa-store"></i>
-				</span>
-				<span class="mypage-menu-title">出品一覧</span>
-				<span class="mypage-menu-description">
-					自分が出品した商品を確認できます
-				</span>
-				<span class="mypage-menu-arrow">→</span>
+			</span> <span class="mypage-menu-title">出品一覧</span> <span
+				class="mypage-menu-description"> 自分が出品した商品を確認できます </span> <span
+				class="mypage-menu-arrow">→</span>
 			</a>
 
 		</div>
@@ -170,8 +218,7 @@
 			</div>
 			<h2>森を離れますか？</h2>
 			<p>
-				秘密の市場からログアウトします。<br>
-				またのお越しをお待ちしております。
+				秘密の市場からログアウトします。<br> またのお越しをお待ちしております。
 			</p>
 			<div class="logout-modal-buttons">
 				<button type="button" id="cancelLogout">キャンセル</button>
@@ -211,8 +258,7 @@
 
 			<div class="tarot-actions">
 				<button type="button" class="tarot-retry" id="retryTarotBtn" hidden>
-					もう一度引く
-				</button>
+					もう一度引く</button>
 			</div>
 		</div>
 	</div>

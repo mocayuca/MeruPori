@@ -4428,3 +4428,431 @@ html[data-theme="light"] .sort-form select option {
         width: 100%;
     }
 }
+/* ========================================
+   パスワード変更
+======================================== */
+
+.password-display {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.password-toggle,
+.password-submit,
+.password-cancel {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.password-toggle {
+    padding: 8px 16px;
+    border: 1px solid rgba(190, 160, 110, 0.7);
+    border-radius: 20px;
+    background: rgba(120, 90, 55, 0.15);
+    color: inherit;
+    font-size: 0.85rem;
+}
+
+.password-toggle:hover {
+    background: rgba(190, 160, 110, 0.25);
+    transform: translateY(-2px);
+}
+
+.password-form-area {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid rgba(190, 160, 110, 0.5);
+    border-radius: 12px;
+    background: rgba(80, 65, 50, 0.12);
+}
+
+.password-form-area[hidden] {
+    display: none;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.password-form label {
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+.password-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid rgba(190, 160, 110, 0.6);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: inherit;
+    font-family: inherit;
+}
+
+.password-form input:focus {
+    outline: none;
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 2px rgba(201, 166, 107, 0.2);
+}
+
+.password-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.password-submit,
+.password-cancel {
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.password-submit {
+    border: 1px solid #b99a65;
+    background: #9a7948;
+    color: #fff;
+}
+
+.password-submit:hover {
+    background: #806139;
+}
+
+.password-cancel {
+    border: 1px solid rgba(190, 160, 110, 0.7);
+    background: transparent;
+    color: inherit;
+}
+
+.password-cancel:hover {
+    background: rgba(190, 160, 110, 0.2);
+}
+
+.password-message {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: inherit;
+}
+
+
+
+/* ========================================
+   マイページ表示崩れ修正
+======================================== */
+
+/* マイページ全体の横幅を確保 */
+.mypage-section {
+    width: min(94%, 1300px);
+    max-width: 1300px;
+}
+
+/* めるにゃとユーザー情報 */
+.mypage-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+/* めるにゃの幅を維持 */
+.mypage-profile .mascot-card {
+    flex: 0 0 250px;
+    width: 250px;
+    min-width: 0;
+}
+
+/* ユーザー情報カードが細くならないようにする */
+.mypage-profile .mypage-user-card {
+    display: block;
+
+    flex: 0 1 420px;
+    width: 100%;
+    min-width: 320px;
+    max-width: 420px;
+
+    margin: 0;
+    padding: 30px;
+}
+
+/* ユーザー情報欄 */
+.mypage-profile .mypage-user-info {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ユーザー名・パスワードのラベル */
+.mypage-profile .mypage-label {
+    white-space: nowrap;
+    word-break: keep-all;
+}
+
+/* ユーザー名などの表示 */
+.mypage-profile .mypage-value {
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* パスワード表示部分 */
+.password-display {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+/* パスワード変更ボタン */
+.password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    padding: 9px 18px;
+    line-height: 1.5;
+}
+
+/* パスワード変更フォーム */
+.password-form-area {
+    width: 100%;
+    min-width: 0;
+}
+
+.password-form {
+    width: 100%;
+}
+
+.password-form input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* ボタン */
+.password-form-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.password-submit,
+.password-cancel {
+    width: auto;
+    min-width: 100px;
+    white-space: nowrap;
+}
+
+/* スマホ対応 */
+@media screen and (max-width: 700px) {
+
+    .mypage-section {
+        width: 92%;
+    }
+
+    .mypage-profile {
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+    }
+
+    .mypage-profile .mascot-card {
+        flex: none;
+        width: 100%;
+    }
+
+    .mypage-profile .mypage-user-card {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+        max-width: 420px;
+        padding: 25px 20px;
+    }
+
+    .password-display {
+        justify-content: center;
+    }
+
+    .password-toggle {
+        max-width: 100%;
+    }
+}
+
+
+/* ========================================
+   パスワード変更：エラーメッセージ
+======================================== */
+
+.password-message {
+    margin-top: 12px;
+    color: #ff7777;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+/* ライトモード */
+html[data-theme="light"] .password-message {
+    color: #c62828;
+}
+
+
+/* ========================================
+   マイページ専用：めるにゃ吹き出し
+======================================== */
+
+/* 吹き出しをキャラクターの左側へ */
+.mypage-profile .mascot-bubble {
+    left: auto;
+    right: calc(100% + 25px);
+    top: 20%;
+
+    width: 250px;
+    min-height: 110px;
+    box-sizing: border-box;
+
+    transform: translateY(8px) scale(0.95);
+}
+
+/* 吹き出しのしっぽを右向きにする */
+.mypage-profile .mascot-bubble::before {
+    left: auto;
+    right: -9px;
+
+    transform: rotate(225deg);
+}
+
+/* ホバー時 */
+.mypage-profile .mascot-container:hover .mascot-bubble,
+.mypage-profile .mascot-container:focus-within .mascot-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* スマホではキャラクターの上に表示 */
+@media screen and (max-width: 768px) {
+    .mypage-profile .mascot-bubble {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: calc(100% + 15px);
+
+        transform: translateX(-50%) translateY(8px) scale(0.95);
+    }
+
+    .mypage-profile .mascot-bubble::before {
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: -9px;
+
+        transform: translateX(-50%) rotate(-45deg);
+    }
+
+    .mypage-profile .mascot-container:hover .mascot-bubble,
+    .mypage-profile .mascot-container:focus-within .mascot-bubble {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+
+
+/* ========================================
+   マイページ：めるにゃの吹き出し常時表示
+======================================== */
+
+.mypage-profile .mascot-bubble {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none;
+
+    transform: translateY(0) scale(1) !important;
+}
+
+/* スマホでも常時表示 */
+@media screen and (max-width: 768px) {
+    .mypage-profile .mascot-bubble {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateX(-50%) translateY(0) scale(1) !important;
+    }
+}
+
+
+/* パスワード入力欄と表示ボタン */
+.password-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.password-input-wrap input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-eye {
+    flex: 0 0 42px;
+    height: 42px;
+    border: 1px solid rgba(190, 160, 110, 0.7);
+    border-radius: 8px;
+    background: rgba(120, 90, 55, 0.15);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.password-eye:hover {
+    background: rgba(190, 160, 110, 0.3);
+}
+
+/* ========================================
+   パスワード入力欄・表示切り替えボタン
+======================================== */
+
+.password-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.password-input-wrap input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-input-wrap .password-toggle {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(190, 160, 110, 0.7);
+    border-radius: 8px;
+    background: rgba(120, 90, 55, 0.15);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.password-input-wrap .password-toggle:hover {
+    background: rgba(190, 160, 110, 0.3);
+}

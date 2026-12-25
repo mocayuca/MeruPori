@@ -1,4 +1,3 @@
-
 package merupori.app.controller;
 
 import java.io.IOException;
@@ -37,11 +36,16 @@ public class MyPageServlet extends HttpServlet {
 
         request.setAttribute(
             "userName", session.getAttribute("loginUserName"));
-        
+
+        // パスワード変更結果を取得
+        String passwordChangeMessage =
+                (String) session.getAttribute("passwordChangeMessage");
+
         request.setAttribute(
-                "userPass", session.getAttribute("loginUserPass"));
-        
-        
+                "passwordChangeMessage", passwordChangeMessage);
+
+        session.removeAttribute("passwordChangeMessage");
+
         request.getRequestDispatcher(
             "/WEB-INF/views/mypage.jsp"
         ).forward(request, response);

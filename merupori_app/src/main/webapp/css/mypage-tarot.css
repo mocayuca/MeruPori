@@ -1,0 +1,137 @@
+.mascot-trigger {
+	position: relative;
+	z-index: 2;
+	background: transparent;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	border-radius: 16px;
+	transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.mascot-trigger:hover {
+	transform: translateY(-3px) scale(1.02);
+	filter: drop-shadow(0 0 10px rgba(255, 220, 170, 0.45));
+}
+
+.mascot-hint {
+	display: inline-block;
+	margin-top: 4px;
+	font-size: 0.8em;
+	opacity: 0.85;
+}
+
+.tarot-modal {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	background: rgba(10, 10, 18, 0.72);
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.tarot-modal.is-open {
+	display: flex;
+}
+
+.tarot-modal-content {
+	position: relative;
+	width: min(460px, 100%);
+	padding: 28px 22px 24px;
+	border-radius: 16px;
+	background: #1b1926;
+	color: #f5efe6;
+	border: 1px solid rgba(235, 206, 156, 0.45);
+	box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+	text-align: center;
+}
+
+.tarot-close {
+	position: absolute;
+	top: 10px;
+	right: 12px;
+	background: transparent;
+	border: none;
+	color: #f5efe6;
+	font-size: 1.5rem;
+	cursor: pointer;
+}
+
+.tarot-subtitle {
+	margin: 0 0 4px;
+	font-size: 0.85rem;
+	color: #e2be82;
+}
+
+.tarot-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin: 20px 0;
+}
+
+.tarot-card {
+	height: 132px;
+	border-radius: 12px;
+	border: 1px solid rgba(235, 206, 156, 0.6);
+	background: linear-gradient(160deg, #2d2640, #161321);
+	color: #f3d59b;
+	font-size: 2rem;
+	cursor: pointer;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarot-card:hover:not(:disabled) {
+	transform: translateY(-6px);
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tarot-card.is-selected {
+	background: linear-gradient(160deg, #4b382a, #261c19);
+	border-color: #ffd98e;
+	transform: translateY(-4px);
+}
+
+.tarot-card:disabled {
+	cursor: default;
+	opacity: 0.75;
+}
+
+.tarot-result {
+	padding: 14px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.05);
+	margin-bottom: 14px;
+}
+
+.tarot-result-name {
+	font-weight: bold;
+	color: #ffd98e;
+	margin: 0 0 4px;
+}
+
+.tarot-result-rank {
+	font-size: 1.15rem;
+	margin: 0 0 8px;
+}
+
+.tarot-result-message,
+.tarot-result-item {
+	margin: 4px 0;
+	font-size: 0.92rem;
+}
+
+.tarot-retry {
+	padding: 8px 18px;
+	border-radius: 999px;
+	border: 1px solid #e2be82;
+	background: transparent;
+	color: #ffd98e;
+	cursor: pointer;
+}
+
+.tarot-retry:hover {
+	background: rgba(226, 190, 130, 0.16);
+}

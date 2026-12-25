@@ -195,6 +195,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const userName = messageElement.dataset.username || "";
+	
+
+	// マイページでは固定メッセージを表示
+	const isMyPage = document.querySelector(".mypage-profile");
+
+	if (isMyPage) {
+	    messageElement.innerHTML = `
+	        ようこそ、秘密の市場へ ✧<br>
+	        ここでは ${userName} さんの情報を<br>
+	        確認できるよ！<br>
+	        <span class="mascot-hint">✧ めるにゃクリックで占い ✧</span>
+	    `;
+	    return;
+	}
+
 
     // 前回と同じメッセージが連続しないようにする
     let previousIndex = -1;
@@ -315,5 +330,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     scheduleNextMotion();
+
+});
+
+
+/* パスワード変更画面*/
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const toggleButton = document.getElementById("passwordToggle");
+    const formArea = document.getElementById("passwordFormArea");
+    const cancelButton = document.getElementById("passwordCancel");
+    const passwordForm = document.querySelector(".password-form");
+
+    if (!toggleButton || !formArea || !cancelButton) {
+        return;
+    }
+
+    // フォームの開閉
+    toggleButton.addEventListener("click", () => {
+
+        const isHidden = formArea.hidden;
+
+        formArea.hidden = !isHidden;
+
+        toggleButton.textContent = isHidden
+            ? "閉じる"
+            : "パスワードを変更";
+
+        toggleButton.setAttribute("aria-expanded", String(isHidden));
+    });
+
+    // キャンセル
+    cancelButton.addEventListener("click", () => {
+
+        formArea.hidden = true;
+
+        toggleButton.textContent = "パスワードを変更";
+        toggleButton.setAttribute("aria-expanded", "false");
+
+        if (passwordForm) {
+            passwordForm.reset();
+        }
+    });
 
 });

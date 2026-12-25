@@ -120,6 +120,31 @@ public class UserDAO {
 		}
 	}
 
+	// パスワード変更
+	public boolean changePassword(
+	        String userId,
+	        String currentPassword,
+	        String newPassword) throws Exception {
+
+	    try (Connection connection = DbConnection.open()) {
+
+	        String sql = "UPDATE users "
+	                   + "SET user_pass = ? "
+	                   + "WHERE user_id = ? AND user_pass = ?";
+
+	        try (PreparedStatement statement =
+	                connection.prepareStatement(sql)) {
+
+	            statement.setString(1, newPassword);
+	            statement.setString(2, userId);
+	            statement.setString(3, currentPassword);
+
+	            int result = statement.executeUpdate();
+
+	            return result == 1;
+	        }
+	    }
+	}
 	
 	
 }

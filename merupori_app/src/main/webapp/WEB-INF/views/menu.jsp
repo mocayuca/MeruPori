@@ -208,8 +208,7 @@ int displayCount = 0;
                     <div class="mascot-container">
 
                         <button type="button" id="tarotTrigger" class="mascot-trigger"
-                            aria-label="めるにゃと今日のタロット占いをする"
-                            title="クリックして運勢を占う">
+                            aria-label="めるにゃと今日のタロット占いをする">
                             <img
                                 src="<%=request.getContextPath()%>/images/マスコット02.png"
                                 alt="MeruPoriの森の案内人"

@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 
@@ -31,6 +30,8 @@ int displayCount = 0;
 
 <link rel="stylesheet"
     href="${pageContext.request.contextPath}/css/style.css">
+<link rel="stylesheet"
+    href="${pageContext.request.contextPath}/css/mypage-tarot.css">
 
 <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -206,10 +207,14 @@ int displayCount = 0;
 
                     <div class="mascot-container">
 
-                        <img
-                            src="<%=request.getContextPath()%>/images/マスコット02.png"
-                            alt="MeruPoriの森の案内人"
-                            class="mascot-image">
+                        <button type="button" id="tarotTrigger" class="mascot-trigger"
+                            aria-label="めるにゃと今日のタロット占いをする"
+                            title="クリックして運勢を占う">
+                            <img
+                                src="<%=request.getContextPath()%>/images/マスコット02.png"
+                                alt="MeruPoriの森の案内人"
+                                class="mascot-image">
+                        </button>
 
                         <div class="mascot-bubble">
 
@@ -218,7 +223,8 @@ int displayCount = 0;
 
                                 やあ！${sessionScope.loginUserName} さん！<br>
                                 森の市場へようこそ。<br>
-                                素敵な宝物を探してみてね！
+                                素敵な宝物を探してみてね！<br>
+                                <span class="mascot-hint">✧ クリックで占い ✧</span>
 
                             </p>
 
@@ -424,9 +430,47 @@ int displayCount = 0;
 
     </div>
 
+    <!-- めるにゃのタロット占いモーダル -->
+    <div class="tarot-modal" id="tarotModal" aria-hidden="true">
+        <div class="tarot-modal-content" role="dialog" aria-modal="true"
+            aria-labelledby="tarotTitle">
+            <button type="button" class="tarot-close" id="closeTarotModal"
+                aria-label="閉じる">×</button>
+
+            <p class="tarot-subtitle">✧ めるにゃの秘密のタロット ✧</p>
+            <h2 id="tarotTitle">今日の運勢を1枚選んでね</h2>
+
+            <div class="tarot-cards" id="tarotCards">
+                <button type="button" class="tarot-card" data-index="0">
+                    <span class="tarot-card-back">☽</span>
+                </button>
+                <button type="button" class="tarot-card" data-index="1">
+                    <span class="tarot-card-back">✧</span>
+                </button>
+                <button type="button" class="tarot-card" data-index="2">
+                    <span class="tarot-card-back">♡</span>
+                </button>
+            </div>
+
+            <div class="tarot-result" id="tarotResult" hidden>
+                <p class="tarot-result-name" id="tarotCardName"></p>
+                <p class="tarot-result-rank" id="tarotRank"></p>
+                <p class="tarot-result-message" id="tarotMessage"></p>
+                <p class="tarot-result-item" id="tarotLuckyItem"></p>
+            </div>
+
+            <div class="tarot-actions">
+                <button type="button" class="tarot-retry" id="retryTarotBtn" hidden>
+                    もう一度引く
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- 共通JS -->
     <script src="${pageContext.request.contextPath}/js/theme.js"></script>
     <script src="${pageContext.request.contextPath}/js/bgm.js"></script>
+    <script src="${pageContext.request.contextPath}/js/mypage-tarot.js"></script>
 
 </body>
 </html>
